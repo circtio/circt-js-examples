@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { compileMLIR } from '@circt/core';
-import { simulate } from '@circt/sim';
+import { compileMLIR, simulate } from '@circt/circt';
 import { counterBench } from './counter.mjs';
 
 const fixture = new URL('../circt-conformance/counter.json', import.meta.url);

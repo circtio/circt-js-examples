@@ -1,5 +1,4 @@
-import { compileMLIR } from '@circt/core';
-import { simulate } from '@circt/sim';
+import { compileMLIR, simulate } from '@circt/circt';
 import { counterBench } from './counter.mjs';
 
 const [bits = '2', cycles = '5'] = process.argv.slice(2);

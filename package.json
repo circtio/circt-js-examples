@@ -1,5 +1,5 @@
 {
-  "name": "@circt/examples",
+  "name": "@circt/js-examples",
   "private": true,
   "license": "MIT",
   "description": "A clocked counter frontend and Arcilator testbench for the CIRCT JavaScript SDK",
@@ -8,6 +8,9 @@
   "bugs": { "url": "https://github.com/circtio/circt-js-examples/issues" },
   "type": "module",
   "dependencies": {
+    "@circt/circt": "file:../circt-js/circt"
+  },
+  "overrides": {
     "@circt/core": "file:../circt-js/core",
     "@circt/sim": "file:../circt-js/sim"
   },

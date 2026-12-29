@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { compileMLIR } from '@circt/core';
-import { simulate } from '@circt/sim';
+import { compileMLIR, simulate } from '@circt/circt';
 import { counter, counterBench } from './counter.mjs';
 
 test('the frontend emits a standalone HW module with source locations', async () => {

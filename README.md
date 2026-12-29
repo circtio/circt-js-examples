@@ -1,7 +1,9 @@
 # Clocked counter frontend
 
 This JavaScript example emits an unsigned HW/Comb/Seq counter with a
-synchronous reset. The design's source locations refer to the expressions
+synchronous reset. The runner imports `compileMLIR` and `simulate` from
+[`@circt/circt`](https://github.com/circtio/circt-js/tree/main/circt).
+The design's source locations refer to the expressions
 in [counter.mjs](counter.mjs). The ARC testbench resets the counter,
 drives a clock and emits one sample per rising edge.
 
@@ -22,8 +24,9 @@ npm start -- 2 5
 ```
 
 Expect `1, 2, 3, 0, 1`. The example runs the bytecode through the native
-Arcilator JIT, so use trusted input only. npm installs both `file:`
-dependencies from the SDK checkout as packed dependencies. Repeat
+Arcilator JIT, so use trusted input only. The example declares just
+`@circt/circt`. Local npm overrides resolve its compiler and simulator
+from the sibling checkout so a fresh clone works offline. Repeat
 `npm ci` to pick up SDK edits.
 
 To emit just the design for another backend, run this inside the examples
