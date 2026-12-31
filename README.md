@@ -9,7 +9,7 @@ drives a clock and emits one sample per rising edge.
 
 ## Run the example
 
-Use Node.js 20.6 or later. Put the [firtool-1.143.0](https://github.com/llvm/circt/releases/tag/firtool-1.143.0)
+Use Node.js 20.6 or later. Put the [firtool-1.162.0](https://github.com/llvm/circt/releases/tag/firtool-1.162.0)
 distribution's `bin` directory on `PATH`. With the shared Linux distribution,
 also add its `lib` directory to `LD_LIBRARY_PATH`. Check out the
 [SDK](https://github.com/circtio/circt-js) and this project as siblings.

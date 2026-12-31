@@ -2,7 +2,7 @@ name: JavaScript examples
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/chisel-parity]
   pull_request:
   workflow_dispatch:
 
@@ -25,13 +25,13 @@ jobs:
         with:
           persist-credentials: false
           repository: circtio/circt-js
-          ref: main
+          ref: ad80361cdba3d3257fced2c6853992d0f292d8b7
           path: circt-js
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           repository: circtio/circt-conformance
-          ref: main
+          ref: 146f6a61b9818d0ed708770ec7ba87d62e5fcc45
           path: circt-conformance
       - uses: actions/setup-node@v4
         with:
