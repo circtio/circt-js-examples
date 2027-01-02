@@ -18,6 +18,7 @@
     "test": "npm run test:graph && npm run test:compiler",
     "test:graph": "node --test --test-concurrency=1 test/*.test.mjs riscv/software/*.test.mjs ao486/*.test.mjs sparc64/*.test.mjs",
     "test:compiler": "node --test --test-concurrency=1 counter.test.mjs test/compile.mjs import/*.test.mjs",
+    "test:rtl": "node test/rtl.mjs",
     "test:conformance": "node --test conformance.mjs",
     "start": "node run.mjs"
   },

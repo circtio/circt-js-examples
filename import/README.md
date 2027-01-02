@@ -62,3 +62,22 @@ at the bit level. A real cycle in those lanes raises an error.
 byte for byte. Use `--out NEW_DIRECTORY` to generate a separate copy for
 review. The importer refuses to overwrite an existing directory. Keep any
 intentional manual edits separate from the clean regeneration comparison.
+
+## Compare the imported CPUs with RTL
+
+With the Node graph interpreter built, install GNU `patch`, a C++ compiler,
+Make and Verilator 5.048. Use the same pinned checkouts as above. These
+comparisons run without Ruby, Slang or the CIRCT compiler.
+
+```sh
+npm run test:rtl -- ao486 --source ../../examples/ao486/reference
+npm run test:rtl -- sparc64 --source ../../examples/sparc64/reference
+```
+
+The test compiles the staged upstream RTL and simulation models with
+Verilator. It replays the same inputs used to step the JS generators on
+the Rust interpreter and checks every output after each clock transition.
+The first x86 program writes a byte to port E9h. The second adds numbers
+and performs two writes while the memory bus stalls. W1 clears four words
+of DRAM, then fetches pairs of SPARC instructions over Wishbone. A mismatch
+reports the pin and the half-cycle.

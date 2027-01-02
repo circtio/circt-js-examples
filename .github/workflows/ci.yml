@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
           repository: circtio/circt-js
-          ref: 3287f5f5d790cd0e5bbd90a1114c8cb78d7112d2
+          ref: a3cb6a12fde10074575971dc571dbed9bf77d529
           path: circt-js
       - uses: actions/checkout@v4
         with:
@@ -72,6 +72,20 @@ jobs:
         run: |
           node import/index.mjs ao486 --source ../upstream/ao486 --check
           node import/index.mjs sparc64 --source ../upstream/sparc64 --check
+      - name: Compare both imported CPUs with the original RTL on every clock phase
+        env:
+          VERILATOR_SHA256: e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+        run: |
+          # Use the same Debian Verilator 5.048 build as circt-workspace.
+          deb="$RUNNER_TEMP/verilator.deb"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://snapshot.debian.org/file/86236efac42b01d92aa500dad14d8a5678cf90dc -o "$deb"
+          printf '%s  %s\n' "$VERILATOR_SHA256" "$deb" | sha256sum --check --strict
+          dpkg-deb --extract "$deb" "$RUNNER_TEMP/verilator"
+          export PATH="$RUNNER_TEMP/verilator/usr/bin:$PATH"
+          verilator --version
+          npm run test:rtl -- ao486 --source ../upstream/ao486
+          npm run test:rtl -- sparc64 --source ../upstream/sparc64
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

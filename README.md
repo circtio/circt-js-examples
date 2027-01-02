@@ -64,6 +64,8 @@ guide](import/README.md) explains how to regenerate them from pinned sources.
   setup](import/README.md). It lowers every generator, selected parameter
   variations and both imported systems, and exercises small RTL imports.
   `npm test` runs both groups. CI also checks complete RTL regeneration.
+* [Compare both imports with Verilator](import/README.md#compare-the-imported-cpus-with-rtl)
+  to check every output against the staged RTL on both clock phases.
 * For an independent comparison, place the pinned `circt-rb` and
   `circt-rb-examples` checkouts next to this directory. The oracle
   enumerates Ruby generators and compares their types, ports, state,
