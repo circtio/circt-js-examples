@@ -1,0 +1,6772 @@
+{
+  "top": "W1",
+  "revision": "9ed5e6cd18839fc5f2c234d99d6696d4813aee1e",
+  "frontend": "verilog",
+  "dialect": "moore",
+  "slang": "10.0.0",
+  "semantics": "two-state",
+  "modules": {
+    "rst_ctrl": {
+      "source": "os2wb/rst_ctrl.v",
+      "line": 22,
+      "definition": "rst_ctrl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "cycle_counter",
+        "rst_sync",
+        "sys_reset"
+      ],
+      "signed_ports": []
+    },
+    "fpu_rptr_inq": {
+      "source": "T1-FPU/fpu_rptr_min_global.v",
+      "line": 67,
+      "definition": "fpu_rptr_inq",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_rptr_fp_cpx_grp16": {
+      "source": "T1-FPU/fpu_rptr_min_global.v",
+      "line": 39,
+      "definition": "fpu_rptr_fp_cpx_grp16",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_rptr_pcx_fpio_grp16": {
+      "source": "T1-FPU/fpu_rptr_min_global.v",
+      "line": 54,
+      "definition": "fpu_rptr_pcx_fpio_grp16",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_bufrpt_grp4": {
+      "source": "T1-FPU/fpu_rptr_min_global.v",
+      "line": 25,
+      "definition": "fpu_bufrpt_grp4",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_bufrpt_grp64": {
+      "source": "T1-FPU/fpu_rptr_macros.v",
+      "line": 21,
+      "definition": "fpu_bufrpt_grp64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_bufrpt_grp32": {
+      "source": "T1-FPU/fpu_rptr_macros.v",
+      "line": 33,
+      "definition": "fpu_bufrpt_grp32",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_rptr_groups": {
+      "source": "T1-FPU/fpu_rptr_groups.v",
+      "line": 22,
+      "definition": "fpu_rptr_groups",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_clk_cl_fpu_cmp": {
+      "source": "T1-FPU/bw_clk_cl_fpu_cmp.v",
+      "line": 21,
+      "definition": "bw_clk_cl_fpu_cmp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_237": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 77
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_out_dp": {
+      "source": "T1-FPU/fpu_out_dp.v",
+      "line": 28,
+      "definition": "fpu_out_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_out_ctl": {
+      "source": "T1-FPU/fpu_out_ctl.v",
+      "line": 28,
+      "definition": "fpu_out_ctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_out": {
+      "source": "T1-FPU/fpu_out.v",
+      "line": 28,
+      "definition": "fpu_out",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_236": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 53
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_div_frac_dp": {
+      "source": "T1-FPU/fpu_div_frac_dp.v",
+      "line": 28,
+      "definition": "fpu_div_frac_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_div_exp_dp": {
+      "source": "T1-FPU/fpu_div_exp_dp.v",
+      "line": 27,
+      "definition": "fpu_div_exp_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_div_ctl": {
+      "source": "T1-FPU/fpu_div_ctl.v",
+      "line": 32,
+      "definition": "fpu_div_ctl",
+      "configuration": "fixed",
+      "parameters": {
+        "FDIVS": 77,
+        "FDIVD": 78
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "T1-FPU/fpu_div_ctl.v",
+        "line": 495,
+        "column": 19
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_div": {
+      "source": "T1-FPU/fpu_div.v",
+      "line": 28,
+      "definition": "fpu_div",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_235": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 52
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_234": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 55
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_cnt_lead0_53b": {
+      "source": "T1-FPU/fpu_cnt_lead0_53b.v",
+      "line": 27,
+      "definition": "fpu_cnt_lead0_53b",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_mul_frac_dp": {
+      "source": "T1-FPU/fpu_mul_frac_dp.v",
+      "line": 28,
+      "definition": "fpu_mul_frac_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_mul_exp_dp": {
+      "source": "T1-FPU/fpu_mul_exp_dp.v",
+      "line": 28,
+      "definition": "fpu_mul_exp_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_233": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 7
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_mul_ctl": {
+      "source": "T1-FPU/fpu_mul_ctl.v",
+      "line": 33,
+      "definition": "fpu_mul_ctl",
+      "configuration": "fixed",
+      "parameters": {
+        "FMULS": 73,
+        "FMULD": 74,
+        "FSMULD": 105
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "T1-FPU/fpu_mul_ctl.v",
+        "line": 460,
+        "column": 19
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_mul": {
+      "source": "T1-FPU/fpu_mul.v",
+      "line": 28,
+      "definition": "fpu_mul",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_cnt_lead0_lvl4": {
+      "source": "T1-FPU/fpu_cnt_lead0_lvl4.v",
+      "line": 27,
+      "definition": "fpu_cnt_lead0_lvl4",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_cnt_lead0_lvl3": {
+      "source": "T1-FPU/fpu_cnt_lead0_lvl3.v",
+      "line": 27,
+      "definition": "fpu_cnt_lead0_lvl3",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_cnt_lead0_lvl2": {
+      "source": "T1-FPU/fpu_cnt_lead0_lvl2.v",
+      "line": 27,
+      "definition": "fpu_cnt_lead0_lvl2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_cnt_lead0_lvl1": {
+      "source": "T1-FPU/fpu_cnt_lead0_lvl1.v",
+      "line": 27,
+      "definition": "fpu_cnt_lead0_lvl1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_cnt_lead0_64b": {
+      "source": "T1-FPU/fpu_cnt_lead0_64b.v",
+      "line": 27,
+      "definition": "fpu_cnt_lead0_64b",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_denorm_3to1": {
+      "source": "T1-FPU/fpu_denorm_3to1.v",
+      "line": 27,
+      "definition": "fpu_denorm_3to1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_denorm_3b": {
+      "source": "T1-FPU/fpu_denorm_3b.v",
+      "line": 28,
+      "definition": "fpu_denorm_3b",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_denorm_frac": {
+      "source": "T1-FPU/fpu_denorm_frac.v",
+      "line": 27,
+      "definition": "fpu_denorm_frac",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_232": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 54
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_in2_gt_in1_3to1": {
+      "source": "T1-FPU/fpu_in2_gt_in1_3to1.v",
+      "line": 27,
+      "definition": "fpu_in2_gt_in1_3to1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_in2_gt_in1_2b": {
+      "source": "T1-FPU/fpu_in2_gt_in1_2b.v",
+      "line": 27,
+      "definition": "fpu_in2_gt_in1_2b",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_in2_gt_in1_3b": {
+      "source": "T1-FPU/fpu_in2_gt_in1_3b.v",
+      "line": 27,
+      "definition": "fpu_in2_gt_in1_3b",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_in2_gt_in1_frac": {
+      "source": "T1-FPU/fpu_in2_gt_in1_frac.v",
+      "line": 27,
+      "definition": "fpu_in2_gt_in1_frac",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_231": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 55
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_add_frac_dp": {
+      "source": "T1-FPU/fpu_add_frac_dp.v",
+      "line": 27,
+      "definition": "fpu_add_frac_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_add_exp_dp": {
+      "source": "T1-FPU/fpu_add_exp_dp.v",
+      "line": 28,
+      "definition": "fpu_add_exp_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_230": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_229": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 18
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_228": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 19
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_227": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 31
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "fpu_add_ctl": {
+      "source": "T1-FPU/fpu_add_ctl.v",
+      "line": 32,
+      "definition": "fpu_add_ctl",
+      "configuration": "fixed",
+      "parameters": {
+        "FADDS": 65,
+        "FADDD": 66,
+        "FSUBS": 69,
+        "FSUBD": 70,
+        "FCMPS": 81,
+        "FCMPD": 82,
+        "FCMPES": 85,
+        "FCMPED": 86,
+        "FSTOX": 129,
+        "FDTOX": 130,
+        "FSTOI": 209,
+        "FDTOI": 210,
+        "FSTOD": 201,
+        "FDTOS": 198,
+        "FXTOS": 132,
+        "FXTOD": 136,
+        "FITOS": 196,
+        "FITOD": 200
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "T1-FPU/fpu_add_ctl.v",
+        "line": 680,
+        "column": 19
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_add": {
+      "source": "T1-FPU/fpu_add.v",
+      "line": 27,
+      "definition": "fpu_add",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_226": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 155
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_225": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 69
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "clken_buf": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 768,
+      "definition": "clken_buf",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_in_dp": {
+      "source": "T1-FPU/fpu_in_dp.v",
+      "line": 27,
+      "definition": "fpu_in_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_in_ctl": {
+      "source": "T1-FPU/fpu_in_ctl.v",
+      "line": 27,
+      "definition": "fpu_in_ctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu_in": {
+      "source": "T1-FPU/fpu_in.v",
+      "line": 27,
+      "definition": "fpu_in",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "fpu": {
+      "source": "T1-FPU/fpu.v",
+      "line": 27,
+      "definition": "fpu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "st2": {
+      "source": "models/st2.v",
+      "line": 2,
+      "definition": "st2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "l1idir": {
+      "source": "os2wb/l1idir.v",
+      "line": 1,
+      "definition": "l1idir",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "addr",
+        "deallocate_d",
+        "deallocate_d1",
+        "di",
+        "hit",
+        "query_d",
+        "query_d1",
+        "re",
+        "ready",
+        "state",
+        "tag_d",
+        "we"
+      ],
+      "signed_ports": []
+    },
+    "cachedir": {
+      "source": "models/cachedir.v",
+      "line": 4,
+      "definition": "cachedir",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "q_a",
+        "q_b"
+      ],
+      "signed_ports": []
+    },
+    "l1ddir": {
+      "source": "os2wb/l1ddir.v",
+      "line": 1,
+      "definition": "l1ddir",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "addr0",
+        "addr1",
+        "deallocate_d",
+        "deallocate_d1",
+        "di",
+        "dualdealloc_d",
+        "hit0",
+        "hit1",
+        "query_d",
+        "query_d1",
+        "re",
+        "ready",
+        "state",
+        "tag_d",
+        "we0",
+        "we1"
+      ],
+      "signed_ports": []
+    },
+    "l1dir": {
+      "source": "os2wb/l1dir.v",
+      "line": 1,
+      "definition": "l1dir",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "address_d",
+        "cacheable_d",
+        "cpu_d",
+        "ifill_d",
+        "load_d",
+        "strobe_d",
+        "strobe_d1",
+        "strobe_d2"
+      ],
+      "signed_ports": []
+    },
+    "pcx_fifo": {
+      "source": "models/pcx_fifo.v",
+      "line": 4,
+      "definition": "pcx_fifo",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "count",
+        "rd_ptr",
+        "wr_ptr"
+      ],
+      "signed_ports": []
+    },
+    "os2wb_dual": {
+      "source": "os2wb/os2wb_dual.v",
+      "line": 21,
+      "definition": "os2wb_dual",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "cache_init",
+        "cnt",
+        "cpu",
+        "cpu2",
+        "cpx1_packet",
+        "cpx1_ready",
+        "cpx_packet",
+        "cpx_packet_1",
+        "cpx_packet_2",
+        "cpx_ready",
+        "cpx_two_packet",
+        "eth_int_d",
+        "eth_int_send",
+        "eth_int_sent",
+        "fifo_rd",
+        "fifo_rd1",
+        "fp_pcx",
+        "fp_req",
+        "multi_hit",
+        "multi_hit1",
+        "pcx1_atom_1",
+        "pcx1_atom_2",
+        "pcx1_data_123_d",
+        "pcx1_grant",
+        "pcx1_req_1",
+        "pcx1_req_2",
+        "pcx_atom_1",
+        "pcx_atom_2",
+        "pcx_atom_d",
+        "pcx_data_123_d",
+        "pcx_grant",
+        "pcx_packet_2nd",
+        "pcx_packet_d",
+        "pcx_req_1",
+        "pcx_req_2",
+        "pcx_req_d",
+        "state",
+        "wb_ack_d",
+        "wb_addr",
+        "wb_cycle",
+        "wb_data_o",
+        "wb_sel",
+        "wb_strobe",
+        "wb_we"
+      ],
+      "signed_ports": []
+    },
+    "cluster_header": {
+      "source": "T1-common/common/cluster_header.v",
+      "line": 25,
+      "definition": "cluster_header",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "cluster_grst_l",
+        "dbginit_l"
+      ],
+      "signed_ports": []
+    },
+    "bw_clk_cl_sparc_cmp": {
+      "source": "T1-CPU/rtl/bw_clk_cl_sparc_cmp.v",
+      "line": 22,
+      "definition": "bw_clk_cl_sparc_cmp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffrl_ns_2": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 204,
+      "definition": "dffrl_ns",
+      "configuration": "reusable",
+      "template": "dffrl_ns",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_ns": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 99,
+      "definition": "dff_ns",
+      "configuration": "reusable",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffrle_ns_1": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 403,
+      "definition": "dffrle_ns",
+      "configuration": "reusable",
+      "template": "dffrle_ns",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffrle_ns": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 403,
+      "definition": "dffrle_ns",
+      "configuration": "reusable",
+      "template": "dffrle_ns",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffrl_ns": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 204,
+      "definition": "dffrl_ns",
+      "configuration": "reusable",
+      "template": "dffrl_ns",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "test_stub_scan": {
+      "source": "T1-common/common/test_stub_scan.v",
+      "line": 29,
+      "definition": "test_stub_scan",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "test_stub_bist": {
+      "source": "T1-common/common/test_stub_bist.v",
+      "line": 29,
+      "definition": "test_stub_bist",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_224": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 72
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_buffer_223": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 251,
+      "definition": "dp_buffer",
+      "configuration": "reusable",
+      "template": "dp_buffer",
+      "parameters": {
+        "SIZE": 56
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ffu_part_add32": {
+      "source": "T1-CPU/ffu/sparc_ffu_part_add32.v",
+      "line": 27,
+      "definition": "sparc_ffu_part_add32",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ffu_vis": {
+      "source": "T1-CPU/ffu/sparc_ffu_vis.v",
+      "line": 28,
+      "definition": "sparc_ffu_vis",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_249": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_248": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 43
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_247": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ffu_ctl_visctl": {
+      "source": "T1-CPU/ffu/sparc_ffu_ctl_visctl.v",
+      "line": 26,
+      "definition": "sparc_ffu_ctl_visctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_221": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ffu_ctl": {
+      "source": "T1-CPU/ffu/sparc_ffu_ctl.v",
+      "line": 40,
+      "definition": "sparc_ffu_ctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_220": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 37
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_219": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 37
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_218": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 37
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "zzecc_sctag_ecc39": {
+      "source": "T1-common/m1/m1.V",
+      "line": 612,
+      "definition": "zzecc_sctag_ecc39",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_217": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 28
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_216": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 28
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux3ds_215": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 28
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ffu_dp": {
+      "source": "T1-CPU/ffu/sparc_ffu_dp.v",
+      "line": 30,
+      "definition": "sparc_ffu_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_frf": {
+      "source": "T1-common/srams/bw_r_frf.v",
+      "line": 33,
+      "definition": "bw_r_frf",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rst_tri_en_negedge"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ffu": {
+      "source": "T1-CPU/ffu/sparc_ffu.v",
+      "line": 37,
+      "definition": "sparc_ffu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_214": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 136
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mul64": {
+      "source": "T1-CPU/mul/mul64.v",
+      "line": 57,
+      "definition": "mul64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "myout",
+        "myout_a1",
+        "par1",
+        "par3",
+        "rs1_ff",
+        "rs2_ff",
+        "state"
+      ],
+      "signed_ports": []
+    },
+    "sparc_mul_dp": {
+      "source": "T1-CPU/mul/sparc_mul_dp.v",
+      "line": 27,
+      "definition": "sparc_mul_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_mul_cntl": {
+      "source": "T1-CPU/mul/sparc_mul_cntl.v",
+      "line": 21,
+      "definition": "sparc_mul_cntl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "acc_actc1",
+        "acc_actc2",
+        "acc_actc3",
+        "acc_actc4",
+        "acc_actc5",
+        "acc_reg_rst",
+        "acc_reg_shf",
+        "c1_act",
+        "c2_act",
+        "c3_act",
+        "favor_e",
+        "mul_ecl_ack_d",
+        "mul_spu_ack_d"
+      ],
+      "signed_ports": []
+    },
+    "sparc_mul_top": {
+      "source": "T1-CPU/mul/sparc_mul_top.v",
+      "line": 21,
+      "definition": "sparc_mul_top",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_maaeqb": {
+      "source": "T1-CPU/spu/spu_maaeqb.v",
+      "line": 30,
+      "definition": "spu_maaeqb",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_maexp": {
+      "source": "T1-CPU/spu/spu_maexp.v",
+      "line": 22,
+      "definition": "spu_maexp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_mared": {
+      "source": "T1-CPU/spu/spu_mared.v",
+      "line": 27,
+      "definition": "spu_mared",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_mamul": {
+      "source": "T1-CPU/spu/spu_mamul.v",
+      "line": 27,
+      "definition": "spu_mamul",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_246": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 11
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_222": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_maaddr": {
+      "source": "T1-CPU/spu/spu_maaddr.v",
+      "line": 30,
+      "definition": "spu_maaddr",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_245": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 16
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "spu_mactl": {
+      "source": "T1-CPU/spu/spu_mactl.v",
+      "line": 30,
+      "definition": "spu_mactl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_mald": {
+      "source": "T1-CPU/spu/spu_mald.v",
+      "line": 29,
+      "definition": "spu_mald",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_mast": {
+      "source": "T1-CPU/spu/spu_mast.v",
+      "line": 27,
+      "definition": "spu_mast",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_244": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 19
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_wen": {
+      "source": "T1-CPU/spu/spu_wen.v",
+      "line": 29,
+      "definition": "spu_wen",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_ctl": {
+      "source": "T1-CPU/spu/spu_ctl.v",
+      "line": 30,
+      "definition": "spu_ctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_213": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 36
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_212": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 66
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_211": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 66
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux3ds_210": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 212,
+      "definition": "dp_mux3ds",
+      "configuration": "reusable",
+      "template": "dp_mux3ds",
+      "parameters": {
+        "SIZE": 66
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_209": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 40
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_208": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 40
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_207": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 66
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_madp": {
+      "source": "T1-CPU/spu/spu_madp.v",
+      "line": 33,
+      "definition": "spu_madp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_206": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 121
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "spu_lsurpt1": {
+      "source": "T1-CPU/spu/spu_lsurpt1.v",
+      "line": 23,
+      "definition": "spu_lsurpt1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu_lsurpt": {
+      "source": "T1-CPU/spu/spu_lsurpt.v",
+      "line": 23,
+      "definition": "spu_lsurpt",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "spu": {
+      "source": "T1-CPU/spu/spu.v",
+      "line": 30,
+      "definition": "spu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_addern_32_205": {
+      "source": "T1-CPU/tlu/tlu_addern_32.v",
+      "line": 35,
+      "definition": "tlu_addern_32",
+      "configuration": "fixed",
+      "parameters": {
+        "ADDER_DATA_WIDTH": 33,
+        "INCR_DATA_WIDTH": 1,
+        "UPPER_DATA_WIDTH": 32
+      },
+      "fixed_reason": {
+        "code": "nondecimal_default",
+        "source": "T1-CPU/tlu/tlu_addern_32.v",
+        "line": 40,
+        "column": 11
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_204": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_addern_32_203": {
+      "source": "T1-CPU/tlu/tlu_addern_32.v",
+      "line": 35,
+      "definition": "tlu_addern_32",
+      "configuration": "fixed",
+      "parameters": {
+        "ADDER_DATA_WIDTH": 33,
+        "INCR_DATA_WIDTH": 3,
+        "UPPER_DATA_WIDTH": 30
+      },
+      "fixed_reason": {
+        "code": "nondecimal_default",
+        "source": "T1-CPU/tlu/tlu_addern_32.v",
+        "line": 40,
+        "column": 11
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_addern_32": {
+      "source": "T1-CPU/tlu/tlu_addern_32.v",
+      "line": 35,
+      "definition": "tlu_addern_32",
+      "configuration": "fixed",
+      "parameters": {
+        "ADDER_DATA_WIDTH": 3,
+        "INCR_DATA_WIDTH": 1,
+        "UPPER_DATA_WIDTH": 2
+      },
+      "fixed_reason": {
+        "code": "nondecimal_default",
+        "source": "T1-CPU/tlu/tlu_addern_32.v",
+        "line": 40,
+        "column": 11
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_pib": {
+      "source": "T1-CPU/tlu/tlu_pib.v",
+      "line": 39,
+      "definition": "tlu_pib",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_rf16x2": {
+      "source": "T1-common/srams/bw_r_rf16x160.v",
+      "line": 688,
+      "definition": "bw_r_rf16x2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_data_temp"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_rf16x160": {
+      "source": "T1-common/srams/bw_r_rf16x160.v",
+      "line": 31,
+      "definition": "bw_r_rf16x160",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "byte_wen_d1",
+        "rdptr_d1",
+        "ren_d1",
+        "rst_tri_en_d1",
+        "word_wen_d1",
+        "word_wen_d2",
+        "wr_en_d1",
+        "wrdata_d1",
+        "wrptr_d1"
+      ],
+      "signed_ports": []
+    },
+    "tlu_hyperv": {
+      "source": "T1-CPU/tlu/tlu_hyperv.v",
+      "line": 38,
+      "definition": "tlu_hyperv",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_202": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 24
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffrle_s_201": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 329,
+      "definition": "dffrle_s",
+      "configuration": "reusable",
+      "template": "dffrle_s",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_200": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 23
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_199": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 24
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_198": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_197": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 42
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_196": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 58
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_195": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffrle_s": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 329,
+      "definition": "dffrle_s",
+      "configuration": "reusable",
+      "template": "dffrle_s",
+      "parameters": {
+        "SIZE": 41
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_194": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 41
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_193": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 40
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_192": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 35
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "tlu_mmu_dp": {
+      "source": "T1-CPU/tlu/tlu_mmu_dp.v",
+      "line": 43,
+      "definition": "tlu_mmu_dp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_191": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 24
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_190": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 17
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_189": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 19
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "tlu_mmu_ctl": {
+      "source": "T1-CPU/tlu/tlu_mmu_ctl.v",
+      "line": 35,
+      "definition": "tlu_mmu_ctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_incr64": {
+      "source": "T1-CPU/tlu/tlu_incr64.v",
+      "line": 35,
+      "definition": "tlu_incr64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_188": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 17
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_187": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_185": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_184": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 51
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_183": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 98
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_182": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 34
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_181": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 49
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_180": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 63
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_179": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 61
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_178": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 63
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_177": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 61
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_176": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 61
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_175": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 34
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_174": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 34
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_173": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_prencoder16": {
+      "source": "T1-CPU/tlu/tlu_prencoder16.v",
+      "line": 39,
+      "definition": "tlu_prencoder16",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_171": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 14
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_170": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 17
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_169": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 136
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_168": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 136
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu_tdp": {
+      "source": "T1-CPU/tlu/tlu_tdp.v",
+      "line": 42,
+      "definition": "tlu_tdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_167": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_166": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 7
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_165": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "tlu_rrobin_picker": {
+      "source": "T1-CPU/tlu/tlu_rrobin_picker.v",
+      "line": 33,
+      "definition": "tlu_rrobin_picker",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_164": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_163": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 20
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "tlu_tcl": {
+      "source": "T1-CPU/tlu/tlu_tcl.v",
+      "line": 31,
+      "definition": "tlu_tcl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_162": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 49
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_161": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 49
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_160": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_159": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 47
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "tlu_misctl": {
+      "source": "T1-CPU/tlu/tlu_misctl.v",
+      "line": 39,
+      "definition": "tlu_misctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_tlu_intctl": {
+      "source": "T1-CPU/tlu/sparc_tlu_intctl.v",
+      "line": 45,
+      "definition": "sparc_tlu_intctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_158": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 11
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_157": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 11
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_tlu_penc64": {
+      "source": "T1-CPU/tlu/sparc_tlu_penc64.v",
+      "line": 30,
+      "definition": "sparc_tlu_penc64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_tlu_zcmp64": {
+      "source": "T1-CPU/tlu/sparc_tlu_zcmp64.v",
+      "line": 28,
+      "definition": "sparc_tlu_zcmp64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_156": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_tlu_dec64": {
+      "source": "T1-CPU/tlu/sparc_tlu_dec64.v",
+      "line": 28,
+      "definition": "sparc_tlu_dec64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_155": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_154": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_tlu_intdp": {
+      "source": "T1-CPU/tlu/sparc_tlu_intdp.v",
+      "line": 55,
+      "definition": "sparc_tlu_intdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlu": {
+      "source": "T1-CPU/tlu/tlu.v",
+      "line": 43,
+      "definition": "tlu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_reg": {
+      "source": "T1-CPU/exu/sparc_exu_reg.v",
+      "line": 21,
+      "definition": "sparc_exu_reg",
+      "configuration": "fixed",
+      "parameters": {
+        "SIZE": 3
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "T1-CPU/exu/sparc_exu_reg.v",
+        "line": 69,
+        "column": 19
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_172": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 15
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_rndrob": {
+      "source": "T1-CPU/exu/sparc_exu_rndrob.v",
+      "line": 30,
+      "definition": "sparc_exu_rndrob",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_243": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 15
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_exu_rml_cwp": {
+      "source": "T1-CPU/exu/sparc_exu_rml_cwp.v",
+      "line": 39,
+      "definition": "sparc_exu_rml_cwp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_rml_inc3": {
+      "source": "T1-CPU/exu/sparc_exu_rml_inc3.v",
+      "line": 21,
+      "definition": "sparc_exu_rml_inc3",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_153": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_rml": {
+      "source": "T1-CPU/exu/sparc_exu_rml.v",
+      "line": 39,
+      "definition": "sparc_exu_rml",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "current_cwp"
+      ],
+      "signed_ports": []
+    },
+    "sparc_exu_div_yreg": {
+      "source": "T1-CPU/exu/sparc_exu_div_yreg.v",
+      "line": 28,
+      "definition": "sparc_exu_div_yreg",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_152": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 128
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux3ds_151": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 128
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_div_32eql": {
+      "source": "T1-CPU/exu/sparc_exu_div_32eql.v",
+      "line": 21,
+      "definition": "sparc_exu_div_32eql",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_buffer_150": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 251,
+      "definition": "dp_buffer",
+      "configuration": "reusable",
+      "template": "dp_buffer",
+      "parameters": {
+        "SIZE": 128
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_div": {
+      "source": "T1-CPU/exu/sparc_exu_div.v",
+      "line": 25,
+      "definition": "sparc_exu_div",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_shft": {
+      "source": "T1-CPU/exu/sparc_exu_shft.v",
+      "line": 29,
+      "definition": "sparc_exu_shft",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_alu_16eql": {
+      "source": "T1-CPU/exu/sparc_exu_alu_16eql.v",
+      "line": 27,
+      "definition": "sparc_exu_alu_16eql",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_buffer_242": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 251,
+      "definition": "dp_buffer",
+      "configuration": "reusable",
+      "template": "dp_buffer",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_alulogic": {
+      "source": "T1-CPU/exu/sparc_exu_alulogic.v",
+      "line": 33,
+      "definition": "sparc_exu_alulogic",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_aluspr": {
+      "source": "T1-CPU/exu/sparc_exu_aluspr.v",
+      "line": 29,
+      "definition": "sparc_exu_aluspr",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_aluadder64": {
+      "source": "T1-CPU/exu/sparc_exu_aluadder64.v",
+      "line": 30,
+      "definition": "sparc_exu_aluadder64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_aluaddsub": {
+      "source": "T1-CPU/exu/sparc_exu_aluaddsub.v",
+      "line": 35,
+      "definition": "sparc_exu_aluaddsub",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_aluor32": {
+      "source": "T1-CPU/exu/sparc_exu_aluor32.v",
+      "line": 29,
+      "definition": "sparc_exu_aluor32",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_aluzcmp64": {
+      "source": "T1-CPU/exu/sparc_exu_aluzcmp64.v",
+      "line": 31,
+      "definition": "sparc_exu_aluzcmp64",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_alu": {
+      "source": "T1-CPU/exu/sparc_exu_alu.v",
+      "line": 26,
+      "definition": "sparc_exu_alu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_241": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecl_mdqctl": {
+      "source": "T1-CPU/exu/sparc_exu_ecl_mdqctl.v",
+      "line": 42,
+      "definition": "sparc_exu_ecl_mdqctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecl_cnt6": {
+      "source": "T1-CPU/exu/sparc_exu_ecl_cnt6.v",
+      "line": 26,
+      "definition": "sparc_exu_ecl_cnt6",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecl_divcntl": {
+      "source": "T1-CPU/exu/sparc_exu_ecl_divcntl.v",
+      "line": 37,
+      "definition": "sparc_exu_ecl_divcntl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_eclbyplog": {
+      "source": "T1-CPU/exu/sparc_exu_eclbyplog.v",
+      "line": 31,
+      "definition": "sparc_exu_eclbyplog",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_eclcomp7": {
+      "source": "T1-CPU/exu/sparc_exu_eclcomp7.v",
+      "line": 28,
+      "definition": "sparc_exu_eclcomp7",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_eclbyplog_rs1": {
+      "source": "T1-CPU/exu/sparc_exu_eclbyplog_rs1.v",
+      "line": 33,
+      "definition": "sparc_exu_eclbyplog_rs1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_186": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecl_eccctl": {
+      "source": "T1-CPU/exu/sparc_exu_ecl_eccctl.v",
+      "line": 29,
+      "definition": "sparc_exu_ecl_eccctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecl_wb": {
+      "source": "T1-CPU/exu/sparc_exu_ecl_wb.v",
+      "line": 29,
+      "definition": "sparc_exu_ecl_wb",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_eclccr": {
+      "source": "T1-CPU/exu/sparc_exu_eclccr.v",
+      "line": 28,
+      "definition": "sparc_exu_eclccr",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_149": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecl": {
+      "source": "T1-CPU/exu/sparc_exu_ecl.v",
+      "line": 30,
+      "definition": "sparc_exu_ecl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecc_dec": {
+      "source": "T1-CPU/exu/sparc_exu_ecc_dec.v",
+      "line": 28,
+      "definition": "sparc_exu_ecc_dec",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "zzecc_exu_chkecc2": {
+      "source": "T1-common/m1/m1.V",
+      "line": 370,
+      "definition": "zzecc_exu_chkecc2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_ecc": {
+      "source": "T1-CPU/exu/sparc_exu_ecc.v",
+      "line": 27,
+      "definition": "sparc_exu_ecc",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_byp_eccgen": {
+      "source": "T1-CPU/exu/sparc_exu_byp_eccgen.v",
+      "line": 27,
+      "definition": "sparc_exu_byp_eccgen",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_148": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_147": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_buffer_146": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 251,
+      "definition": "dp_buffer",
+      "configuration": "reusable",
+      "template": "dp_buffer",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_exu_byp": {
+      "source": "T1-CPU/exu/sparc_exu_byp.v",
+      "line": 38,
+      "definition": "sparc_exu_byp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_irf_72_2x1_mux": {
+      "source": "T1-common/srams/bw_r_irf_register.v",
+      "line": 286,
+      "definition": "bw_r_irf_72_2x1_mux",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_irf_72_4x1_mux": {
+      "source": "T1-common/srams/bw_r_irf_register.v",
+      "line": 266,
+      "definition": "bw_r_irf_72_4x1_mux",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_irf_register": {
+      "source": "T1-common/srams/bw_r_irf_register.v",
+      "line": 148,
+      "definition": "bw_r_irf_register",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_addr",
+        "save_d",
+        "wr_addr"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_irf_core": {
+      "source": "T1-common/srams/bw_r_irf.v",
+      "line": 1368,
+      "definition": "bw_r_irf_core",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "irf_byp_rs1_data_d",
+        "irf_byp_rs2_data_d",
+        "irf_byp_rs3_data_d",
+        "irf_byp_rs3h_data_d"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_irf": {
+      "source": "T1-common/srams/bw_r_irf.v",
+      "line": 1029,
+      "definition": "bw_r_irf",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "active_win_thr_rd_w2_neg",
+        "active_win_thr_rd_w2_neg_wr_en",
+        "active_win_thr_rd_w_neg",
+        "active_win_thr_rd_w_neg_wr_en",
+        "cwpswap_tid_m",
+        "cwpswap_tid_w",
+        "global_tid_d1",
+        "global_tid_d2",
+        "kill_restore_d1",
+        "new_agp_d1",
+        "new_agp_d2",
+        "new_e_cwp_m",
+        "new_e_cwp_w",
+        "new_lo_cwp_m",
+        "new_lo_cwp_w",
+        "old_agp_d1",
+        "old_e_cwp_m",
+        "old_lo_cwp_m",
+        "rst_tri_en_neg",
+        "swap_even_m",
+        "swap_even_w",
+        "swap_global_d1",
+        "swap_global_d2",
+        "swap_local_m",
+        "swap_local_w",
+        "swap_odd_m",
+        "swap_odd_w",
+        "thr_rd_w2_neg",
+        "thr_rd_w_neg"
+      ],
+      "signed_ports": []
+    },
+    "sparc_exu": {
+      "source": "T1-CPU/exu/sparc_exu.v",
+      "line": 27,
+      "definition": "sparc_exu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_rf32x152b": {
+      "source": "T1-common/srams/bw_r_rf32x152b.v",
+      "line": 43,
+      "definition": "bw_r_rf32x152b",
+      "configuration": "fixed",
+      "parameters": {
+        "NUMENTRIES": 32
+      },
+      "fixed_reason": {
+        "code": "unpacked_array",
+        "source": "T1-common/srams/bw_r_rf32x152b.v",
+        "line": 66,
+        "column": 15
+      },
+      "startup_unknown": [
+        "dout"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_145": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 144
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_144": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 16
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_dc_parity_gen_143": {
+      "source": "T1-CPU/lsu/lsu_dc_parity_gen.v",
+      "line": 26,
+      "definition": "lsu_dc_parity_gen",
+      "configuration": "fixed",
+      "parameters": {
+        "WIDTH": 8,
+        "NUM": 16
+      },
+      "fixed_reason": {
+        "code": "derived_dimension",
+        "source": "T1-CPU/lsu/lsu_dc_parity_gen.v",
+        "line": 32,
+        "column": 29
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_142": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 128
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_141": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 14
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_140": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 151
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_139": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 152
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_138": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 108
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_137": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 83
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_136": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 83
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_qdp2": {
+      "source": "T1-CPU/lsu/lsu_qdp2.v",
+      "line": 45,
+      "definition": "lsu_qdp2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_135": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 45
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_134": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 45
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_133": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 124
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_132": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 124
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_131": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 124
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_130": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_129": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_128": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_127": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_126": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 42
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_125": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 65
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_124": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 65
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_qdp1": {
+      "source": "T1-CPU/lsu/lsu_qdp1.v",
+      "line": 43,
+      "definition": "lsu_qdp1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_stb_ctldp": {
+      "source": "T1-CPU/lsu/lsu_stb_ctldp.v",
+      "line": 27,
+      "definition": "lsu_stb_ctldp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_123": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_stb_ctl": {
+      "source": "T1-CPU/lsu/lsu_stb_ctl.v",
+      "line": 37,
+      "definition": "lsu_stb_ctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_122": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 80
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_121": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 80
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_120": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 21
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_rf32x80": {
+      "source": "T1-common/srams/bw_r_rf32x80.v",
+      "line": 42,
+      "definition": "bw_r_rf32x80",
+      "configuration": "fixed",
+      "parameters": {
+        "NUM_TPL": 6,
+        "NUM_ENTRIES": 32
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "T1-common/srams/bw_r_rf32x80.v",
+        "line": 114,
+        "column": 16
+      },
+      "startup_unknown": [
+        "local_dout",
+        "rd_adr_d1",
+        "temp_tlvl",
+        "wr_adr_d1"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_scm": {
+      "source": "T1-common/srams/bw_r_scm.v",
+      "line": 53,
+      "definition": "bw_r_scm",
+      "configuration": "fixed",
+      "parameters": {
+        "NUMENTRIES": 32
+      },
+      "fixed_reason": {
+        "code": "unpacked_array",
+        "source": "T1-common/srams/bw_r_scm.v",
+        "line": 101,
+        "column": 13
+      },
+      "startup_unknown": [
+        "alt_wr_data",
+        "alt_wsel",
+        "cam_tid",
+        "camwr_data",
+        "ldq_d",
+        "rptr_vld_tmp",
+        "scan_ena_d",
+        "stb_addr",
+        "stb_cam_vld_d",
+        "stb_camwr_data_d",
+        "stb_rdata_ramc",
+        "wptr_vld"
+      ],
+      "signed_ports": []
+    },
+    "mux3ds_119": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_stb_rwdp": {
+      "source": "T1-CPU/lsu/lsu_stb_rwdp.v",
+      "line": 38,
+      "definition": "lsu_stb_rwdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_118": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 13
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_stb_rwctl": {
+      "source": "T1-CPU/lsu/lsu_stb_rwctl.v",
+      "line": 37,
+      "definition": "lsu_stb_rwctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_117": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 37
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_dcdp": {
+      "source": "T1-CPU/lsu/lsu_dcdp.v",
+      "line": 37,
+      "definition": "lsu_dcdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_inv_30x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 209,
+      "definition": "bw_u1_inv_30x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_nor3_8x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 1184,
+      "definition": "bw_u1_nor3_8x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux2ds_116": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_115": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 11
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_114": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 30
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_113": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_asi_decode": {
+      "source": "T1-CPU/lsu/lsu_asi_decode.v",
+      "line": 35,
+      "definition": "lsu_asi_decode",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_dcache_lfsr": {
+      "source": "T1-CPU/lsu/lsu_dcache_lfsr.v",
+      "line": 27,
+      "definition": "lsu_dcache_lfsr",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_112": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_111": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_110": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_109": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "bw_u1_buf_1x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3160,
+      "definition": "bw_u1_buf_1x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_dctl": {
+      "source": "T1-CPU/lsu/lsu_dctl.v",
+      "line": 37,
+      "definition": "lsu_dctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_108": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 44
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_107": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 29
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_106": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 21
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_105": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 56
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_104": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 56
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux3ds_103": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_102": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 13
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_101": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 44
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_100": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 28
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_99": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 14
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_98": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 10
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_97": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 26
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_96": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 13
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_95": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 13
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_94": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_dctldp": {
+      "source": "T1-CPU/lsu/lsu_dctldp.v",
+      "line": 29,
+      "definition": "lsu_dctldp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_93": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 14
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_excpctl": {
+      "source": "T1-CPU/lsu/lsu_excpctl.v",
+      "line": 26,
+      "definition": "lsu_excpctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_92": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_91": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 31
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_90": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 31
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_tagdp": {
+      "source": "T1-CPU/lsu/lsu_tagdp.v",
+      "line": 21,
+      "definition": "lsu_tagdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_tlbdp": {
+      "source": "T1-CPU/lsu/lsu_tlbdp.v",
+      "line": 24,
+      "definition": "lsu_tlbdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_dc_parity_gen": {
+      "source": "T1-CPU/lsu/lsu_dc_parity_gen.v",
+      "line": 26,
+      "definition": "lsu_dc_parity_gen",
+      "configuration": "fixed",
+      "parameters": {
+        "WIDTH": 8,
+        "NUM": 8
+      },
+      "fixed_reason": {
+        "code": "derived_dimension",
+        "source": "T1-CPU/lsu/lsu_dc_parity_gen.v",
+        "line": 32,
+        "column": 29
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_dcd": {
+      "source": "T1-common/srams/bw_r_dcd.v",
+      "line": 53,
+      "definition": "bw_r_dcd",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "byte_wr_enable",
+        "dcache_alt_mx_sel_m",
+        "dcache_alt_mx_sel_wb",
+        "dcache_alt_rsel_way_m",
+        "dcache_alt_rsel_way_wb",
+        "dcache_raddr_m",
+        "dcache_rdata_w0_wb",
+        "dcache_rdata_w1_wb",
+        "dcache_rdata_w2_wb",
+        "dcache_rdata_w3_wb",
+        "dcache_rparity_w0_wb",
+        "dcache_rparity_w1_wb",
+        "dcache_rparity_w2_wb",
+        "dcache_rparity_w3_wb",
+        "dcache_rvld_m",
+        "dcache_rwaddr_m",
+        "dcache_wdata_m",
+        "dcache_wr_rway_m",
+        "rd_parity_err_w0_wb",
+        "rd_parity_err_w1_wb",
+        "rd_parity_err_w2_wb",
+        "rd_parity_err_w3_wb",
+        "temp_w0a_reg",
+        "temp_w1a_reg",
+        "temp_w2a_reg",
+        "temp_w3a_reg",
+        "wvld_m"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_89": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "bw_u1_minbuf_5x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 4299,
+      "definition": "bw_u1_minbuf_5x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_88": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_87": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_86": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 10
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_85": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 23
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_84": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 7
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_83": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_qctl2": {
+      "source": "T1-CPU/lsu/lsu_qctl2.v",
+      "line": 42,
+      "definition": "lsu_qctl2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_pcx_qmon": {
+      "source": "T1-CPU/lsu/lsu_pcx_qmon.v",
+      "line": 35,
+      "definition": "lsu_pcx_qmon",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_82": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu_rrobin_picker2": {
+      "source": "T1-CPU/lsu/lsu_rrobin_picker2.v",
+      "line": 36,
+      "definition": "lsu_rrobin_picker2",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_buf_30x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3234,
+      "definition": "bw_u1_buf_30x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffre_s_81": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s_80": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffre_s": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 284,
+      "definition": "dffre_s",
+      "configuration": "reusable",
+      "template": "dffre_s",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_79": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_78": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "lsu_qctl1": {
+      "source": "T1-CPU/lsu/lsu_qctl1.v",
+      "line": 41,
+      "definition": "lsu_qctl1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "lsu": {
+      "source": "T1-CPU/lsu/lsu.v",
+      "line": 37,
+      "definition": "lsu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sink_77": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 94
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_76": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 94
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_75": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 94
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_sscan": {
+      "source": "T1-CPU/ifu/sparc_ifu_sscan.v",
+      "line": 21,
+      "definition": "sparc_ifu_sscan",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_74": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 72
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_73": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 11
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_72": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 21
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_mbist": {
+      "source": "T1-CPU/ifu/sparc_ifu_mbist.v",
+      "line": 30,
+      "definition": "sparc_ifu_mbist",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_71": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 16
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_70": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 23
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_69": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffr_s_68": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 24
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_67": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 10
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_errctl": {
+      "source": "T1-CPU/ifu/sparc_ifu_errctl.v",
+      "line": 31,
+      "definition": "sparc_ifu_errctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sink": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_66": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 39
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_65": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 39
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_64": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 44
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_63": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 44
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_62": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 36
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_61": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux4ds_60": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_59": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_par16": {
+      "source": "T1-CPU/ifu/sparc_ifu_par16.v",
+      "line": 28,
+      "definition": "sparc_ifu_par16",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_par34": {
+      "source": "T1-CPU/ifu/sparc_ifu_par34.v",
+      "line": 28,
+      "definition": "sparc_ifu_par34",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_58": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 116
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_errdp": {
+      "source": "T1-CPU/ifu/sparc_ifu_errdp.v",
+      "line": 32,
+      "definition": "sparc_ifu_errdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sink_57": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 145
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_56": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 7
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_55": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 7
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_54": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 7
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds_53": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_52": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_invctl": {
+      "source": "T1-CPU/ifu/sparc_ifu_invctl.v",
+      "line": 36,
+      "definition": "sparc_ifu_invctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_51": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_rndrob": {
+      "source": "T1-CPU/ifu/sparc_ifu_rndrob.v",
+      "line": 31,
+      "definition": "sparc_ifu_rndrob",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_lfsr5": {
+      "source": "T1-CPU/ifu/sparc_ifu_lfsr5.v",
+      "line": 31,
+      "definition": "sparc_ifu_lfsr5",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_nand2_2x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 388,
+      "definition": "bw_u1_nand2_2x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_inv_10x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 161,
+      "definition": "bw_u1_inv_10x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_50": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_49": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_47": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_46": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffr_s_48": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_milfsm": {
+      "source": "T1-CPU/ifu/sparc_ifu_milfsm.v",
+      "line": 47,
+      "definition": "sparc_ifu_milfsm",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_ifqctl": {
+      "source": "T1-CPU/ifu/sparc_ifu_ifqctl.v",
+      "line": 35,
+      "definition": "sparc_ifu_ifqctl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sink_45": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_44": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 18
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es_43": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 12
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_42": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 16
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sink_240": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_swpla": {
+      "source": "T1-CPU/ifu/sparc_ifu_swpla.v",
+      "line": 31,
+      "definition": "sparc_ifu_swpla",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_41": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 145
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_40": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 145
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_39": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 39
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_38": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 41
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux4ds_37": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 41
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s_36": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 41
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_par32": {
+      "source": "T1-CPU/ifu/sparc_ifu_par32.v",
+      "line": 28,
+      "definition": "sparc_ifu_par32",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_cmp35": {
+      "source": "T1-CPU/ifu/sparc_ifu_cmp35.v",
+      "line": 29,
+      "definition": "sparc_ifu_cmp35",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_ifqdp": {
+      "source": "T1-CPU/ifu/sparc_ifu_ifqdp.v",
+      "line": 48,
+      "definition": "sparc_ifu_ifqdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_rf16x32": {
+      "source": "T1-common/srams/bw_r_rf16x32.v",
+      "line": 76,
+      "definition": "bw_r_rf16x32",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "bit_wen_d1",
+        "din_d1",
+        "rd_index_d1",
+        "rdreq_d1",
+        "wr_index_d1",
+        "wrreq_d1"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_idct_array": {
+      "source": "T1-common/srams/bw_r_idct.v",
+      "line": 141,
+      "definition": "bw_r_idct_array",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_data"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_idct": {
+      "source": "T1-common/srams/bw_r_idct.v",
+      "line": 52,
+      "definition": "bw_r_idct",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "dec_wrway_y",
+        "index_y",
+        "rdreq_y",
+        "wrreq_y"
+      ],
+      "signed_ports": []
+    },
+    "dffe_s_35": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 136
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux3ds_34": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 136
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_icd": {
+      "source": "T1-common/srams/bw_r_icd.v",
+      "line": 61,
+      "definition": "bw_r_icd",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "fetch_00_00",
+        "fetch_00_01",
+        "fetch_00_10",
+        "fetch_00_11",
+        "fetch_01_00",
+        "fetch_01_01",
+        "fetch_01_10",
+        "fetch_01_11",
+        "fetch_10_00",
+        "fetch_10_01",
+        "fetch_10_10",
+        "fetch_10_11",
+        "fetch_11_00",
+        "fetch_11_01",
+        "fetch_11_10",
+        "fetch_11_11",
+        "fetdata_s1",
+        "index_f",
+        "rdreq_f",
+        "topdata_s1",
+        "worden_f",
+        "wr_index0",
+        "wr_index1",
+        "wr_index2",
+        "wr_index3",
+        "wrreq_f",
+        "wrway_f"
+      ],
+      "signed_ports": []
+    },
+    "cmp_sram_redhdr": {
+      "source": "T1-common/common/cmp_sram_redhdr.v",
+      "line": 46,
+      "definition": "cmp_sram_redhdr",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_33": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 34
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_wseldp": {
+      "source": "T1-CPU/ifu/sparc_ifu_wseldp.v",
+      "line": 28,
+      "definition": "sparc_ifu_wseldp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_r_tlb_data_ram_fpga": {
+      "source": "T1-common/srams/bw_r_tlb_fpga.v",
+      "line": 883,
+      "definition": "bw_r_tlb_data_ram_fpga",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_tte_data_temp",
+        "rdwe",
+        "wr_tte_data_d"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_tlb_tag_ram_fpga": {
+      "source": "T1-common/srams/bw_r_tlb_fpga.v",
+      "line": 706,
+      "definition": "bw_r_tlb_tag_ram_fpga",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_tte_tag",
+        "tlb_entry_locked",
+        "tlb_entry_used",
+        "tmp_tag"
+      ],
+      "signed_ports": []
+    },
+    "bw_r_tlb_fpga": {
+      "source": "T1-common/srams/bw_r_tlb_fpga.v",
+      "line": 61,
+      "definition": "bw_r_tlb_fpga",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "ademap_hit",
+        "bypass_d",
+        "cache_ptag_w0_g",
+        "cache_ptag_w1_g",
+        "cache_ptag_w2_g",
+        "cache_ptag_w3_g",
+        "cache_set_vld_g",
+        "cam_data",
+        "cam_hit_any_or_bypass",
+        "cam_pid",
+        "cam_vld_tmp",
+        "demap_all",
+        "demap_auto",
+        "demap_other_tmp",
+        "rd_data",
+        "rd_tag",
+        "rst_tri_en_hi",
+        "rst_tri_en_lo",
+        "rw_index",
+        "rw_index_vld",
+        "tlb_entry_replace",
+        "tlb_entry_replace_d2",
+        "tlb_entry_vld",
+        "tlb_index",
+        "tlb_index_vld",
+        "tlb_not_writeable_d1",
+        "tlb_writeable",
+        "va_tag_plus",
+        "vrtl_pgnum_m",
+        "wr_vld_tmp"
+      ],
+      "signed_ports": []
+    },
+    "sink_0": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_32": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "bw_u1_inv_8x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 145,
+      "definition": "bw_u1_inv_8x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_muxi21_2x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 2976,
+      "definition": "bw_u1_muxi21_2x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_nand2_15x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 490,
+      "definition": "bw_u1_nand2_15x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_nand2_10x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 473,
+      "definition": "bw_u1_nand2_10x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_aoi21_4x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 1255,
+      "definition": "bw_u1_aoi21_4x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_inv_15x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 177,
+      "definition": "bw_u1_inv_15x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_buf_5x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3174,
+      "definition": "bw_u1_buf_5x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_buf_10x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3189,
+      "definition": "bw_u1_buf_10x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_nand2_4x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 422,
+      "definition": "bw_u1_nand2_4x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_aoi22_2x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 1345,
+      "definition": "bw_u1_aoi22_2x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_buf_20x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3219,
+      "definition": "bw_u1_buf_20x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_nand3_4x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 629,
+      "definition": "bw_u1_nand3_4x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_31": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_ctr5": {
+      "source": "T1-CPU/ifu/sparc_ifu_ctr5.v",
+      "line": 28,
+      "definition": "sparc_ifu_ctr5",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_30": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_fcl": {
+      "source": "T1-CPU/ifu/sparc_ifu_fcl.v",
+      "line": 43,
+      "definition": "sparc_ifu_fcl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffe_s": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 224,
+      "definition": "dffe_s",
+      "configuration": "reusable",
+      "template": "dffe_s",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_29": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_buffer": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 251,
+      "definition": "dp_buffer",
+      "configuration": "reusable",
+      "template": "dp_buffer",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_28": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_27": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 33
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_incr46": {
+      "source": "T1-CPU/ifu/sparc_ifu_incr46.v",
+      "line": 27,
+      "definition": "sparc_ifu_incr46",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux3ds_26": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 212,
+      "definition": "dp_mux3ds",
+      "configuration": "reusable",
+      "template": "dp_mux3ds",
+      "parameters": {
+        "SIZE": 49
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_25": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux3ds_24": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 212,
+      "definition": "dp_mux3ds",
+      "configuration": "reusable",
+      "template": "dp_mux3ds",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_23": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 48
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_22": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 49
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux4ds_21": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 49
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux3ds_20": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 212,
+      "definition": "dp_mux3ds",
+      "configuration": "reusable",
+      "template": "dp_mux3ds",
+      "parameters": {
+        "SIZE": 64
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux3ds": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 212,
+      "definition": "dp_mux3ds",
+      "configuration": "reusable",
+      "template": "dp_mux3ds",
+      "parameters": {
+        "SIZE": 13
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds_19": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 13
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_fdp": {
+      "source": "T1-CPU/ifu/sparc_ifu_fdp.v",
+      "line": 58,
+      "definition": "sparc_ifu_fdp",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux2es_18": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_17": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dp_mux2es": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 24,
+      "definition": "dp_mux2es",
+      "configuration": "reusable",
+      "template": "dp_mux2es",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_mux4ds": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 59,
+      "definition": "dp_mux4ds",
+      "configuration": "reusable",
+      "template": "dp_mux4ds",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_16": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 32
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_imd": {
+      "source": "T1-CPU/ifu/sparc_ifu_imd.v",
+      "line": 30,
+      "definition": "sparc_ifu_imd",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_15": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_14": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux2ds": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 552,
+      "definition": "mux2ds",
+      "configuration": "reusable",
+      "template": "mux2ds",
+      "parameters": {
+        "SIZE": 8
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_inv_20x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 193,
+      "definition": "bw_u1_inv_20x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "bw_u1_muxi21_6x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3001,
+      "definition": "bw_u1_muxi21_6x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds_13": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "zsoffm2_prim": {
+      "source": "T1-common/u1/u1.V",
+      "line": 4080,
+      "definition": "zsoffm2_prim",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "q_r"
+      ],
+      "signed_ports": []
+    },
+    "bw_u1_soffm2_4x": {
+      "source": "T1-common/u1/u1.V",
+      "line": 3397,
+      "definition": "bw_u1_soffm2_4x",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_12": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_11": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 6
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_dcl": {
+      "source": "T1-CPU/ifu/sparc_ifu_dcl.v",
+      "line": 55,
+      "definition": "sparc_ifu_dcl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sink_10": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 695,
+      "definition": "sink",
+      "configuration": "reusable",
+      "template": "sink",
+      "parameters": {
+        "SIZE": 52
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux3ds": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 599,
+      "definition": "mux3ds",
+      "configuration": "reusable",
+      "template": "mux3ds",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_7": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds_6": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 11
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "mux4ds_9": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dp_buffer_239": {
+      "source": "T1-common/common/swrvr_dlib.v",
+      "line": 251,
+      "definition": "dp_buffer",
+      "configuration": "reusable",
+      "template": "dp_buffer",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_lru4": {
+      "source": "T1-CPU/ifu/sparc_ifu_lru4.v",
+      "line": 30,
+      "definition": "sparc_ifu_lru4",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s_238": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 5
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_thrfsm": {
+      "source": "T1-CPU/ifu/sparc_ifu_thrfsm.v",
+      "line": 30,
+      "definition": "sparc_ifu_thrfsm",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_5": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffr_s_8": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 4
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_thrcmpl": {
+      "source": "T1-CPU/ifu/sparc_ifu_thrcmpl.v",
+      "line": 30,
+      "definition": "sparc_ifu_thrcmpl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dffr_s": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 118,
+      "definition": "dffr_s",
+      "configuration": "reusable",
+      "template": "dffr_s",
+      "parameters": {
+        "SIZE": 9
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dffrl_async": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 466,
+      "definition": "dffrl_async",
+      "configuration": "reusable",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "sparc_ifu_swl": {
+      "source": "T1-CPU/ifu/sparc_ifu_swl.v",
+      "line": 32,
+      "definition": "sparc_ifu_swl",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "dff_s_4": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 2
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s_3": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "dff_s": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 33,
+      "definition": "dff_s",
+      "configuration": "reusable",
+      "template": "dff_s",
+      "parameters": {
+        "SIZE": 1
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [
+        "q"
+      ],
+      "signed_ports": []
+    },
+    "mux4ds": {
+      "source": "T1-common/common/swrvr_clib.v",
+      "line": 642,
+      "definition": "mux4ds",
+      "configuration": "reusable",
+      "template": "mux4ds",
+      "parameters": {
+        "SIZE": 3
+      },
+      "declared_defaults": {
+        "SIZE": 1
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu_dec": {
+      "source": "T1-CPU/ifu/sparc_ifu_dec.v",
+      "line": 30,
+      "definition": "sparc_ifu_dec",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc_ifu": {
+      "source": "T1-CPU/ifu/sparc_ifu.v",
+      "line": 40,
+      "definition": "sparc_ifu",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "cpx_spc_rpt": {
+      "source": "T1-CPU/rtl/cpx_spc_rpt.v",
+      "line": 26,
+      "definition": "cpx_spc_rpt",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "cpx_spc_data_cx3",
+        "cpx_spc_data_rdy_cx3"
+      ],
+      "signed_ports": []
+    },
+    "cpx_spc_buf": {
+      "source": "T1-CPU/rtl/cpx_spc_buf.v",
+      "line": 25,
+      "definition": "cpx_spc_buf",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "sparc": {
+      "source": "T1-CPU/rtl/sparc.v",
+      "line": 27,
+      "definition": "sparc",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "s1_top": {
+      "source": "os2wb/s1_top.v",
+      "line": 26,
+      "definition": "s1_top",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "wb_conbus_arb": {
+      "source": "WB/wb_conbus_arb.v",
+      "line": 50,
+      "definition": "wb_conbus_arb",
+      "configuration": "fixed",
+      "parameters": {
+        "grant0": 0,
+        "grant1": 1,
+        "grant2": 2,
+        "grant3": 3,
+        "grant4": 4,
+        "grant5": 5,
+        "grant6": 6,
+        "grant7": 7
+      },
+      "fixed_reason": {
+        "code": "nondecimal_default",
+        "source": "WB/wb_conbus_arb.v",
+        "line": 65,
+        "column": 17
+      },
+      "startup_unknown": [
+        "state"
+      ],
+      "signed_ports": []
+    },
+    "wb_conbus_top": {
+      "source": "WB/wb_conbus_top.v",
+      "line": 60,
+      "definition": "wb_conbus_top",
+      "configuration": "fixed",
+      "parameters": {
+        "s0_addr_w": 1,
+        "s0_addr": 0,
+        "s1_addr_w": 41,
+        "s1_addr": 1099511758816,
+        "s2_addr_w": 56,
+        "s2_addr": "36028801312932545",
+        "s3_addr_w": 60,
+        "s3_addr": "576460821006920704",
+        "s4_addr_w": 37,
+        "s4_addr": 68719484927,
+        "s5_addr_w": 60,
+        "s5_addr": "288230440576221184",
+        "s6_addr_w": 60,
+        "s6_addr": "360288034614149120",
+        "s7_addr_w": 60,
+        "s7_addr": "432345628652077056"
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "WB/wb_conbus_top.v",
+        "line": 544,
+        "column": 15
+      },
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "W1": {
+      "source": "Top/W1.v",
+      "line": 22,
+      "definition": "W1",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    }
+  }
+}

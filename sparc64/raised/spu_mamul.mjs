@@ -1,0 +1,542 @@
+// ========== Copyright Header Begin ==========================================
+//
+// OpenSPARC T1 Processor File: spu_mamul.v
+// Copyright (c) 2006 Sun Microsystems, Inc.  All Rights Reserved.
+// DO NOT ALTER OR REMOVE COPYRIGHT NOTICES.
+//
+// The above named program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public
+// License version 2 as published by the Free Software Foundation.
+//
+// The above named program is distributed in the hope that it will be
+// useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+// General Public License for more details.
+//
+// You should have received a copy of the GNU General Public
+// License along with this work; if not, write to the Free Software
+// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+//
+// ========== Copyright Header End ============================================
+
+// Modified 2027-01-02 by circtio. Translated from W1 RTL to JavaScript for two-state simulation.
+// T1-CPU/spu/spu_mamul.v:27 (fixed configuration)
+import { defineModule } from '@circt/circt';
+import dff_sModule from './dff_s.mjs';
+import dffr_s_7Module from './dffr_s_7.mjs';
+import dffr_s_238Module from './dffr_s_238.mjs';
+
+const source = "T1-CPU/spu/spu_mamul.v";
+export default defineModule("spu_mamul", m => m.at(source, 27, () => {
+  const spu_mamul_memren = m.output("spu_mamul_memren", 1);
+  const spu_mamul_memwen = m.output("spu_mamul_memwen", 1);
+  const spu_mamul_rst_iptr = m.output("spu_mamul_rst_iptr", 1);
+  const spu_mamul_rst_jptr = m.output("spu_mamul_rst_jptr", 1);
+  const spu_mamul_incr_iptr = m.output("spu_mamul_incr_iptr", 1);
+  const spu_mamul_incr_jptr = m.output("spu_mamul_incr_jptr", 1);
+  const spu_mamul_a_rd_oprnd_sel = m.output("spu_mamul_a_rd_oprnd_sel", 1);
+  const spu_mamul_ax_rd_oprnd_sel = m.output("spu_mamul_ax_rd_oprnd_sel", 1);
+  const spu_mamul_b_rd_oprnd_sel = m.output("spu_mamul_b_rd_oprnd_sel", 1);
+  const spu_mamul_ba_rd_oprnd_sel = m.output("spu_mamul_ba_rd_oprnd_sel", 1);
+  const spu_mamul_m_rd_oprnd_sel = m.output("spu_mamul_m_rd_oprnd_sel", 1);
+  const spu_mamul_me_rd_oprnd_sel = m.output("spu_mamul_me_rd_oprnd_sel", 1);
+  const spu_mamul_n_rd_oprnd_sel = m.output("spu_mamul_n_rd_oprnd_sel", 1);
+  const spu_mamul_m_wr_oprnd_sel = m.output("spu_mamul_m_wr_oprnd_sel", 1);
+  const spu_mamul_me_wr_oprnd_sel = m.output("spu_mamul_me_wr_oprnd_sel", 1);
+  const spu_mamul_i_ptr_sel = m.output("spu_mamul_i_ptr_sel", 1);
+  const spu_mamul_iminus1_ptr_sel = m.output("spu_mamul_iminus1_ptr_sel", 1);
+  const spu_mamul_j_ptr_sel = m.output("spu_mamul_j_ptr_sel", 1);
+  const spu_mamul_iminusj_ptr_sel = m.output("spu_mamul_iminusj_ptr_sel", 1);
+  const spu_mamul_iminuslenminus1_sel = m.output("spu_mamul_iminuslenminus1_sel", 1);
+  const spu_mamul_jjptr_wen = m.output("spu_mamul_jjptr_wen", 1);
+  const spu_mamul_oprnd2_wen = m.output("spu_mamul_oprnd2_wen", 1);
+  const spu_mamul_oprnd2_bypass = m.output("spu_mamul_oprnd2_bypass", 1);
+  const spu_mamul_oprnd1_mxsel_l = m.output("spu_mamul_oprnd1_mxsel_l", 3);
+  const spu_mamul_oprnd1_wen = m.output("spu_mamul_oprnd1_wen", 1);
+  const spu_mul_req_vld = m.output("spu_mul_req_vld", 1);
+  const spu_mul_areg_shf = m.output("spu_mul_areg_shf", 1);
+  const spu_mul_acc = m.output("spu_mul_acc", 1);
+  const spu_mul_areg_rst = m.output("spu_mul_areg_rst", 1);
+  const spu_mamul_mul_done = m.output("spu_mamul_mul_done", 1);
+  const spu_mamul_jjptr_sel = m.output("spu_mamul_jjptr_sel", 1);
+  const spu_mamul_rst = m.output("spu_mamul_rst", 1);
+  const spu_maaeqb_jjptr_sel = m.input("spu_maaeqb_jjptr_sel", 1);
+  const spu_mactl_mulop = m.input("spu_mactl_mulop", 1);
+  const spu_maaddr_iequtwolenplus2 = m.input("spu_maaddr_iequtwolenplus2", 1);
+  const spu_maaddr_iequtwolenplus1 = m.input("spu_maaddr_iequtwolenplus1", 1);
+  const spu_maaddr_jequiminus1 = m.input("spu_maaddr_jequiminus1", 1);
+  const spu_maaddr_jequlen = m.input("spu_maaddr_jequlen", 1);
+  const spu_maaddr_halfpnt_set = m.input("spu_maaddr_halfpnt_set", 1);
+  const spu_mactl_iss_pulse_dly = m.input("spu_mactl_iss_pulse_dly", 1);
+  const spu_mared_oprnd2_wen = m.input("spu_mared_oprnd2_wen", 1);
+  const mul_spu_ack = m.input("mul_spu_ack", 1);
+  const mul_spu_shf_ack = m.input("mul_spu_shf_ack", 1);
+  const spu_maexp_start_mulred_anoteqb = m.input("spu_maexp_start_mulred_anoteqb", 1);
+  const spu_mactl_expop = m.input("spu_mactl_expop", 1);
+  const spu_maaddr_aequb = m.input("spu_maaddr_aequb", 1);
+  const spu_maaeqb_rst_iptr = m.input("spu_maaeqb_rst_iptr", 1);
+  const spu_maaeqb_rst_jptr = m.input("spu_maaeqb_rst_jptr", 1);
+  const spu_maaeqb_incr_iptr = m.input("spu_maaeqb_incr_iptr", 1);
+  const spu_maaeqb_incr_jptr = m.input("spu_maaeqb_incr_jptr", 1);
+  const spu_maaeqb_a_rd_oprnd_sel = m.input("spu_maaeqb_a_rd_oprnd_sel", 1);
+  const spu_maaeqb_ax_rd_oprnd_sel = m.input("spu_maaeqb_ax_rd_oprnd_sel", 1);
+  const spu_maaeqb_m_rd_oprnd_sel = m.input("spu_maaeqb_m_rd_oprnd_sel", 1);
+  const spu_maaeqb_me_rd_oprnd_sel = m.input("spu_maaeqb_me_rd_oprnd_sel", 1);
+  const spu_maaeqb_n_rd_oprnd_sel = m.input("spu_maaeqb_n_rd_oprnd_sel", 1);
+  const spu_maaeqb_m_wr_oprnd_sel = m.input("spu_maaeqb_m_wr_oprnd_sel", 1);
+  const spu_maaeqb_me_wr_oprnd_sel = m.input("spu_maaeqb_me_wr_oprnd_sel", 1);
+  const spu_maaeqb_iminus1_ptr_sel = m.input("spu_maaeqb_iminus1_ptr_sel", 1);
+  const spu_maaeqb_j_ptr_sel = m.input("spu_maaeqb_j_ptr_sel", 1);
+  const spu_maaeqb_iminusj_ptr_sel = m.input("spu_maaeqb_iminusj_ptr_sel", 1);
+  const spu_maaeqb_iminuslenminus1_sel = m.input("spu_maaeqb_iminuslenminus1_sel", 1);
+  const spu_maaeqb_jjptr_wen = m.input("spu_maaeqb_jjptr_wen", 1);
+  const spu_maaeqb_oprnd2_wen = m.input("spu_maaeqb_oprnd2_wen", 1);
+  const spu_maaeqb_oprnd2_bypass = m.input("spu_maaeqb_oprnd2_bypass", 1);
+  const spu_maaeqb_mul_req_vld = m.input("spu_maaeqb_mul_req_vld", 1);
+  const spu_maaeqb_mul_areg_shf = m.input("spu_maaeqb_mul_areg_shf", 1);
+  const spu_maaeqb_mul_acc = m.input("spu_maaeqb_mul_acc", 1);
+  const spu_maaeqb_mul_areg_rst = m.input("spu_maaeqb_mul_areg_rst", 1);
+  const spu_maaeqb_mul_done = m.input("spu_maaeqb_mul_done", 1);
+  const spu_maaeqb_oprnd1_mxsel = m.input("spu_maaeqb_oprnd1_mxsel", 2);
+  const spu_maaeqb_oprnd1_wen = m.input("spu_maaeqb_oprnd1_wen", 1);
+  const spu_mactl_kill_op = m.input("spu_mactl_kill_op", 1);
+  const spu_mactl_stxa_force_abort = m.input("spu_mactl_stxa_force_abort", 1);
+  const se = m.input("se", 1);
+  const reset = m.input("reset", 1);
+  const rclk = m.input("rclk", 1);
+
+  const tr2mwrite_frm_accumshft_pre = m.wire("tr2mwrite_frm_accumshft_pre", 1);
+  const tr2mwrite_frm_accumshft = m.wire("tr2mwrite_frm_accumshft", 1);
+  const tr2iloopa_frm_jloopn = m.wire("tr2iloopa_frm_jloopn", 1);
+  const spu_mamul_rd_aj = m.wire("spu_mamul_rd_aj", 1);
+  const spu_mamul_rd_biminusj = m.wire("spu_mamul_rd_biminusj", 1);
+  const spu_mamul_rd_mj = m.wire("spu_mamul_rd_mj", 1);
+  const spu_mamul_rd_niminusj = m.wire("spu_mamul_rd_niminusj", 1);
+  const spu_mamul_rd_ai = m.wire("spu_mamul_rd_ai", 1);
+  const spu_mamul_rd_b0 = m.wire("spu_mamul_rd_b0", 1);
+  const spu_mamul_wr_mi = m.wire("spu_mamul_wr_mi", 1);
+  const spu_mamul_wr_miminuslenminus1 = m.wire("spu_mamul_wr_miminuslenminus1", 1);
+  const spu_mamul_rd_n0 = m.wire("spu_mamul_rd_n0", 1);
+  const tr2accumshft_frm_mwrite = m.wire("tr2accumshft_frm_mwrite", 1);
+  const tr2accumshft_frm_iloopn = m.wire("tr2accumshft_frm_iloopn", 1);
+  const nxt_mwrite_state = m.wire("nxt_mwrite_state", 1);
+  const local_stxa_abort = m.wire("local_stxa_abort", 1);
+  const state_reset = m.wire("state_reset", 1);
+  const nxt_idle_state = m.wire("nxt_idle_state", 1);
+  const cur_idle_state = m.wire("cur_idle_state", 1);
+  const nxt_jloopa_state = m.wire("nxt_jloopa_state", 1);
+  const cur_jloopa_state = m.wire("cur_jloopa_state", 1);
+  const nxt_jloopb_state = m.wire("nxt_jloopb_state", 1);
+  const cur_jloopb_state = m.wire("cur_jloopb_state", 1);
+  const nxt_jloopn_state = m.wire("nxt_jloopn_state", 1);
+  const cur_jloopn_state = m.wire("cur_jloopn_state", 1);
+  const nxt_jloopm_state = m.wire("nxt_jloopm_state", 1);
+  const cur_jloopm_state = m.wire("cur_jloopm_state", 1);
+  const nxt_iloopa_state = m.wire("nxt_iloopa_state", 1);
+  const cur_iloopa_state = m.wire("cur_iloopa_state", 1);
+  const nxt_iloopb_state = m.wire("nxt_iloopb_state", 1);
+  const cur_iloopb_state = m.wire("cur_iloopb_state", 1);
+  const nxt_nprime_state = m.wire("nxt_nprime_state", 1);
+  const cur_nprime_state = m.wire("cur_nprime_state", 1);
+  const cur_mwrite_state = m.wire("cur_mwrite_state", 1);
+  const nxt_iloopn_state = m.wire("nxt_iloopn_state", 1);
+  const cur_iloopn_state = m.wire("cur_iloopn_state", 1);
+  const nxt_accumshft_state = m.wire("nxt_accumshft_state", 1);
+  const cur_accumshft_state = m.wire("cur_accumshft_state", 1);
+  const spu_maaddr_aequb_q = m.wire("spu_maaddr_aequb_q", 1);
+  const tr2mwrite_frm_jloopn = m.wire("tr2mwrite_frm_jloopn", 1);
+  const mul_result_c0 = m.wire("mul_result_c0", 1);
+  const mul_result_c1 = m.wire("mul_result_c1", 1);
+  const mul_result_c2 = m.wire("mul_result_c2", 1);
+  const mul_result_c3 = m.wire("mul_result_c3", 1);
+  const mul_result_c4 = m.wire("mul_result_c4", 1);
+  const mul_result_c5 = m.wire("mul_result_c5", 1);
+  const tr2idle_frm_accumshft = m.wire("tr2idle_frm_accumshft", 1);
+  const spu_mamul_mul_done_pre = m.wire("spu_mamul_mul_done_pre", 1);
+  const spu_mamul_mul_done_q = m.wire("spu_mamul_mul_done_q", 1);
+  const tr2iloopa_frm_jloopn_dly = m.wire("tr2iloopa_frm_jloopn_dly", 1);
+  const mulop_start = m.wire("mulop_start", 1);
+  const tr2jloopa_frm_accumshft = m.wire("tr2jloopa_frm_accumshft", 1);
+  const tr2jloopa_frm_accumshft_dly = m.wire("tr2jloopa_frm_accumshft_dly", 1);
+  const tr2jloopa_frm_jloopn = m.wire("tr2jloopa_frm_jloopn", 1);
+  const tr2iloopa_frm_idle = m.wire("tr2iloopa_frm_idle", 1);
+  const tr2iloopa_frm_idle_dly = m.wire("tr2iloopa_frm_idle_dly", 1);
+  const spu_mamul_wr_mi_oprnd2_wenbyp = m.wire("spu_mamul_wr_mi_oprnd2_wenbyp", 1);
+  const spu_mamul_wr_miminuslenminus1_oprnd2_wenbyp = m.wire("spu_mamul_wr_miminuslenminus1_oprnd2_wenbyp", 1);
+  const mamul_incr_iptr = m.wire("mamul_incr_iptr", 1);
+  const cur_accumshft_pulse = m.wire("cur_accumshft_pulse", 1);
+  const cur_accumshft_q = m.wire("cur_accumshft_q", 1);
+  const mamul_rst_jptr = m.wire("mamul_rst_jptr", 1);
+  const mamul_a_rd_oprnd_sel = m.wire("mamul_a_rd_oprnd_sel", 1);
+  const mamul_ax_rd_oprnd_sel = m.wire("mamul_ax_rd_oprnd_sel", 1);
+  const mamul_m_rd_oprnd_sel = m.wire("mamul_m_rd_oprnd_sel", 1);
+  const mamul_me_rd_oprnd_sel = m.wire("mamul_me_rd_oprnd_sel", 1);
+  const mamul_n_rd_oprnd_sel = m.wire("mamul_n_rd_oprnd_sel", 1);
+  const mamul_m_wr_oprnd_sel = m.wire("mamul_m_wr_oprnd_sel", 1);
+  const mamul_me_wr_oprnd_sel = m.wire("mamul_me_wr_oprnd_sel", 1);
+  const mamul_m_wr_oprnd2_wen = m.wire("mamul_m_wr_oprnd2_wen", 1);
+  const mamul_me_wr_oprnd2_wen = m.wire("mamul_me_wr_oprnd2_wen", 1);
+  const mamul_iminusj_ptr_sel = m.wire("mamul_iminusj_ptr_sel", 1);
+  const mamul_mul_req_vld_pre = m.wire("mamul_mul_req_vld_pre", 1);
+  const mamul_mul_req_vld = m.wire("mamul_mul_req_vld", 1);
+  const oprnd2_sel = m.wire("oprnd2_sel", 1);
+  const oprnd2_sel_q = m.wire("oprnd2_sel_q", 1);
+  const select_mamul = m.wire("select_mamul", 1);
+  const spu_mamul_memrd4op1 = m.wire("spu_mamul_memrd4op1", 1);
+  const spu_mamul_memrd4op1_q = m.wire("spu_mamul_memrd4op1_q", 1);
+  const spu_mamul_oprnd1_mxsel = m.wire("spu_mamul_oprnd1_mxsel", 2);
+  const spu_mamul_oprnd1_mxsel_ps = m.wire("spu_mamul_oprnd1_mxsel_ps", 3);
+  const idle_state_ff_si = m.wire("idle_state_ff_si", 1);
+  const jloopa_state_ff_si = m.wire("jloopa_state_ff_si", 1);
+  const jloopb_state_ff_si = m.wire("jloopb_state_ff_si", 1);
+  const jloopn_state_ff_si = m.wire("jloopn_state_ff_si", 1);
+  const jloopm_state_ff_si = m.wire("jloopm_state_ff_si", 1);
+  const iloopa_state_ff_si = m.wire("iloopa_state_ff_si", 1);
+  const iloopb_state_ff_si = m.wire("iloopb_state_ff_si", 1);
+  const nprime_state_ff_si = m.wire("nprime_state_ff_si", 1);
+  const mwrite_state_ff_si = m.wire("mwrite_state_ff_si", 1);
+  const iloopn_state_ff_si = m.wire("iloopn_state_ff_si", 1);
+  const accumshft_state_ff_si = m.wire("accumshft_state_ff_si", 1);
+  const spu_maaddr_aequb_ff_si = m.wire("spu_maaddr_aequb_ff_si", 1);
+  const mul_res_ff_din = m.wire("mul_res_ff_din", 5);
+  const mul_res_ff_q = m.wire("mul_res_ff_q", 5);
+  const mul_res_ff_si = m.wire("mul_res_ff_si", 5);
+  const muldone_dly_ff_si = m.wire("muldone_dly_ff_si", 1);
+  const tr2iloopa_frm_jloopn_dly_ff_si = m.wire("tr2iloopa_frm_jloopn_dly_ff_si", 1);
+  const tr2jloopa_frm_accumshft_dly_ff_si = m.wire("tr2jloopa_frm_accumshft_dly_ff_si", 1);
+  const tr2iloopa_frm_idle_ff_si = m.wire("tr2iloopa_frm_idle_ff_si", 1);
+  const tr2mwrite_frm_accumshft_ff_si = m.wire("tr2mwrite_frm_accumshft_ff_si", 1);
+  const memwen_dly_ff_si = m.wire("memwen_dly_ff_si", 1);
+  const cur_accumshft_pulse_ff_si = m.wire("cur_accumshft_pulse_ff_si", 1);
+  const mamul_mul_req_vld_ff_si = m.wire("mamul_mul_req_vld_ff_si", 1);
+  const oprnd2_wen_ff_si = m.wire("oprnd2_wen_ff_si", 1);
+  const spu_mamul_memrd4op1_ff_si = m.wire("spu_mamul_memrd4op1_ff_si", 1);
+  const spu_mamul_oprnd1_mxsel_0_0 = m.wire("spu_mamul_oprnd1_mxsel_0_0", 1);
+  const spu_mamul_oprnd1_mxsel_1_1 = m.wire("spu_mamul_oprnd1_mxsel_1_1", 1);
+  const spu_mamul_oprnd1_mxsel_ps_0_0 = m.wire("spu_mamul_oprnd1_mxsel_ps_0_0", 1);
+  const spu_mamul_oprnd1_mxsel_ps_1_1 = m.wire("spu_mamul_oprnd1_mxsel_ps_1_1", 1);
+  const spu_mamul_oprnd1_mxsel_ps_2_2 = m.wire("spu_mamul_oprnd1_mxsel_ps_2_2", 1);
+
+  const idle_state_ff = m.instance("idle_state_ff", dff_sModule, { SIZE: 1 });
+  idle_state_ff.field("din").connect(nxt_idle_state);
+  idle_state_ff.field("clk").connect(rclk);
+  cur_idle_state.connect(idle_state_ff.field("q"));
+  idle_state_ff.field("se").connect(se);
+  idle_state_ff.field("si").connect(idle_state_ff_si);
+
+  const jloopa_state_ff = m.instance("jloopa_state_ff", dffr_s_7Module, { SIZE: 1 });
+  jloopa_state_ff.field("din").connect(nxt_jloopa_state);
+  jloopa_state_ff.field("clk").connect(rclk);
+  jloopa_state_ff.field("rst").connect(state_reset);
+  cur_jloopa_state.connect(jloopa_state_ff.field("q"));
+  jloopa_state_ff.field("se").connect(se);
+  jloopa_state_ff.field("si").connect(jloopa_state_ff_si);
+
+  const jloopb_state_ff = m.instance("jloopb_state_ff", dffr_s_7Module, { SIZE: 1 });
+  jloopb_state_ff.field("din").connect(nxt_jloopb_state);
+  jloopb_state_ff.field("clk").connect(rclk);
+  jloopb_state_ff.field("rst").connect(state_reset);
+  cur_jloopb_state.connect(jloopb_state_ff.field("q"));
+  jloopb_state_ff.field("se").connect(se);
+  jloopb_state_ff.field("si").connect(jloopb_state_ff_si);
+
+  const jloopn_state_ff = m.instance("jloopn_state_ff", dffr_s_7Module, { SIZE: 1 });
+  jloopn_state_ff.field("din").connect(nxt_jloopn_state);
+  jloopn_state_ff.field("clk").connect(rclk);
+  jloopn_state_ff.field("rst").connect(state_reset);
+  cur_jloopn_state.connect(jloopn_state_ff.field("q"));
+  jloopn_state_ff.field("se").connect(se);
+  jloopn_state_ff.field("si").connect(jloopn_state_ff_si);
+
+  const jloopm_state_ff = m.instance("jloopm_state_ff", dffr_s_7Module, { SIZE: 1 });
+  jloopm_state_ff.field("din").connect(nxt_jloopm_state);
+  jloopm_state_ff.field("clk").connect(rclk);
+  jloopm_state_ff.field("rst").connect(state_reset);
+  cur_jloopm_state.connect(jloopm_state_ff.field("q"));
+  jloopm_state_ff.field("se").connect(se);
+  jloopm_state_ff.field("si").connect(jloopm_state_ff_si);
+
+  const iloopa_state_ff = m.instance("iloopa_state_ff", dffr_s_7Module, { SIZE: 1 });
+  iloopa_state_ff.field("din").connect(nxt_iloopa_state);
+  iloopa_state_ff.field("clk").connect(rclk);
+  iloopa_state_ff.field("rst").connect(state_reset);
+  cur_iloopa_state.connect(iloopa_state_ff.field("q"));
+  iloopa_state_ff.field("se").connect(se);
+  iloopa_state_ff.field("si").connect(iloopa_state_ff_si);
+
+  const iloopb_state_ff = m.instance("iloopb_state_ff", dffr_s_7Module, { SIZE: 1 });
+  iloopb_state_ff.field("din").connect(nxt_iloopb_state);
+  iloopb_state_ff.field("clk").connect(rclk);
+  iloopb_state_ff.field("rst").connect(state_reset);
+  cur_iloopb_state.connect(iloopb_state_ff.field("q"));
+  iloopb_state_ff.field("se").connect(se);
+  iloopb_state_ff.field("si").connect(iloopb_state_ff_si);
+
+  const nprime_state_ff = m.instance("nprime_state_ff", dffr_s_7Module, { SIZE: 1 });
+  nprime_state_ff.field("din").connect(nxt_nprime_state);
+  nprime_state_ff.field("clk").connect(rclk);
+  nprime_state_ff.field("rst").connect(state_reset);
+  cur_nprime_state.connect(nprime_state_ff.field("q"));
+  nprime_state_ff.field("se").connect(se);
+  nprime_state_ff.field("si").connect(nprime_state_ff_si);
+
+  const mwrite_state_ff = m.instance("mwrite_state_ff", dffr_s_7Module, { SIZE: 1 });
+  mwrite_state_ff.field("din").connect(nxt_mwrite_state);
+  mwrite_state_ff.field("clk").connect(rclk);
+  mwrite_state_ff.field("rst").connect(state_reset);
+  cur_mwrite_state.connect(mwrite_state_ff.field("q"));
+  mwrite_state_ff.field("se").connect(se);
+  mwrite_state_ff.field("si").connect(mwrite_state_ff_si);
+
+  const iloopn_state_ff = m.instance("iloopn_state_ff", dffr_s_7Module, { SIZE: 1 });
+  iloopn_state_ff.field("din").connect(nxt_iloopn_state);
+  iloopn_state_ff.field("clk").connect(rclk);
+  iloopn_state_ff.field("rst").connect(state_reset);
+  cur_iloopn_state.connect(iloopn_state_ff.field("q"));
+  iloopn_state_ff.field("se").connect(se);
+  iloopn_state_ff.field("si").connect(iloopn_state_ff_si);
+
+  const accumshft_state_ff = m.instance("accumshft_state_ff", dffr_s_7Module, { SIZE: 1 });
+  accumshft_state_ff.field("din").connect(nxt_accumshft_state);
+  accumshft_state_ff.field("clk").connect(rclk);
+  accumshft_state_ff.field("rst").connect(state_reset);
+  cur_accumshft_state.connect(accumshft_state_ff.field("q"));
+  accumshft_state_ff.field("se").connect(se);
+  accumshft_state_ff.field("si").connect(accumshft_state_ff_si);
+
+  const spu_maaddr_aequb_ff = m.instance("spu_maaddr_aequb_ff", dff_sModule, { SIZE: 1 });
+  spu_maaddr_aequb_ff.field("din").connect(spu_maaddr_aequb);
+  spu_maaddr_aequb_ff.field("clk").connect(rclk);
+  spu_maaddr_aequb_q.connect(spu_maaddr_aequb_ff.field("q"));
+  spu_maaddr_aequb_ff.field("se").connect(se);
+  spu_maaddr_aequb_ff.field("si").connect(spu_maaddr_aequb_ff_si);
+
+  const mul_res_ff = m.instance("mul_res_ff", dffr_s_238Module, { SIZE: 5 });
+  mul_res_ff.field("din").connect(mul_res_ff_din);
+  mul_res_ff.field("clk").connect(rclk);
+  mul_res_ff.field("rst").connect(state_reset);
+  mul_res_ff_q.connect(mul_res_ff.field("q"));
+  mul_res_ff.field("se").connect(se);
+  mul_res_ff.field("si").connect(mul_res_ff_si);
+
+  const muldone_dly_ff = m.instance("muldone_dly_ff", dff_sModule, { SIZE: 1 });
+  muldone_dly_ff.field("din").connect(spu_mamul_mul_done_pre);
+  muldone_dly_ff.field("clk").connect(rclk);
+  spu_mamul_mul_done_q.connect(muldone_dly_ff.field("q"));
+  muldone_dly_ff.field("se").connect(se);
+  muldone_dly_ff.field("si").connect(muldone_dly_ff_si);
+
+  const tr2iloopa_frm_jloopn_dly_ff = m.instance("tr2iloopa_frm_jloopn_dly_ff", dff_sModule, { SIZE: 1 });
+  tr2iloopa_frm_jloopn_dly_ff.field("din").connect(tr2iloopa_frm_jloopn);
+  tr2iloopa_frm_jloopn_dly_ff.field("clk").connect(rclk);
+  tr2iloopa_frm_jloopn_dly.connect(tr2iloopa_frm_jloopn_dly_ff.field("q"));
+  tr2iloopa_frm_jloopn_dly_ff.field("se").connect(se);
+  tr2iloopa_frm_jloopn_dly_ff.field("si").connect(tr2iloopa_frm_jloopn_dly_ff_si);
+
+  const tr2jloopa_frm_accumshft_dly_ff = m.instance("tr2jloopa_frm_accumshft_dly_ff", dffr_s_7Module, { SIZE: 1 });
+  tr2jloopa_frm_accumshft_dly_ff.field("din").connect(tr2jloopa_frm_accumshft);
+  tr2jloopa_frm_accumshft_dly_ff.field("clk").connect(rclk);
+  tr2jloopa_frm_accumshft_dly_ff.field("rst").connect(state_reset);
+  tr2jloopa_frm_accumshft_dly.connect(tr2jloopa_frm_accumshft_dly_ff.field("q"));
+  tr2jloopa_frm_accumshft_dly_ff.field("se").connect(se);
+  tr2jloopa_frm_accumshft_dly_ff.field("si").connect(tr2jloopa_frm_accumshft_dly_ff_si);
+
+  const tr2iloopa_frm_idle_ff = m.instance("tr2iloopa_frm_idle_ff", dff_sModule, { SIZE: 1 });
+  tr2iloopa_frm_idle_ff.field("din").connect(tr2iloopa_frm_idle);
+  tr2iloopa_frm_idle_ff.field("clk").connect(rclk);
+  tr2iloopa_frm_idle_dly.connect(tr2iloopa_frm_idle_ff.field("q"));
+  tr2iloopa_frm_idle_ff.field("se").connect(se);
+  tr2iloopa_frm_idle_ff.field("si").connect(tr2iloopa_frm_idle_ff_si);
+
+  const tr2mwrite_frm_accumshft_ff = m.instance("tr2mwrite_frm_accumshft_ff", dffr_s_7Module, { SIZE: 1 });
+  tr2mwrite_frm_accumshft_ff.field("din").connect(tr2mwrite_frm_accumshft_pre);
+  tr2mwrite_frm_accumshft_ff.field("clk").connect(rclk);
+  tr2mwrite_frm_accumshft_ff.field("rst").connect(state_reset);
+  tr2mwrite_frm_accumshft.connect(tr2mwrite_frm_accumshft_ff.field("q"));
+  tr2mwrite_frm_accumshft_ff.field("se").connect(se);
+  tr2mwrite_frm_accumshft_ff.field("si").connect(tr2mwrite_frm_accumshft_ff_si);
+
+  const memwen_dly_ff = m.instance("memwen_dly_ff", dff_sModule, { SIZE: 1 });
+  memwen_dly_ff.field("din").connect(mamul_incr_iptr);
+  memwen_dly_ff.field("clk").connect(rclk);
+  spu_mamul_memwen.connect(memwen_dly_ff.field("q"));
+  memwen_dly_ff.field("se").connect(se);
+  memwen_dly_ff.field("si").connect(memwen_dly_ff_si);
+
+  const cur_accumshft_pulse_ff = m.instance("cur_accumshft_pulse_ff", dff_sModule, { SIZE: 1 });
+  cur_accumshft_pulse_ff.field("din").connect(cur_accumshft_state);
+  cur_accumshft_pulse_ff.field("clk").connect(rclk);
+  cur_accumshft_q.connect(cur_accumshft_pulse_ff.field("q"));
+  cur_accumshft_pulse_ff.field("se").connect(se);
+  cur_accumshft_pulse_ff.field("si").connect(cur_accumshft_pulse_ff_si);
+
+  const mamul_mul_req_vld_ff = m.instance("mamul_mul_req_vld_ff", dffr_s_7Module, { SIZE: 1 });
+  mamul_mul_req_vld_ff.field("din").connect(mamul_mul_req_vld_pre);
+  mamul_mul_req_vld_ff.field("clk").connect(rclk);
+  mamul_mul_req_vld_ff.field("rst").connect(state_reset);
+  mamul_mul_req_vld.connect(mamul_mul_req_vld_ff.field("q"));
+  mamul_mul_req_vld_ff.field("se").connect(se);
+  mamul_mul_req_vld_ff.field("si").connect(mamul_mul_req_vld_ff_si);
+
+  const oprnd2_wen_ff = m.instance("oprnd2_wen_ff", dff_sModule, { SIZE: 1 });
+  oprnd2_wen_ff.field("din").connect(oprnd2_sel);
+  oprnd2_wen_ff.field("clk").connect(rclk);
+  oprnd2_sel_q.connect(oprnd2_wen_ff.field("q"));
+  oprnd2_wen_ff.field("se").connect(se);
+  oprnd2_wen_ff.field("si").connect(oprnd2_wen_ff_si);
+
+  const spu_mamul_memrd4op1_ff = m.instance("spu_mamul_memrd4op1_ff", dff_sModule, { SIZE: 1 });
+  spu_mamul_memrd4op1_ff.field("din").connect(spu_mamul_memrd4op1);
+  spu_mamul_memrd4op1_ff.field("clk").connect(rclk);
+  spu_mamul_memrd4op1_q.connect(spu_mamul_memrd4op1_ff.field("q"));
+  spu_mamul_memrd4op1_ff.field("se").connect(se);
+  spu_mamul_memrd4op1_ff.field("si").connect(spu_mamul_memrd4op1_ff_si);
+
+  m.at(source, 251, () => local_stxa_abort.connect(nxt_mwrite_state.and(spu_mactl_stxa_force_abort)));
+  m.at(source, 253, () => state_reset.connect(reset.or(spu_mactl_kill_op).or(local_stxa_abort)));
+  const tr2mwrite_frm_jloopn_part = cur_jloopn_state.and(mul_spu_ack);
+  m.at(source, 331, () => tr2mwrite_frm_jloopn.connect(tr2mwrite_frm_jloopn_part.and(spu_maaddr_halfpnt_set).and(spu_maaddr_jequlen)));
+  m.at(source, 337, () => mul_result_c0.connect(cur_nprime_state.and(mul_spu_ack).or(tr2mwrite_frm_jloopn)));
+  m.at(source, 351, () => tr2idle_frm_accumshft.connect(cur_accumshft_state.and(spu_maaddr_iequtwolenplus2).and(mul_spu_shf_ack)));
+  m.at(source, 354, () => spu_mamul_mul_done_pre.connect(tr2idle_frm_accumshft));
+  m.at(source, 361, () => spu_mamul_mul_done.connect(spu_mamul_mul_done_q.or(spu_maaeqb_mul_done).or(local_stxa_abort)));
+  m.at(source, 363, () => spu_mamul_rst_iptr.connect(tr2idle_frm_accumshft.or(spu_maaeqb_rst_iptr)));
+  const mulop_start_part = spu_mactl_iss_pulse_dly.and(spu_mactl_mulop).and(spu_maaddr_aequb_q.not());
+  m.at(source, 375, () => mulop_start.connect(mulop_start_part.or(spu_maexp_start_mulred_anoteqb)));
+  m.at(source, 378, () => spu_mul_areg_rst.connect(mulop_start.or(spu_maaeqb_mul_areg_rst)));
+  m.at(source, 379, () => spu_mamul_rst.connect(spu_mul_areg_rst));
+  m.at(source, 381, () => nxt_idle_state.connect(state_reset.or(tr2idle_frm_accumshft).or(cur_idle_state.and(mulop_start.not()))));
+  const tr2jloopa_frm_accumshft_part = spu_maaddr_iequtwolenplus1.not();
+  const tr2jloopa_frm_accumshft_part_1 = spu_maaddr_iequtwolenplus2.not();
+  const tr2jloopa_frm_accumshft_part_2 = cur_accumshft_state.and(tr2jloopa_frm_accumshft_part_1).and(tr2jloopa_frm_accumshft_part);
+  m.at(source, 387, () => tr2jloopa_frm_accumshft.connect(tr2jloopa_frm_accumshft_part_2.and(mul_spu_shf_ack)));
+  const tr2jloopa_frm_jloopn_part = spu_maaddr_halfpnt_set.not();
+  const tr2jloopa_frm_jloopn_part_1 = spu_maaddr_jequiminus1.not().and(tr2jloopa_frm_jloopn_part).or(spu_maaddr_jequlen.not().and(spu_maaddr_halfpnt_set));
+  m.at(source, 396, () => tr2jloopa_frm_jloopn.connect(tr2mwrite_frm_jloopn_part.and(tr2jloopa_frm_jloopn_part_1)));
+  m.at(source, 400, () => nxt_jloopa_state.connect(tr2jloopa_frm_jloopn.or(tr2jloopa_frm_accumshft_dly)));
+  m.at(source, 405, () => spu_mamul_jjptr_wen.connect(cur_jloopm_state.or(spu_maaeqb_jjptr_wen)));
+  m.at(source, 407, () => spu_mamul_incr_jptr.connect(tr2jloopa_frm_jloopn.or(spu_maaeqb_incr_jptr)));
+  m.at(source, 409, () => spu_mamul_jjptr_sel.connect(cur_jloopn_state.or(spu_maaeqb_jjptr_sel)));
+  m.at(source, 412, () => spu_mamul_rd_aj.connect(cur_jloopn_state.and(tr2jloopa_frm_jloopn_part_1).or(tr2jloopa_frm_accumshft_dly)));
+  const nxt_jloopb_state_part = mul_spu_ack.not();
+  m.at(source, 418, () => nxt_jloopb_state.connect(cur_jloopa_state.or(cur_jloopb_state.and(nxt_jloopb_state_part))));
+  m.at(source, 423, () => spu_mamul_rd_biminusj.connect(cur_jloopa_state));
+  m.at(source, 426, () => nxt_jloopm_state.connect(cur_jloopb_state.and(mul_spu_ack)));
+  m.at(source, 430, () => spu_mamul_rd_mj.connect(cur_jloopb_state));
+  m.at(source, 434, () => nxt_jloopn_state.connect(cur_jloopm_state.or(cur_jloopn_state.and(nxt_jloopb_state_part))));
+  m.at(source, 439, () => spu_mamul_rd_niminusj.connect(cur_jloopm_state));
+  m.at(source, 442, () => tr2iloopa_frm_jloopn.connect(tr2mwrite_frm_jloopn_part.and(spu_maaddr_jequiminus1).and(tr2jloopa_frm_jloopn_part)));
+  m.at(source, 445, () => tr2iloopa_frm_idle.connect(cur_idle_state.and(mulop_start)));
+  m.at(source, 454, () => nxt_iloopa_state.connect(tr2iloopa_frm_idle_dly.or(tr2iloopa_frm_jloopn)));
+  const spu_mamul_rd_ai_part = cur_jloopn_state.and(spu_maaddr_jequiminus1.and(tr2jloopa_frm_jloopn_part));
+  m.at(source, 463, () => spu_mamul_rd_ai.connect(spu_mamul_rd_ai_part.or(tr2iloopa_frm_idle_dly)));
+  m.at(source, 467, () => nxt_iloopb_state.connect(cur_iloopa_state.or(cur_iloopb_state.and(nxt_jloopb_state_part))));
+  m.at(source, 472, () => spu_mamul_rd_b0.connect(cur_iloopa_state));
+  m.at(source, 475, () => nxt_nprime_state.connect(cur_iloopb_state.and(mul_spu_ack).or(cur_nprime_state.and(nxt_jloopb_state_part))));
+  m.at(source, 483, () => tr2mwrite_frm_accumshft_pre.connect(cur_accumshft_state.and(mul_spu_shf_ack).and(spu_maaddr_iequtwolenplus1)));
+  m.at(source, 493, () => nxt_mwrite_state.connect(tr2mwrite_frm_accumshft.or(mul_result_c5)));
+  m.at(source, 499, () => spu_mamul_wr_mi_oprnd2_wenbyp.connect(nxt_mwrite_state.and(tr2jloopa_frm_jloopn_part)));
+  m.at(source, 500, () => spu_mamul_wr_miminuslenminus1_oprnd2_wenbyp.connect(nxt_mwrite_state.and(spu_maaddr_halfpnt_set)));
+  m.at(source, 503, () => nxt_iloopn_state.connect(cur_mwrite_state.and(tr2jloopa_frm_jloopn_part).or(cur_iloopn_state.and(nxt_jloopb_state_part))));
+  m.at(source, 508, () => spu_mamul_rd_n0.connect(cur_mwrite_state));
+  m.at(source, 511, () => tr2accumshft_frm_mwrite.connect(cur_mwrite_state.and(spu_maaddr_halfpnt_set)));
+  m.at(source, 512, () => tr2accumshft_frm_iloopn.connect(cur_iloopn_state.and(mul_spu_ack)));
+  m.at(source, 514, () => nxt_accumshft_state.connect(tr2accumshft_frm_mwrite.or(tr2accumshft_frm_iloopn).or(cur_accumshft_state.and(mul_spu_shf_ack.not()))));
+  m.at(source, 519, () => mamul_incr_iptr.connect(tr2accumshft_frm_mwrite.or(tr2accumshft_frm_iloopn)));
+  m.at(source, 521, () => spu_mamul_incr_iptr.connect(mamul_incr_iptr.or(spu_maaeqb_incr_iptr)));
+  m.at(source, 529, () => spu_mamul_wr_mi.connect(spu_mamul_memwen.and(tr2jloopa_frm_jloopn_part)));
+  m.at(source, 530, () => spu_mamul_wr_miminuslenminus1.connect(spu_mamul_memwen.and(spu_maaddr_halfpnt_set)));
+  m.at(source, 541, () => cur_accumshft_pulse.connect(cur_accumshft_q.not().and(cur_accumshft_state)));
+  const mamul_rst_jptr_part = cur_accumshft_pulse.and(spu_maaddr_halfpnt_set).and(tr2jloopa_frm_accumshft_part_1);
+  m.at(source, 543, () => mamul_rst_jptr.connect(mulop_start.or(tr2iloopa_frm_jloopn_dly).or(mamul_rst_jptr_part.and(tr2jloopa_frm_accumshft_part))));
+  m.at(source, 547, () => spu_mamul_rst_jptr.connect(mamul_rst_jptr.or(spu_maaeqb_rst_jptr)));
+  const spu_mamul_memren_part = spu_mamul_rd_aj.or(spu_mamul_rd_biminusj).or(spu_mamul_rd_mj).or(spu_mamul_rd_niminusj);
+  m.at(source, 553, () => spu_mamul_memren.connect(spu_mamul_memren_part.or(spu_mamul_rd_ai).or(spu_mamul_rd_b0).or(spu_mamul_rd_n0)));
+  const mamul_a_rd_oprnd_sel_part = spu_mactl_expop.not();
+  const mamul_a_rd_oprnd_sel_part_1 = spu_mamul_rd_aj.or(spu_mamul_rd_ai);
+  m.at(source, 562, () => mamul_a_rd_oprnd_sel.connect(mamul_a_rd_oprnd_sel_part_1.and(mamul_a_rd_oprnd_sel_part)));
+  m.at(source, 563, () => spu_mamul_a_rd_oprnd_sel.connect(mamul_a_rd_oprnd_sel.or(spu_maaeqb_a_rd_oprnd_sel)));
+  m.at(source, 565, () => mamul_ax_rd_oprnd_sel.connect(mamul_a_rd_oprnd_sel_part_1.and(spu_mactl_expop)));
+  m.at(source, 566, () => spu_mamul_ax_rd_oprnd_sel.connect(mamul_ax_rd_oprnd_sel.or(spu_maaeqb_ax_rd_oprnd_sel)));
+  const spu_mamul_b_rd_oprnd_sel_part = spu_mamul_rd_biminusj.or(spu_mamul_rd_b0);
+  m.at(source, 571, () => spu_mamul_b_rd_oprnd_sel.connect(spu_mamul_b_rd_oprnd_sel_part.and(mamul_a_rd_oprnd_sel_part)));
+  m.at(source, 579, () => spu_mamul_ba_rd_oprnd_sel.connect(spu_mamul_b_rd_oprnd_sel_part.and(spu_mactl_expop)));
+  m.at(source, 585, () => mamul_m_rd_oprnd_sel.connect(spu_mamul_rd_mj.and(mamul_a_rd_oprnd_sel_part)));
+  m.at(source, 586, () => spu_mamul_m_rd_oprnd_sel.connect(mamul_m_rd_oprnd_sel.or(spu_maaeqb_m_rd_oprnd_sel)));
+  m.at(source, 588, () => mamul_me_rd_oprnd_sel.connect(spu_mamul_rd_mj.and(spu_mactl_expop)));
+  m.at(source, 589, () => spu_mamul_me_rd_oprnd_sel.connect(mamul_me_rd_oprnd_sel.or(spu_maaeqb_me_rd_oprnd_sel)));
+  m.at(source, 593, () => mamul_n_rd_oprnd_sel.connect(spu_mamul_rd_niminusj.or(spu_mamul_rd_n0)));
+  m.at(source, 594, () => spu_mamul_n_rd_oprnd_sel.connect(mamul_n_rd_oprnd_sel.or(spu_maaeqb_n_rd_oprnd_sel)));
+  const mamul_m_wr_oprnd_sel_part = spu_mamul_wr_mi.or(spu_mamul_wr_miminuslenminus1);
+  m.at(source, 597, () => mamul_m_wr_oprnd_sel.connect(mamul_m_wr_oprnd_sel_part.and(mamul_a_rd_oprnd_sel_part)));
+  m.at(source, 599, () => spu_mamul_m_wr_oprnd_sel.connect(mamul_m_wr_oprnd_sel.or(spu_maaeqb_m_wr_oprnd_sel)));
+  m.at(source, 601, () => mamul_me_wr_oprnd_sel.connect(mamul_m_wr_oprnd_sel_part.and(spu_mactl_expop)));
+  m.at(source, 603, () => spu_mamul_me_wr_oprnd_sel.connect(mamul_me_wr_oprnd_sel.or(spu_maaeqb_me_wr_oprnd_sel)));
+  const mamul_m_wr_oprnd2_wen_part = spu_mamul_wr_mi_oprnd2_wenbyp.or(spu_mamul_wr_miminuslenminus1_oprnd2_wenbyp);
+  m.at(source, 607, () => mamul_m_wr_oprnd2_wen.connect(mamul_m_wr_oprnd2_wen_part.and(mamul_a_rd_oprnd_sel_part)));
+  m.at(source, 610, () => mamul_me_wr_oprnd2_wen.connect(mamul_m_wr_oprnd2_wen_part.and(spu_mactl_expop)));
+  m.at(source, 617, () => spu_mamul_i_ptr_sel.connect(spu_mamul_rd_ai));
+  m.at(source, 618, () => spu_mamul_iminus1_ptr_sel.connect(spu_mamul_wr_mi.or(spu_maaeqb_iminus1_ptr_sel)));
+  m.at(source, 620, () => spu_mamul_j_ptr_sel.connect(spu_mamul_rd_aj.or(spu_mamul_rd_mj).or(spu_maaeqb_j_ptr_sel)));
+  m.at(source, 622, () => mamul_iminusj_ptr_sel.connect(spu_mamul_rd_biminusj.or(spu_mamul_rd_niminusj)));
+  m.at(source, 625, () => spu_mamul_iminusj_ptr_sel.connect(mamul_iminusj_ptr_sel.or(spu_maaeqb_iminusj_ptr_sel)));
+  m.at(source, 628, () => spu_mamul_iminuslenminus1_sel.connect(spu_mamul_wr_miminuslenminus1.or(spu_maaeqb_iminuslenminus1_sel)));
+  const mamul_mul_req_vld_pre_part = nxt_jloopb_state.or(nxt_jloopn_state).or(nxt_iloopb_state).or(nxt_nprime_state);
+  m.at(source, 645, () => mamul_mul_req_vld_pre.connect(mamul_mul_req_vld_pre_part.or(nxt_iloopn_state)));
+  m.at(source, 658, () => spu_mul_req_vld.connect(mamul_mul_req_vld.or(spu_maaeqb_mul_req_vld)));
+  m.at(source, 662, () => spu_mul_areg_shf.connect(cur_accumshft_state.or(spu_maaeqb_mul_areg_shf)));
+  m.at(source, 670, () => oprnd2_sel.connect(nxt_jloopa_state.or(nxt_iloopa_state).or(nxt_jloopm_state)));
+  const spu_mamul_oprnd2_wen_part = oprnd2_sel_q.or(mamul_m_wr_oprnd2_wen).or(mamul_me_wr_oprnd2_wen);
+  m.at(source, 678, () => spu_mamul_oprnd2_wen.connect(spu_mamul_oprnd2_wen_part.or(spu_mared_oprnd2_wen).or(spu_maaeqb_oprnd2_wen)));
+  m.at(source, 682, () => spu_mamul_oprnd2_bypass.connect(mamul_m_wr_oprnd2_wen.or(mamul_me_wr_oprnd2_wen).or(spu_maaeqb_oprnd2_bypass)));
+  const spu_mul_acc_part = cur_nprime_state.not();
+  m.at(source, 689, () => spu_mul_acc.connect(mamul_mul_req_vld.and(spu_mul_acc_part).or(spu_maaeqb_mul_acc)));
+  m.at(source, 696, () => select_mamul.connect(cur_idle_state.not()));
+  m.at(source, 699, () => spu_mamul_memrd4op1.connect(spu_mamul_b_rd_oprnd_sel_part.or(spu_mamul_rd_n0).or(spu_mamul_rd_niminusj)));
+  m.at(source, 723, () => spu_mamul_oprnd1_mxsel_l.connect(spu_mamul_oprnd1_mxsel_ps.not()));
+  m.at(source, 725, () => spu_mamul_oprnd1_wen.connect(spu_mamul_memrd4op1_q.or(spu_maaeqb_oprnd1_wen)));
+  idle_state_ff_si.connect(m.lit(0, 1));
+  jloopa_state_ff_si.connect(m.lit(0, 1));
+  jloopb_state_ff_si.connect(m.lit(0, 1));
+  jloopn_state_ff_si.connect(m.lit(0, 1));
+  jloopm_state_ff_si.connect(m.lit(0, 1));
+  iloopa_state_ff_si.connect(m.lit(0, 1));
+  iloopb_state_ff_si.connect(m.lit(0, 1));
+  nprime_state_ff_si.connect(m.lit(0, 1));
+  mwrite_state_ff_si.connect(m.lit(0, 1));
+  iloopn_state_ff_si.connect(m.lit(0, 1));
+  accumshft_state_ff_si.connect(m.lit(0, 1));
+  spu_maaddr_aequb_ff_si.connect(m.lit(0, 1));
+  mul_res_ff_din.connect(m.cat(mul_result_c0, mul_result_c1, mul_result_c2, mul_result_c3, mul_result_c4));
+  m.at(source, 343, () => mul_result_c5.connect(mul_res_ff_q.bits(0)));
+  m.at(source, 343, () => mul_result_c4.connect(mul_res_ff_q.bits(1)));
+  m.at(source, 343, () => mul_result_c3.connect(mul_res_ff_q.bits(2)));
+  m.at(source, 343, () => mul_result_c2.connect(mul_res_ff_q.bits(3)));
+  m.at(source, 343, () => mul_result_c1.connect(mul_res_ff_q.bits(4)));
+  mul_res_ff_si.connect(m.lit(0, 5));
+  muldone_dly_ff_si.connect(m.lit(0, 1));
+  tr2iloopa_frm_jloopn_dly_ff_si.connect(m.lit(0, 1));
+  tr2jloopa_frm_accumshft_dly_ff_si.connect(m.lit(0, 1));
+  tr2iloopa_frm_idle_ff_si.connect(m.lit(0, 1));
+  tr2mwrite_frm_accumshft_ff_si.connect(m.lit(0, 1));
+  memwen_dly_ff_si.connect(m.lit(0, 1));
+  cur_accumshft_pulse_ff_si.connect(m.lit(0, 1));
+  mamul_mul_req_vld_ff_si.connect(m.lit(0, 1));
+  oprnd2_wen_ff_si.connect(m.lit(0, 1));
+  spu_mamul_memrd4op1_ff_si.connect(m.lit(0, 1));
+  const spu_mamul_oprnd1_mxsel_0_0_part = select_mamul.not();
+  const spu_mamul_oprnd1_mxsel_0_0_part_1 = spu_mamul_oprnd1_mxsel_0_0_part.and(spu_maaeqb_oprnd1_mxsel.bits(0));
+  const spu_mamul_oprnd1_mxsel_0_0_part_2 = select_mamul.and(spu_mul_acc_part.and(spu_mamul_memrd4op1_q.not()));
+  spu_mamul_oprnd1_mxsel_0_0.connect(spu_mamul_oprnd1_mxsel_0_0_part_2.or(spu_mamul_oprnd1_mxsel_0_0_part_1));
+  const spu_mamul_oprnd1_mxsel_1_1_part = spu_mamul_oprnd1_mxsel_0_0_part.and(spu_maaeqb_oprnd1_mxsel.bits(1));
+  spu_mamul_oprnd1_mxsel_1_1.connect(select_mamul.and(spu_mul_acc_part.and(spu_mamul_memrd4op1_q)).or(spu_mamul_oprnd1_mxsel_1_1_part));
+  m.at(source, 712, () => spu_mamul_oprnd1_mxsel.connect(m.cat(spu_mamul_oprnd1_mxsel_1_1, spu_mamul_oprnd1_mxsel_0_0)));
+  spu_mamul_oprnd1_mxsel_ps_0_0.connect(spu_mamul_oprnd1_mxsel_0_0);
+  const spu_mamul_oprnd1_mxsel_ps_1_1_part = spu_mamul_oprnd1_mxsel_0_0.not();
+  spu_mamul_oprnd1_mxsel_ps_1_1.connect(spu_mamul_oprnd1_mxsel_ps_1_1_part.and(spu_mamul_oprnd1_mxsel_1_1));
+  spu_mamul_oprnd1_mxsel_ps_2_2.connect(spu_mamul_oprnd1_mxsel_ps_1_1_part.and(spu_mamul_oprnd1_mxsel_1_1.not()));
+  m.at(source, 720, () => spu_mamul_oprnd1_mxsel_ps.connect(m.cat(
+    spu_mamul_oprnd1_mxsel_ps_2_2, spu_mamul_oprnd1_mxsel_ps_1_1,
+    spu_mamul_oprnd1_mxsel_ps_0_0
+  )));
+}));

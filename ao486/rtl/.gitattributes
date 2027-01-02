@@ -1,0 +1,4 @@
+# Preserve the exact bytes checked by the source profile.
+* -text
+# Context and removed lines must include upstream trailing whitespace.
+*.patch -whitespace

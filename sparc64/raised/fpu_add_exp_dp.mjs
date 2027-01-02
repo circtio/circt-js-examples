@@ -1,0 +1,535 @@
+// ========== Copyright Header Begin ==========================================
+//
+// OpenSPARC T1 Processor File: fpu_add_exp_dp.v
+// Copyright (c) 2006 Sun Microsystems, Inc.  All Rights Reserved.
+// DO NOT ALTER OR REMOVE COPYRIGHT NOTICES.
+//
+// The above named program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public
+// License version 2 as published by the Free Software Foundation.
+//
+// The above named program is distributed in the hope that it will be
+// useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+// General Public License for more details.
+//
+// You should have received a copy of the GNU General Public
+// License along with this work; if not, write to the Free Software
+// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+//
+// ========== Copyright Header End ============================================
+
+// Modified 2027-01-02 by circtio. Translated from W1 RTL to JavaScript for two-state simulation.
+// T1-FPU/fpu_add_exp_dp.v:28 (fixed configuration)
+import { defineModule } from '@circt/circt';
+import clken_bufModule from './clken_buf.mjs';
+import dffe_s_115Module from './dffe_s_115.mjs';
+import dffe_s_95Module from './dffe_s_95.mjs';
+import dffe_s_46Module from './dffe_s_46.mjs';
+import dffe_s_87Module from './dffe_s_87.mjs';
+import dff_s_118Module from './dff_s_118.mjs';
+
+const source = "T1-FPU/fpu_add_exp_dp.v";
+export default defineModule("fpu_add_exp_dp", m => m.at(source, 28, () => {
+  const inq_in1 = m.input("inq_in1", 11);
+  const inq_in2 = m.input("inq_in2", 11);
+  const inq_op = m.input("inq_op", 2);
+  const inq_op_7 = m.input("inq_op_7", 1);
+  const a1stg_step = m.input("a1stg_step", 1);
+  const a1stg_faddsubd = m.input("a1stg_faddsubd", 1);
+  const a1stg_faddsubs = m.input("a1stg_faddsubs", 1);
+  const a1stg_fsdtoix = m.input("a1stg_fsdtoix", 1);
+  const a6stg_step = m.input("a6stg_step", 1);
+  const a1stg_fstod = m.input("a1stg_fstod", 1);
+  const a1stg_fdtos = m.input("a1stg_fdtos", 1);
+  const a1stg_fstoi = m.input("a1stg_fstoi", 1);
+  const a1stg_fstox = m.input("a1stg_fstox", 1);
+  const a1stg_fdtoi = m.input("a1stg_fdtoi", 1);
+  const a1stg_fdtox = m.input("a1stg_fdtox", 1);
+  const a2stg_fsdtoix_fdtos = m.input("a2stg_fsdtoix_fdtos", 1);
+  const a2stg_faddsubop = m.input("a2stg_faddsubop", 1);
+  const a2stg_fitos = m.input("a2stg_fitos", 1);
+  const a2stg_fitod = m.input("a2stg_fitod", 1);
+  const a2stg_fxtos = m.input("a2stg_fxtos", 1);
+  const a2stg_fxtod = m.input("a2stg_fxtod", 1);
+  const a3stg_exp_7ff = m.input("a3stg_exp_7ff", 1);
+  const a3stg_exp_ff = m.input("a3stg_exp_ff", 1);
+  const a3stg_exp_add = m.input("a3stg_exp_add", 1);
+  const a3stg_inc_exp_inv = m.input("a3stg_inc_exp_inv", 1);
+  const a3stg_same_exp_inv = m.input("a3stg_same_exp_inv", 1);
+  const a3stg_dec_exp_inv = m.input("a3stg_dec_exp_inv", 1);
+  const a3stg_faddsubop = m.input("a3stg_faddsubop", 1);
+  const a3stg_fdtos_inv = m.input("a3stg_fdtos_inv", 1);
+  const a4stg_fixtos_fxtod_inv = m.input("a4stg_fixtos_fxtod_inv", 1);
+  const a4stg_shl_cnt = m.input("a4stg_shl_cnt", 6);
+  const a4stg_denorm_inv = m.input("a4stg_denorm_inv", 1);
+  const a4stg_rndadd_cout = m.input("a4stg_rndadd_cout", 1);
+  const add_exp_out_expinc = m.input("add_exp_out_expinc", 1);
+  const add_exp_out_exp = m.input("add_exp_out_exp", 1);
+  const add_exp_out_exp1 = m.input("add_exp_out_exp1", 1);
+  const a4stg_in_of = m.input("a4stg_in_of", 1);
+  const add_exp_out_expadd = m.input("add_exp_out_expadd", 1);
+  const a4stg_dblop = m.input("a4stg_dblop", 1);
+  const a4stg_to_0_inv = m.input("a4stg_to_0_inv", 1);
+  const fadd_clken_l = m.input("fadd_clken_l", 1);
+  const rclk = m.input("rclk", 1);
+  const a1stg_expadd3_11 = m.output("a1stg_expadd3_11", 1);
+  const a1stg_expadd1_11_0 = m.output("a1stg_expadd1_11_0", 12);
+  const a1stg_expadd4_inv = m.output("a1stg_expadd4_inv", 11);
+  const a1stg_expadd2_5_0 = m.output("a1stg_expadd2_5_0", 6);
+  const a2stg_exp = m.output("a2stg_exp", 12);
+  const a2stg_expadd = m.output("a2stg_expadd", 13);
+  const a3stg_exp_10_0 = m.output("a3stg_exp_10_0", 11);
+  const a4stg_exp_11_0 = m.output("a4stg_exp_11_0", 12);
+  const add_exp_out = m.output("add_exp_out", 11);
+  const se = m.input("se", 1);
+  const si = m.input("si", 1);
+  const so = m.output("so", 1);
+
+  const a1stg_in1 = m.wire("a1stg_in1", 11);
+  const a1stg_in1a = m.wire("a1stg_in1a", 11);
+  const a1stg_in2 = m.wire("a1stg_in2", 11);
+  const a1stg_in2a = m.wire("a1stg_in2a", 11);
+  const a1stg_dp_sngop = m.wire("a1stg_dp_sngop", 13);
+  const a1stg_dp_sngopa = m.wire("a1stg_dp_sngopa", 13);
+  const a1stg_dp_dblop = m.wire("a1stg_dp_dblop", 13);
+  const a1stg_dp_dblopa = m.wire("a1stg_dp_dblopa", 13);
+  const a1stg_op_7 = m.wire("a1stg_op_7", 3);
+  const a1stg_op_7_0 = m.wire("a1stg_op_7_0", 1);
+  const a1stg_expadd3_in1 = m.wire("a1stg_expadd3_in1", 11);
+  const a1stg_expadd3_in2_in = m.wire("a1stg_expadd3_in2_in", 11);
+  const a1stg_expadd3_in2 = m.wire("a1stg_expadd3_in2", 11);
+  const a1stg_expadd3 = m.wire("a1stg_expadd3", 13);
+  const a1stg_expadd1_in1 = m.wire("a1stg_expadd1_in1", 13);
+  const a1stg_expadd1_in2 = m.wire("a1stg_expadd1_in2", 13);
+  const a1stg_expadd1 = m.wire("a1stg_expadd1", 13);
+  const a1stg_expadd4_in1 = m.wire("a1stg_expadd4_in1", 13);
+  const a1stg_expadd4_in2 = m.wire("a1stg_expadd4_in2", 13);
+  const a1stg_expadd4 = m.wire("a1stg_expadd4", 13);
+  const a1stg_expadd2_in1 = m.wire("a1stg_expadd2_in1", 13);
+  const a1stg_expadd2 = m.wire("a1stg_expadd2", 13);
+  const a2stg_exp_in = m.wire("a2stg_exp_in", 13);
+  const a2stg_expa = m.wire("a2stg_expa", 13);
+  const a2stg_expadd_in2_in = m.wire("a2stg_expadd_in2_in", 13);
+  const a2stg_expadd_in2 = m.wire("a2stg_expadd_in2", 13);
+  const a3stg_exp_in = m.wire("a3stg_exp_in", 13);
+  const a3stg_exp = m.wire("a3stg_exp", 13);
+  const a3stg_exp_plus1 = m.wire("a3stg_exp_plus1", 13);
+  const a3stg_exp_minus1 = m.wire("a3stg_exp_minus1", 13);
+  const a4stg_exp_pre1_in = m.wire("a4stg_exp_pre1_in", 13);
+  const a4stg_exp_pre1 = m.wire("a4stg_exp_pre1", 13);
+  const a4stg_exp_pre3_in = m.wire("a4stg_exp_pre3_in", 13);
+  const a4stg_exp_pre3 = m.wire("a4stg_exp_pre3", 13);
+  const a4stg_exp_pre2_in = m.wire("a4stg_exp_pre2_in", 13);
+  const a4stg_exp_pre2 = m.wire("a4stg_exp_pre2", 13);
+  const a4stg_exp_pre4_in = m.wire("a4stg_exp_pre4_in", 13);
+  const a4stg_exp_pre4 = m.wire("a4stg_exp_pre4", 13);
+  const a4stg_exp = m.wire("a4stg_exp", 13);
+  const a4stg_exp2 = m.wire("a4stg_exp2", 13);
+  const a4stg_expinc = m.wire("a4stg_expinc", 13);
+  const a4stg_expadd_in2 = m.wire("a4stg_expadd_in2", 13);
+  const a4stg_expadd = m.wire("a4stg_expadd", 13);
+  const a4stg_expshl = m.wire("a4stg_expshl", 13);
+  const add_exp_out_in1 = m.wire("add_exp_out_in1", 11);
+  const add_exp_out1 = m.wire("add_exp_out1", 11);
+  const add_exp_out_in2 = m.wire("add_exp_out_in2", 11);
+  const add_exp_out2 = m.wire("add_exp_out2", 11);
+  const add_exp_out_in3 = m.wire("add_exp_out_in3", 11);
+  const add_exp_out3 = m.wire("add_exp_out3", 11);
+  const add_exp_out4 = m.wire("add_exp_out4", 11);
+  const se_l = m.wire("se_l", 1);
+  const clk = m.wire("clk", 1);
+  const i_a1stg_in1_q = m.wire("i_a1stg_in1_q", 11);
+  const i_a1stg_in1_si = m.wire("i_a1stg_in1_si", 11);
+  const i_a1stg_in1a_q = m.wire("i_a1stg_in1a_q", 11);
+  const i_a1stg_in1a_si = m.wire("i_a1stg_in1a_si", 11);
+  const i_a1stg_in2_q = m.wire("i_a1stg_in2_q", 11);
+  const i_a1stg_in2_si = m.wire("i_a1stg_in2_si", 11);
+  const i_a1stg_in2a_q = m.wire("i_a1stg_in2a_q", 11);
+  const i_a1stg_in2a_si = m.wire("i_a1stg_in2a_si", 11);
+  const i_a1stg_dp_sngop_din = m.wire("i_a1stg_dp_sngop_din", 13);
+  const i_a1stg_dp_sngop_q = m.wire("i_a1stg_dp_sngop_q", 13);
+  const i_a1stg_dp_sngop_si = m.wire("i_a1stg_dp_sngop_si", 13);
+  const i_a1stg_dp_sngopa_din = m.wire("i_a1stg_dp_sngopa_din", 13);
+  const i_a1stg_dp_sngopa_q = m.wire("i_a1stg_dp_sngopa_q", 13);
+  const i_a1stg_dp_sngopa_si = m.wire("i_a1stg_dp_sngopa_si", 13);
+  const i_a1stg_dp_dblop_din = m.wire("i_a1stg_dp_dblop_din", 13);
+  const i_a1stg_dp_dblop_q = m.wire("i_a1stg_dp_dblop_q", 13);
+  const i_a1stg_dp_dblop_si = m.wire("i_a1stg_dp_dblop_si", 13);
+  const i_a1stg_dp_dblopa_din = m.wire("i_a1stg_dp_dblopa_din", 13);
+  const i_a1stg_dp_dblopa_q = m.wire("i_a1stg_dp_dblopa_q", 13);
+  const i_a1stg_dp_dblopa_si = m.wire("i_a1stg_dp_dblopa_si", 13);
+  const i_a1stg_op_7_din = m.wire("i_a1stg_op_7_din", 4);
+  const i_a1stg_op_7_q = m.wire("i_a1stg_op_7_q", 4);
+  const i_a1stg_op_7_si = m.wire("i_a1stg_op_7_si", 4);
+  const i_a1stg_expadd3_in1_q = m.wire("i_a1stg_expadd3_in1_q", 11);
+  const i_a1stg_expadd3_in1_si = m.wire("i_a1stg_expadd3_in1_si", 11);
+  const i_a1stg_expadd3_in2_q = m.wire("i_a1stg_expadd3_in2_q", 11);
+  const i_a1stg_expadd3_in2_si = m.wire("i_a1stg_expadd3_in2_si", 11);
+  const i_a2stg_exp_din = m.wire("i_a2stg_exp_din", 12);
+  const i_a2stg_exp_q = m.wire("i_a2stg_exp_q", 12);
+  const i_a2stg_exp_si = m.wire("i_a2stg_exp_si", 12);
+  const i_a2stg_expa_q = m.wire("i_a2stg_expa_q", 13);
+  const i_a2stg_expa_si = m.wire("i_a2stg_expa_si", 13);
+  const i_a2stg_expadd2_in2_q = m.wire("i_a2stg_expadd2_in2_q", 13);
+  const i_a2stg_expadd2_in2_si = m.wire("i_a2stg_expadd2_in2_si", 13);
+  const i_a3stg_exp_q = m.wire("i_a3stg_exp_q", 13);
+  const i_a3stg_exp_si = m.wire("i_a3stg_exp_si", 13);
+  const i_a4stg_exp_pre1_q = m.wire("i_a4stg_exp_pre1_q", 13);
+  const i_a4stg_exp_pre1_si = m.wire("i_a4stg_exp_pre1_si", 13);
+  const i_a4stg_exp_pre3_q = m.wire("i_a4stg_exp_pre3_q", 13);
+  const i_a4stg_exp_pre3_si = m.wire("i_a4stg_exp_pre3_si", 13);
+  const i_a4stg_exp_pre2_q = m.wire("i_a4stg_exp_pre2_q", 13);
+  const i_a4stg_exp_pre2_si = m.wire("i_a4stg_exp_pre2_si", 13);
+  const i_a4stg_exp_pre4_q = m.wire("i_a4stg_exp_pre4_q", 13);
+  const i_a4stg_exp_pre4_si = m.wire("i_a4stg_exp_pre4_si", 13);
+  const i_a4stg_exp2_q = m.wire("i_a4stg_exp2_q", 13);
+  const i_a4stg_exp2_si = m.wire("i_a4stg_exp2_si", 13);
+  const i_add_exp_out1_q = m.wire("i_add_exp_out1_q", 11);
+  const i_add_exp_out1_si = m.wire("i_add_exp_out1_si", 11);
+  const i_add_exp_out2_q = m.wire("i_add_exp_out2_q", 11);
+  const i_add_exp_out2_si = m.wire("i_add_exp_out2_si", 11);
+  const i_add_exp_out3_q = m.wire("i_add_exp_out3_q", 11);
+  const i_add_exp_out3_si = m.wire("i_add_exp_out3_si", 11);
+  const i_add_exp_out4_din = m.wire("i_add_exp_out4_din", 11);
+  const i_add_exp_out4_q = m.wire("i_add_exp_out4_q", 11);
+  const i_add_exp_out4_si = m.wire("i_add_exp_out4_si", 11);
+
+  const ckbuf_add_exp_dp = m.instance("ckbuf_add_exp_dp", clken_bufModule);
+  clk.connect(ckbuf_add_exp_dp.field("clk"));
+  ckbuf_add_exp_dp.field("rclk").connect(rclk);
+  ckbuf_add_exp_dp.field("enb_l").connect(fadd_clken_l);
+  ckbuf_add_exp_dp.field("tmb_l").connect(se_l);
+
+  const i_a1stg_in1 = m.instance("i_a1stg_in1", dffe_s_115Module, { SIZE: 11 });
+  i_a1stg_in1.field("din").connect(inq_in1);
+  i_a1stg_in1.field("en").connect(a1stg_step);
+  i_a1stg_in1.field("clk").connect(clk);
+  i_a1stg_in1_q.connect(i_a1stg_in1.field("q"));
+  i_a1stg_in1.field("se").connect(se);
+  i_a1stg_in1.field("si").connect(i_a1stg_in1_si);
+
+  const i_a1stg_in1a = m.instance("i_a1stg_in1a", dffe_s_115Module, { SIZE: 11 });
+  i_a1stg_in1a.field("din").connect(inq_in1);
+  i_a1stg_in1a.field("en").connect(a1stg_step);
+  i_a1stg_in1a.field("clk").connect(clk);
+  i_a1stg_in1a_q.connect(i_a1stg_in1a.field("q"));
+  i_a1stg_in1a.field("se").connect(se);
+  i_a1stg_in1a.field("si").connect(i_a1stg_in1a_si);
+
+  const i_a1stg_in2 = m.instance("i_a1stg_in2", dffe_s_115Module, { SIZE: 11 });
+  i_a1stg_in2.field("din").connect(inq_in2);
+  i_a1stg_in2.field("en").connect(a1stg_step);
+  i_a1stg_in2.field("clk").connect(clk);
+  i_a1stg_in2_q.connect(i_a1stg_in2.field("q"));
+  i_a1stg_in2.field("se").connect(se);
+  i_a1stg_in2.field("si").connect(i_a1stg_in2_si);
+
+  const i_a1stg_in2a = m.instance("i_a1stg_in2a", dffe_s_115Module, { SIZE: 11 });
+  i_a1stg_in2a.field("din").connect(inq_in2);
+  i_a1stg_in2a.field("en").connect(a1stg_step);
+  i_a1stg_in2a.field("clk").connect(clk);
+  i_a1stg_in2a_q.connect(i_a1stg_in2a.field("q"));
+  i_a1stg_in2a.field("se").connect(se);
+  i_a1stg_in2a.field("si").connect(i_a1stg_in2a_si);
+
+  const i_a1stg_dp_sngop = m.instance("i_a1stg_dp_sngop", dffe_s_95Module, { SIZE: 13 });
+  i_a1stg_dp_sngop.field("din").connect(i_a1stg_dp_sngop_din);
+  i_a1stg_dp_sngop.field("en").connect(a1stg_step);
+  i_a1stg_dp_sngop.field("clk").connect(clk);
+  i_a1stg_dp_sngop_q.connect(i_a1stg_dp_sngop.field("q"));
+  i_a1stg_dp_sngop.field("se").connect(se);
+  i_a1stg_dp_sngop.field("si").connect(i_a1stg_dp_sngop_si);
+
+  const i_a1stg_dp_sngopa = m.instance("i_a1stg_dp_sngopa", dffe_s_95Module, { SIZE: 13 });
+  i_a1stg_dp_sngopa.field("din").connect(i_a1stg_dp_sngopa_din);
+  i_a1stg_dp_sngopa.field("en").connect(a1stg_step);
+  i_a1stg_dp_sngopa.field("clk").connect(clk);
+  i_a1stg_dp_sngopa_q.connect(i_a1stg_dp_sngopa.field("q"));
+  i_a1stg_dp_sngopa.field("se").connect(se);
+  i_a1stg_dp_sngopa.field("si").connect(i_a1stg_dp_sngopa_si);
+
+  const i_a1stg_dp_dblop = m.instance("i_a1stg_dp_dblop", dffe_s_95Module, { SIZE: 13 });
+  i_a1stg_dp_dblop.field("din").connect(i_a1stg_dp_dblop_din);
+  i_a1stg_dp_dblop.field("en").connect(a1stg_step);
+  i_a1stg_dp_dblop.field("clk").connect(clk);
+  i_a1stg_dp_dblop_q.connect(i_a1stg_dp_dblop.field("q"));
+  i_a1stg_dp_dblop.field("se").connect(se);
+  i_a1stg_dp_dblop.field("si").connect(i_a1stg_dp_dblop_si);
+
+  const i_a1stg_dp_dblopa = m.instance("i_a1stg_dp_dblopa", dffe_s_95Module, { SIZE: 13 });
+  i_a1stg_dp_dblopa.field("din").connect(i_a1stg_dp_dblopa_din);
+  i_a1stg_dp_dblopa.field("en").connect(a1stg_step);
+  i_a1stg_dp_dblopa.field("clk").connect(clk);
+  i_a1stg_dp_dblopa_q.connect(i_a1stg_dp_dblopa.field("q"));
+  i_a1stg_dp_dblopa.field("se").connect(se);
+  i_a1stg_dp_dblopa.field("si").connect(i_a1stg_dp_dblopa_si);
+
+  const i_a1stg_op_7 = m.instance("i_a1stg_op_7", dffe_s_46Module, { SIZE: 4 });
+  i_a1stg_op_7.field("din").connect(i_a1stg_op_7_din);
+  i_a1stg_op_7.field("en").connect(a1stg_step);
+  i_a1stg_op_7.field("clk").connect(clk);
+  i_a1stg_op_7_q.connect(i_a1stg_op_7.field("q"));
+  i_a1stg_op_7.field("se").connect(se);
+  i_a1stg_op_7.field("si").connect(i_a1stg_op_7_si);
+
+  const i_a1stg_expadd3_in1 = m.instance("i_a1stg_expadd3_in1", dffe_s_115Module, { SIZE: 11 });
+  i_a1stg_expadd3_in1.field("din").connect(inq_in1);
+  i_a1stg_expadd3_in1.field("en").connect(a1stg_step);
+  i_a1stg_expadd3_in1.field("clk").connect(clk);
+  i_a1stg_expadd3_in1_q.connect(i_a1stg_expadd3_in1.field("q"));
+  i_a1stg_expadd3_in1.field("se").connect(se);
+  i_a1stg_expadd3_in1.field("si").connect(i_a1stg_expadd3_in1_si);
+
+  const i_a1stg_expadd3_in2 = m.instance("i_a1stg_expadd3_in2", dffe_s_115Module, { SIZE: 11 });
+  i_a1stg_expadd3_in2.field("din").connect(a1stg_expadd3_in2_in);
+  i_a1stg_expadd3_in2.field("en").connect(a1stg_step);
+  i_a1stg_expadd3_in2.field("clk").connect(clk);
+  i_a1stg_expadd3_in2_q.connect(i_a1stg_expadd3_in2.field("q"));
+  i_a1stg_expadd3_in2.field("se").connect(se);
+  i_a1stg_expadd3_in2.field("si").connect(i_a1stg_expadd3_in2_si);
+
+  const i_a2stg_exp = m.instance("i_a2stg_exp", dffe_s_87Module, { SIZE: 12 });
+  i_a2stg_exp.field("din").connect(i_a2stg_exp_din);
+  i_a2stg_exp.field("en").connect(a6stg_step);
+  i_a2stg_exp.field("clk").connect(clk);
+  i_a2stg_exp_q.connect(i_a2stg_exp.field("q"));
+  i_a2stg_exp.field("se").connect(se);
+  i_a2stg_exp.field("si").connect(i_a2stg_exp_si);
+
+  const i_a2stg_expa = m.instance("i_a2stg_expa", dffe_s_95Module, { SIZE: 13 });
+  i_a2stg_expa.field("din").connect(a2stg_exp_in);
+  i_a2stg_expa.field("en").connect(a6stg_step);
+  i_a2stg_expa.field("clk").connect(clk);
+  i_a2stg_expa_q.connect(i_a2stg_expa.field("q"));
+  i_a2stg_expa.field("se").connect(se);
+  i_a2stg_expa.field("si").connect(i_a2stg_expa_si);
+
+  const i_a2stg_expadd2_in2 = m.instance("i_a2stg_expadd2_in2", dffe_s_95Module, { SIZE: 13 });
+  i_a2stg_expadd2_in2.field("din").connect(a2stg_expadd_in2_in);
+  i_a2stg_expadd2_in2.field("en").connect(a6stg_step);
+  i_a2stg_expadd2_in2.field("clk").connect(clk);
+  i_a2stg_expadd2_in2_q.connect(i_a2stg_expadd2_in2.field("q"));
+  i_a2stg_expadd2_in2.field("se").connect(se);
+  i_a2stg_expadd2_in2.field("si").connect(i_a2stg_expadd2_in2_si);
+
+  const i_a3stg_exp = m.instance("i_a3stg_exp", dffe_s_95Module, { SIZE: 13 });
+  i_a3stg_exp.field("din").connect(a3stg_exp_in);
+  i_a3stg_exp.field("en").connect(a6stg_step);
+  i_a3stg_exp.field("clk").connect(clk);
+  i_a3stg_exp_q.connect(i_a3stg_exp.field("q"));
+  i_a3stg_exp.field("se").connect(se);
+  i_a3stg_exp.field("si").connect(i_a3stg_exp_si);
+
+  const i_a4stg_exp_pre1 = m.instance("i_a4stg_exp_pre1", dff_s_118Module, { SIZE: 13 });
+  i_a4stg_exp_pre1.field("din").connect(a4stg_exp_pre1_in);
+  i_a4stg_exp_pre1.field("clk").connect(clk);
+  i_a4stg_exp_pre1_q.connect(i_a4stg_exp_pre1.field("q"));
+  i_a4stg_exp_pre1.field("se").connect(se);
+  i_a4stg_exp_pre1.field("si").connect(i_a4stg_exp_pre1_si);
+
+  const i_a4stg_exp_pre3 = m.instance("i_a4stg_exp_pre3", dff_s_118Module, { SIZE: 13 });
+  i_a4stg_exp_pre3.field("din").connect(a4stg_exp_pre3_in);
+  i_a4stg_exp_pre3.field("clk").connect(clk);
+  i_a4stg_exp_pre3_q.connect(i_a4stg_exp_pre3.field("q"));
+  i_a4stg_exp_pre3.field("se").connect(se);
+  i_a4stg_exp_pre3.field("si").connect(i_a4stg_exp_pre3_si);
+
+  const i_a4stg_exp_pre2 = m.instance("i_a4stg_exp_pre2", dff_s_118Module, { SIZE: 13 });
+  i_a4stg_exp_pre2.field("din").connect(a4stg_exp_pre2_in);
+  i_a4stg_exp_pre2.field("clk").connect(clk);
+  i_a4stg_exp_pre2_q.connect(i_a4stg_exp_pre2.field("q"));
+  i_a4stg_exp_pre2.field("se").connect(se);
+  i_a4stg_exp_pre2.field("si").connect(i_a4stg_exp_pre2_si);
+
+  const i_a4stg_exp_pre4 = m.instance("i_a4stg_exp_pre4", dff_s_118Module, { SIZE: 13 });
+  i_a4stg_exp_pre4.field("din").connect(a4stg_exp_pre4_in);
+  i_a4stg_exp_pre4.field("clk").connect(clk);
+  i_a4stg_exp_pre4_q.connect(i_a4stg_exp_pre4.field("q"));
+  i_a4stg_exp_pre4.field("se").connect(se);
+  i_a4stg_exp_pre4.field("si").connect(i_a4stg_exp_pre4_si);
+
+  const i_a4stg_exp2 = m.instance("i_a4stg_exp2", dffe_s_95Module, { SIZE: 13 });
+  i_a4stg_exp2.field("din").connect(a3stg_exp);
+  i_a4stg_exp2.field("en").connect(a6stg_step);
+  i_a4stg_exp2.field("clk").connect(clk);
+  i_a4stg_exp2_q.connect(i_a4stg_exp2.field("q"));
+  i_a4stg_exp2.field("se").connect(se);
+  i_a4stg_exp2.field("si").connect(i_a4stg_exp2_si);
+
+  const i_add_exp_out1 = m.instance("i_add_exp_out1", dffe_s_115Module, { SIZE: 11 });
+  i_add_exp_out1.field("din").connect(add_exp_out_in1);
+  i_add_exp_out1.field("en").connect(a6stg_step);
+  i_add_exp_out1.field("clk").connect(clk);
+  i_add_exp_out1_q.connect(i_add_exp_out1.field("q"));
+  i_add_exp_out1.field("se").connect(se);
+  i_add_exp_out1.field("si").connect(i_add_exp_out1_si);
+
+  const i_add_exp_out2 = m.instance("i_add_exp_out2", dffe_s_115Module, { SIZE: 11 });
+  i_add_exp_out2.field("din").connect(add_exp_out_in2);
+  i_add_exp_out2.field("en").connect(a6stg_step);
+  i_add_exp_out2.field("clk").connect(clk);
+  i_add_exp_out2_q.connect(i_add_exp_out2.field("q"));
+  i_add_exp_out2.field("se").connect(se);
+  i_add_exp_out2.field("si").connect(i_add_exp_out2_si);
+
+  const i_add_exp_out3 = m.instance("i_add_exp_out3", dffe_s_115Module, { SIZE: 11 });
+  i_add_exp_out3.field("din").connect(add_exp_out_in3);
+  i_add_exp_out3.field("en").connect(a6stg_step);
+  i_add_exp_out3.field("clk").connect(clk);
+  i_add_exp_out3_q.connect(i_add_exp_out3.field("q"));
+  i_add_exp_out3.field("se").connect(se);
+  i_add_exp_out3.field("si").connect(i_add_exp_out3_si);
+
+  const i_add_exp_out4 = m.instance("i_add_exp_out4", dffe_s_115Module, { SIZE: 11 });
+  i_add_exp_out4.field("din").connect(i_add_exp_out4_din);
+  i_add_exp_out4.field("en").connect(a6stg_step);
+  i_add_exp_out4.field("clk").connect(clk);
+  i_add_exp_out4_q.connect(i_add_exp_out4.field("q"));
+  i_add_exp_out4.field("se").connect(se);
+  i_add_exp_out4.field("si").connect(i_add_exp_out4_si);
+
+  m.at(source, 211, () => se_l.connect(se.not()));
+  const a1stg_expadd3_in2_in_part = inq_op.bits(1);
+  const a1stg_expadd3_in2_in_part_1 = m.cat(m.lit(255, 8), m.cat(...Array(3).fill(a1stg_expadd3_in2_in_part)));
+  m.at(source, 348, () => a1stg_expadd3_in2_in.connect(inq_in2.and(a1stg_expadd3_in2_in_part_1).not()));
+  const a1stg_expadd3_part = m.cat(m.lit(0, 2), a1stg_expadd3_in1).add(m.cat(m.lit(3, 2), a1stg_expadd3_in2)).resize(13);
+  m.at(source, 372, () => a1stg_expadd3.connect(a1stg_expadd3_part.add(m.lit(1, 13)).resize(13)));
+  m.at(source, 375, () => a1stg_expadd3_11.connect(a1stg_expadd3.bits(11)));
+  const a1stg_expadd1_in1_part = a1stg_dp_dblopa.and(m.cat(m.lit(0, 2), a1stg_in1)).or(a1stg_dp_sngopa.and(m.cat(m.lit(0, 5), a1stg_in1.bits(10, 3))));
+  m.at(source, 378, () => a1stg_expadd1_in1.connect(a1stg_expadd1_in1_part.or(m.cat(m.lit(0, 3), a1stg_op_7, m.lit(0, 6), a1stg_op_7_0))));
+  const a1stg_expadd1_in2_part = m.cat(m.lit(0, 5), a1stg_in2.bits(10, 3));
+  const a1stg_expadd1_in2_part_1 = m.cat(m.lit(0, 2), a1stg_in2);
+  const a1stg_expadd1_in2_part_2 = a1stg_dp_dblop.and(a1stg_expadd1_in2_part_1).or(a1stg_dp_sngop.and(a1stg_expadd1_in2_part));
+  m.at(source, 384, () => a1stg_expadd1_in2.connect(a1stg_expadd1_in2_part_2.not()));
+  m.at(source, 389, () => a1stg_expadd1.connect(a1stg_expadd1_in1.add(a1stg_expadd1_in2).resize(13).add(m.lit(1, 13)).resize(13)));
+  m.at(source, 392, () => a1stg_expadd1_11_0.connect(a1stg_expadd1.bits(11, 0)));
+  m.at(source, 394, () => a1stg_expadd4_in1.connect(a1stg_dp_dblopa.and(m.cat(m.lit(0, 2), a1stg_in2a)).or(a1stg_dp_sngopa.and(m.cat(m.lit(0, 5), a1stg_in2a.bits(10, 3))))));
+  const a1stg_expadd4_in2_part = m.cat(m.lit(0, 5), a1stg_in1a.bits(10, 3));
+  const a1stg_expadd4_in2_part_1 = m.cat(m.lit(0, 2), a1stg_in1a);
+  const a1stg_expadd4_in2_part_2 = a1stg_dp_dblop.and(a1stg_expadd4_in2_part_1).or(a1stg_dp_sngop.and(a1stg_expadd4_in2_part));
+  m.at(source, 399, () => a1stg_expadd4_in2.connect(a1stg_expadd4_in2_part_2.not()));
+  m.at(source, 404, () => a1stg_expadd4.connect(a1stg_expadd4_in1.add(a1stg_expadd4_in2).resize(13).add(m.lit(1, 13)).resize(13)));
+  m.at(source, 407, () => a1stg_expadd4_inv.connect(a1stg_expadd4.bits(10, 0).not()));
+  m.at(source, 409, () => a1stg_expadd2_in1.connect(a1stg_dp_dblopa.and(m.cat(m.lit(0, 2), a1stg_in2a)).or(a1stg_dp_sngopa.and(m.cat(m.lit(0, 5), a1stg_in2a.bits(10, 3))))));
+  m.at(source, 414, () => a1stg_expadd2.connect(a1stg_expadd2_in1.add(m.lit(1, 13)).resize(13)));
+  m.at(source, 416, () => a1stg_expadd2_5_0.connect(a1stg_expadd2.bits(5, 0)));
+  const a2stg_exp_in_part = m.cat(...Array(13).fill(a1stg_fstod));
+  const a2stg_exp_in_part_1 = a1stg_expadd1.bits(12);
+  const a2stg_exp_in_part_2 = m.cat(...Array(13).fill(a1stg_faddsubs.and(a2stg_exp_in_part_1)));
+  const a2stg_exp_in_part_3 = m.cat(...Array(13).fill(a1stg_fdtos));
+  const a2stg_exp_in_part_4 = m.cat(...Array(13).fill(a1stg_faddsubd.and(a2stg_exp_in_part_1)));
+  const a2stg_exp_in_part_5 = a2stg_exp_in_part_1.not();
+  const a2stg_exp_in_part_6 = m.cat(...Array(13).fill(a1stg_faddsubs.and(a2stg_exp_in_part_5)));
+  const a2stg_exp_in_part_7 = m.cat(...Array(13).fill(a1stg_faddsubd.and(a2stg_exp_in_part_5)));
+  const a2stg_exp_in_part_8 = a2stg_exp_in_part_7.and(a1stg_expadd4_in2_part_1).or(a2stg_exp_in_part_6.and(a1stg_expadd4_in2_part));
+  const a2stg_exp_in_part_9 = a2stg_exp_in_part_8.or(a2stg_exp_in_part_4.and(a1stg_expadd1_in2_part_1));
+  const a2stg_exp_in_part_10 = a2stg_exp_in_part_9.or(a2stg_exp_in_part_3.and(a1stg_expadd1_in2_part_1));
+  const a2stg_exp_in_part_11 = a2stg_exp_in_part_10.or(a2stg_exp_in_part_2.and(a1stg_expadd1_in2_part));
+  const a2stg_exp_in_part_12 = a2stg_exp_in_part_11.or(a2stg_exp_in_part.and(a1stg_expadd1_in2_part));
+  m.at(source, 418, () => a2stg_exp_in.connect(a2stg_exp_in_part_12.or(m.cat(...Array(13).fill(a1stg_fsdtoix)).and(a1stg_expadd2))));
+  const a2stg_expadd_in2_in_part = a2stg_exp_in_part.and(m.lit(0x380, 13)).or(a2stg_exp_in_part_3.and(m.lit(0x1c7f, 13)));
+  const a2stg_expadd_in2_in_part_1 = a2stg_expadd_in2_in_part.or(m.cat(...Array(13).fill(a1stg_fstoi)).and(m.lit(0x1f60, 13)));
+  const a2stg_expadd_in2_in_part_2 = a2stg_expadd_in2_in_part_1.or(m.cat(...Array(13).fill(a1stg_fstox)).and(m.lit(0x1f40, 13)));
+  const a2stg_expadd_in2_in_part_3 = a2stg_expadd_in2_in_part_2.or(m.cat(...Array(13).fill(a1stg_fdtoi)).and(m.lit(0x1be0, 13)));
+  m.at(source, 466, () => a2stg_expadd_in2_in.connect(a2stg_expadd_in2_in_part_3.or(m.cat(...Array(13).fill(a1stg_fdtox)).and(m.lit(0x1bc0, 13)))));
+  m.at(source, 500, () => a2stg_expadd.connect(a2stg_expa.add(a2stg_expadd_in2).resize(13).add(m.cat(m.lit(0, 12), a2stg_fsdtoix_fdtos)).resize(13)));
+  const a3stg_exp_in_part = a2stg_expadd.and(m.cat(...Array(13).fill(a2stg_expadd.bits(11).not())));
+  const a3stg_exp_in_part_1 = m.cat(...Array(13).fill(a2stg_faddsubop)).and(a2stg_expa).or(m.cat(...Array(13).fill(a2stg_fitos)).and(m.lit(158, 13)));
+  const a3stg_exp_in_part_2 = a3stg_exp_in_part_1.or(m.cat(...Array(13).fill(a2stg_fitod)).and(m.lit(0x41e, 13)));
+  const a3stg_exp_in_part_3 = a3stg_exp_in_part_2.or(m.cat(...Array(13).fill(a2stg_fxtos)).and(m.lit(190, 13)));
+  const a3stg_exp_in_part_4 = a3stg_exp_in_part_3.or(m.cat(...Array(13).fill(a2stg_fxtod)).and(m.lit(0x43e, 13)));
+  const a3stg_exp_in_part_5 = a3stg_exp_in_part_4.or(m.cat(...Array(13).fill(a3stg_exp_7ff)).and(m.lit(0x7ff, 13)));
+  const a3stg_exp_in_part_6 = a3stg_exp_in_part_5.or(m.cat(...Array(13).fill(a3stg_exp_ff)).and(m.lit(255, 13)));
+  m.at(source, 504, () => a3stg_exp_in.connect(a3stg_exp_in_part_6.or(m.cat(...Array(13).fill(a3stg_exp_add)).and(a3stg_exp_in_part))));
+  m.at(source, 533, () => a3stg_exp_10_0.connect(a3stg_exp.bits(10, 0)));
+  m.at(source, 545, () => a3stg_exp_plus1.connect(a3stg_exp.add(m.lit(1, 13)).resize(13)));
+  m.at(source, 547, () => a3stg_exp_minus1.connect(a3stg_exp.sub(m.lit(1, 13)).resize(13)));
+  const a4stg_exp_pre1_in_part = a3stg_faddsubop.and(a6stg_step);
+  const a4stg_exp_pre1_in_part_1 = m.cat(...Array(13).fill(a4stg_exp_pre1_in_part.and(a3stg_inc_exp_inv.not())));
+  m.at(source, 549, () => a4stg_exp_pre1_in.connect(a4stg_exp_pre1_in_part_1.and(a3stg_exp_plus1)));
+  const a4stg_exp_pre3_in_part = m.cat(...Array(13).fill(a4stg_exp_pre1_in_part.and(a3stg_dec_exp_inv.not())));
+  m.at(source, 564, () => a4stg_exp_pre3_in.connect(a4stg_exp_pre3_in_part.and(a3stg_exp_minus1)));
+  const a4stg_exp_pre2_in_part = m.cat(...Array(13).fill(a4stg_fixtos_fxtod_inv.not().and(a6stg_step)));
+  const a4stg_exp_pre2_in_part_1 = m.cat(...Array(13).fill(a3stg_fdtos_inv.not().and(a6stg_step))).and(a3stg_exp);
+  const a4stg_exp_pre2_in_part_2 = a4stg_exp_pre2_in_part_1.or(a4stg_exp_pre2_in_part.and(a4stg_expshl));
+  m.at(source, 579, () => a4stg_exp_pre2_in.connect(a4stg_exp_pre2_in_part_2.or(m.cat(...Array(13).fill(a6stg_step.not())).and(a4stg_exp))));
+  const a4stg_exp_pre4_in_part = m.cat(...Array(13).fill(a4stg_exp_pre1_in_part.and(a3stg_same_exp_inv.not())));
+  m.at(source, 597, () => a4stg_exp_pre4_in.connect(a4stg_exp_pre4_in_part.and(a3stg_exp)));
+  m.at(source, 633, () => a4stg_exp.connect(a4stg_exp_pre1.or(a4stg_exp_pre2).or(a4stg_exp_pre3).or(a4stg_exp_pre4)));
+  m.at(source, 638, () => a4stg_exp_11_0.connect(a4stg_exp.bits(11, 0)));
+  m.at(source, 640, () => a4stg_expinc.connect(a4stg_exp.add(m.lit(1, 13)).resize(13)));
+  m.at(source, 651, () => a4stg_expadd_in2.connect(m.cat(m.lit(0, 7), a4stg_shl_cnt).not()));
+  m.at(source, 653, () => a4stg_expadd.connect(a4stg_exp2.add(a4stg_expadd_in2).resize(13).add(m.lit(1, 13)).resize(13)));
+  m.at(source, 666, () => a4stg_expshl.connect(a4stg_expadd.and(m.cat(...Array(13).fill(a4stg_denorm_inv)))));
+  const add_exp_out_in1_part = m.cat(...Array(11).fill(add_exp_out_expadd)).and(a4stg_expshl.bits(10, 0));
+  const add_exp_out_in1_part_1 = m.cat(m.cat(...Array(3).fill(a4stg_dblop)), m.lit(127, 7), a4stg_to_0_inv);
+  const add_exp_out_in1_part_2 = m.cat(...Array(11).fill(a4stg_in_of)).and(add_exp_out_in1_part_1);
+  const add_exp_out_in1_part_3 = a4stg_exp.bits(10, 0);
+  const add_exp_out_in1_part_4 = m.cat(...Array(11).fill(add_exp_out_exp1)).and(add_exp_out_in1_part_3);
+  const add_exp_out_in1_part_5 = add_exp_out_in1_part_4.or(add_exp_out_in1_part_2).or(add_exp_out_in1_part);
+  m.at(source, 668, () => add_exp_out_in1.connect(add_exp_out_in1_part_5.not()));
+  const add_exp_out_in2_part = m.cat(...Array(11).fill(add_exp_out_expinc.and(a4stg_rndadd_cout)));
+  m.at(source, 687, () => add_exp_out_in2.connect(add_exp_out_in2_part.and(a4stg_expinc.bits(10, 0)).not()));
+  const add_exp_out_in3_part = m.cat(...Array(11).fill(add_exp_out_exp)).and(add_exp_out_in1_part_3);
+  m.at(source, 703, () => add_exp_out_in3.connect(add_exp_out_in3_part.not()));
+  const add_exp_out_part = add_exp_out1.and(add_exp_out2).and(add_exp_out3.or(add_exp_out4));
+  m.at(source, 730, () => add_exp_out.connect(add_exp_out_part.not()));
+  m.at(source, 233, () => a1stg_in1.connect(i_a1stg_in1_q));
+  i_a1stg_in1_si.connect(m.lit(0, 11));
+  m.at(source, 245, () => a1stg_in1a.connect(i_a1stg_in1a_q));
+  i_a1stg_in1a_si.connect(m.lit(0, 11));
+  m.at(source, 257, () => a1stg_in2.connect(i_a1stg_in2_q));
+  i_a1stg_in2_si.connect(m.lit(0, 11));
+  m.at(source, 269, () => a1stg_in2a.connect(i_a1stg_in2a_q));
+  i_a1stg_in2a_si.connect(m.lit(0, 11));
+  i_a1stg_dp_sngop_din.connect(m.cat(...Array(13).fill(inq_op.bits(0))));
+  m.at(source, 281, () => a1stg_dp_sngop.connect(i_a1stg_dp_sngop_q));
+  i_a1stg_dp_sngop_si.connect(m.lit(0, 13));
+  i_a1stg_dp_sngopa_din.connect(m.cat(...Array(13).fill(inq_op.bits(0))));
+  m.at(source, 293, () => a1stg_dp_sngopa.connect(i_a1stg_dp_sngopa_q));
+  i_a1stg_dp_sngopa_si.connect(m.lit(0, 13));
+  i_a1stg_dp_dblop_din.connect(m.cat(...Array(13).fill(a1stg_expadd3_in2_in_part)));
+  m.at(source, 305, () => a1stg_dp_dblop.connect(i_a1stg_dp_dblop_q));
+  i_a1stg_dp_dblop_si.connect(m.lit(0, 13));
+  i_a1stg_dp_dblopa_din.connect(m.cat(...Array(13).fill(a1stg_expadd3_in2_in_part)));
+  m.at(source, 317, () => a1stg_dp_dblopa.connect(i_a1stg_dp_dblopa_q));
+  i_a1stg_dp_dblopa_si.connect(m.lit(0, 13));
+  i_a1stg_op_7_din.connect(m.cat(...Array(4).fill(inq_op_7)));
+  m.at(source, 329, () => a1stg_op_7_0.connect(i_a1stg_op_7_q.bits(0)));
+  m.at(source, 329, () => a1stg_op_7.connect(i_a1stg_op_7_q.bits(3, 1)));
+  i_a1stg_op_7_si.connect(m.lit(0, 4));
+  m.at(source, 341, () => a1stg_expadd3_in1.connect(i_a1stg_expadd3_in1_q));
+  i_a1stg_expadd3_in1_si.connect(m.lit(0, 11));
+  m.at(source, 356, () => a1stg_expadd3_in2.connect(i_a1stg_expadd3_in2_q));
+  i_a1stg_expadd3_in2_si.connect(m.lit(0, 11));
+  i_a2stg_exp_din.connect(a2stg_exp_in.bits(11, 0));
+  m.at(source, 438, () => a2stg_exp.connect(i_a2stg_exp_q));
+  i_a2stg_exp_si.connect(m.lit(0, 12));
+  m.at(source, 450, () => a2stg_expa.connect(i_a2stg_expa_q));
+  i_a2stg_expa_si.connect(m.lit(0, 13));
+  m.at(source, 484, () => a2stg_expadd_in2.connect(i_a2stg_expadd2_in2_q));
+  i_a2stg_expadd2_in2_si.connect(m.lit(0, 13));
+  m.at(source, 526, () => a3stg_exp.connect(i_a3stg_exp_q));
+  i_a3stg_exp_si.connect(m.lit(0, 13));
+  m.at(source, 557, () => a4stg_exp_pre1.connect(i_a4stg_exp_pre1_q));
+  i_a4stg_exp_pre1_si.connect(m.lit(0, 13));
+  m.at(source, 572, () => a4stg_exp_pre3.connect(i_a4stg_exp_pre3_q));
+  i_a4stg_exp_pre3_si.connect(m.lit(0, 13));
+  m.at(source, 590, () => a4stg_exp_pre2.connect(i_a4stg_exp_pre2_q));
+  i_a4stg_exp_pre2_si.connect(m.lit(0, 13));
+  m.at(source, 605, () => a4stg_exp_pre4.connect(i_a4stg_exp_pre4_q));
+  i_a4stg_exp_pre4_si.connect(m.lit(0, 13));
+  m.at(source, 617, () => a4stg_exp2.connect(i_a4stg_exp2_q));
+  i_a4stg_exp2_si.connect(m.lit(0, 13));
+  m.at(source, 680, () => add_exp_out1.connect(i_add_exp_out1_q));
+  i_add_exp_out1_si.connect(m.lit(0, 11));
+  m.at(source, 696, () => add_exp_out2.connect(i_add_exp_out2_q));
+  i_add_exp_out2_si.connect(m.lit(0, 11));
+  m.at(source, 711, () => add_exp_out3.connect(i_add_exp_out3_q));
+  i_add_exp_out3_si.connect(m.lit(0, 11));
+  i_add_exp_out4_din.connect(m.cat(...Array(11).fill(a4stg_rndadd_cout)));
+  m.at(source, 723, () => add_exp_out4.connect(i_add_exp_out4_q));
+  i_add_exp_out4_si.connect(m.lit(0, 11));
+  so.connect(m.lit(0, 1));
+}));

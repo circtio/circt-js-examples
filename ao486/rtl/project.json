@@ -1,0 +1,318 @@
+{
+  "top": "ao486",
+  "modification": "Modified 2027-01-02 by circtio. Translated from ao486 RTL to JavaScript for two-state simulation.",
+  "upstream": "https://github.com/MiSTer-devel/ao486_MiSTer",
+  "revision": "7429fac61c51356d88a1caed49d079f7ce439479",
+  "translation_unit": "ao486_sources.sv",
+  "translation_sha256": "5019bd0ed6798dd08d45c1f1ec1e77e1da300c58d2fd2e14e1265cf725fb8929",
+  "include_dirs": [
+    ".",
+    "ao486"
+  ],
+  "models": {
+    "models/altdpram.v": "3c593df283b1b43cadcd8e53496f550a5e2b909073d38850a97b8329cb1795d4",
+    "models/altsyncram.v": "f08e0aa709f3b21fd057a136032d4cfc44e863b92e5755b0df011c62a4751530"
+  },
+  "patches": {
+    "observe.patch": "4175d4b38b05a5b899b1a282ab6bfe91c32b787ff3a1491ce0aa870ecf2fed59",
+    "ram_defaults.patch": "29c43447db31bfe1521c3d00d0ce2763bc4b5046b51978cb9e6795fa3f081797"
+  },
+  "excluded_monitors": [
+    "pipeline.cpu_export_inst"
+  ],
+  "files": {
+    "ao486/ao486.v": {
+      "source_sha256": "3e4456b16bb6c467cb6b474bb72f6b559d81d4cfb594a8f43c3f33cac83e6334",
+      "staged_sha256": "2aaf4c1c68a61d9007bb05010818ee003129ee274849ec71ae0abbccd7dc1e1a",
+      "line_map": [
+        [
+          1,
+          1
+        ],
+        [
+          30,
+          null
+        ],
+        [
+          59,
+          30
+        ],
+        [
+          571,
+          null
+        ],
+        [
+          589,
+          542
+        ],
+        [
+          828,
+          null
+        ],
+        [
+          840,
+          781
+        ]
+      ]
+    },
+    "ao486/autogen/decode_commands.v": {
+      "source_sha256": "19f9f96981989859a04b97fe11d6bb0863cd2a75af2145d39567e453f7f72881"
+    },
+    "ao486/autogen/defines.v": {
+      "source_sha256": "9ba3c2e6ac35c8af824dcaad0be94b261b36fa6282377a5d5ebd602dcecb8965"
+    },
+    "ao486/autogen/exception.v": {
+      "source_sha256": "5e42111ed045bb6193affa0b2235d42de082f1d5acf41f20015d459ebd01fe5e"
+    },
+    "ao486/autogen/execute_commands.v": {
+      "source_sha256": "88bd2b9a683e5faaf7210f6fabdd846191982a0746d14b79d1dec1ec46ccf424"
+    },
+    "ao486/autogen/memory_write.v": {
+      "source_sha256": "457bca4c8f082f6c2c4aa5c9dd25698ecc9c60cad74e6143c04d61f21917907f"
+    },
+    "ao486/autogen/microcode_commands.v": {
+      "source_sha256": "e69c553feaccaf52ab626e064c908ecf90caf92a2a5bf1590164b9c70fc6a47d"
+    },
+    "ao486/autogen/prefetch_control.v": {
+      "source_sha256": "616e0d5b13c0c9efe8a8dc4292655ff70352638b2b18cb43465ce76cfd8f8038"
+    },
+    "ao486/autogen/read_commands.v": {
+      "source_sha256": "1cc4839928c6430f7f9c38eef97a81bdb13a4ffea9ca0b4269ea3c43c190e71b"
+    },
+    "ao486/autogen/tlb.v": {
+      "source_sha256": "e40ded90bf29ed1133c19ad4abdaefeb0fbd3937a8da58c109e6a1d159d1a682"
+    },
+    "ao486/autogen/write_commands.v": {
+      "source_sha256": "2b373975b7ac071144ebffcc256680439240ede3e01ce4f357f420ae087baa5a"
+    },
+    "ao486/defines.v": {
+      "source_sha256": "796990764ec5722e2bdf547a96bed20c91e47424d12994aff4fb1ec053b927be"
+    },
+    "ao486/exception.v": {
+      "source_sha256": "9962ee8b9f8c3c74eb3967ee6230670554384d9a1635c4f8482fc7891154121c"
+    },
+    "ao486/global_regs.v": {
+      "source_sha256": "e6440e791212031ec4d9ae3879bf65eb3913b98be22d369a3d3785ed297d4824"
+    },
+    "ao486/memory/avalon_mem.v": {
+      "source_sha256": "d3c5cb583c76eda1dc830595b17f55c672e3264819d8a380920e79de30da41ff"
+    },
+    "ao486/memory/icache.v": {
+      "source_sha256": "6f0d72545a92cf5f74d288cafc9f80b2ed7ffcd906076d2850e11e81ed1250fa"
+    },
+    "ao486/memory/link_dcacheread.v": {
+      "source_sha256": "88b998a956f91f506ae51cbaa4f50f3a9b896492a08bd7fbe8605308ec36ada5"
+    },
+    "ao486/memory/link_dcachewrite.v": {
+      "source_sha256": "85196890f6f8fab6fc6855e198bd5f36e2f203e763f034aa654cd184cf55c19d"
+    },
+    "ao486/memory/memory.v": {
+      "source_sha256": "81eccfeb0eba766f64396f8abfb2b4545e23ca995043ab07a4b6240df8619689"
+    },
+    "ao486/memory/memory_read.v": {
+      "source_sha256": "9b14f06b63be7e5f4fa9b1e7554f08d242be0a67327232efd75f46bec117b16a"
+    },
+    "ao486/memory/memory_write.v": {
+      "source_sha256": "340d40011701713490163469c5a87312d36a99c9a47c01a26dfafdb619612249"
+    },
+    "ao486/memory/prefetch.v": {
+      "source_sha256": "1d8384e0e85e99e96142df486585d8144555f8b9e5d198af1a0a30060bca67a7"
+    },
+    "ao486/memory/prefetch_control.v": {
+      "source_sha256": "6eaad076f9f13e9e17204b6d4c0817346562946df0929981e3f91fd05de47a8f"
+    },
+    "ao486/memory/prefetch_fifo.v": {
+      "source_sha256": "c3dbc6f607127c45c9c1bcba6ebcb251d1fbceb0a0b4c8cc84ee7e96c22d73bb"
+    },
+    "ao486/memory/tlb.v": {
+      "source_sha256": "c97c85b2b7d1b29372a76543faf297bff4d33b9089bb5301b65f2403ccae30a7"
+    },
+    "ao486/memory/tlb_memtype.v": {
+      "source_sha256": "ef4952c687b6c62a0736b351e8370bd2d0fb4a68ef65d34da848dddda2c94b9b"
+    },
+    "ao486/memory/tlb_regs.v": {
+      "source_sha256": "16c938786a8f1a36577dec0bb5c065cbf19e0f8cc6bc2899fc28658935a820fd"
+    },
+    "ao486/pipeline/condition.v": {
+      "source_sha256": "865728a7a0cbb20ea2ef0f6d152146b94a37dc65b580a8c0a2f3363fc601058a"
+    },
+    "ao486/pipeline/decode.v": {
+      "source_sha256": "9022e7360220e80b375c3e5bbf365d9c9edc4b2118ee9a07c445828f1fa6cdd3"
+    },
+    "ao486/pipeline/decode_commands.v": {
+      "source_sha256": "e23dd7c4ab7c4ae4d99324ee7738f22126f32be2206a7cac013af1473d32a414"
+    },
+    "ao486/pipeline/decode_prefix.v": {
+      "source_sha256": "13e8914049334f7066e187fd5e72b7f90b09c02d188ab9c224dd1d9f9f344ada"
+    },
+    "ao486/pipeline/decode_ready.v": {
+      "source_sha256": "82f2cb8dab44f79708c35a7ce0d5590a3efb07525d602ddd5402ea46dcefe071"
+    },
+    "ao486/pipeline/decode_regs.v": {
+      "source_sha256": "6bbd90e71c350dfdf24db38279e8eed61f43e1f123ddfec4675c552e829a0031"
+    },
+    "ao486/pipeline/execute.v": {
+      "source_sha256": "55f7c8b6a5dc2092b892e8f36179a3e457f6a860984f3d580cf4457d81b7df0c"
+    },
+    "ao486/pipeline/execute_commands.v": {
+      "source_sha256": "4f07e88e5bf7d39adca0199b3ddd360b5b98716f0e714356130355a159304567"
+    },
+    "ao486/pipeline/execute_divide.v": {
+      "source_sha256": "339a034396014d5e7da0d56f44bfec3427f1d113a3b19c2757b071fe52323317"
+    },
+    "ao486/pipeline/execute_multiply.v": {
+      "source_sha256": "bde76695824e5fa99e08a2ae06b9cde6a3d633eb41af66e8de41e4497d8b190b"
+    },
+    "ao486/pipeline/execute_offset.v": {
+      "source_sha256": "0ec4547878ef19d00a5098b626c624d8388b311b2b6029a3c9fab9a8534a7452"
+    },
+    "ao486/pipeline/execute_shift.v": {
+      "source_sha256": "16f0100c77e5a05a523c2e4be36bbcda1590382f01ef08b943369c2e657cbe20"
+    },
+    "ao486/pipeline/fetch.v": {
+      "source_sha256": "1f4d1ba9997731cd15207e2b882d0c84a3d92c03045442608eb64dc276b4b45f"
+    },
+    "ao486/pipeline/microcode.v": {
+      "source_sha256": "0116bf4210f73d15b0203bfd0f4f944ca20388ed8b5e3e403b6691bb5546ab14"
+    },
+    "ao486/pipeline/microcode_commands.v": {
+      "source_sha256": "dd54ce16f15cd28063abc741626fe96015ee2cd24c00e4f26573ca0462ae6d3b"
+    },
+    "ao486/pipeline/pipeline.v": {
+      "source_sha256": "f0bec280b6903dae5d7b1d2c34a2a6e5a4c0560010ffaaef3625e5cc0b549a1b",
+      "staged_sha256": "fcd419e7743ec72277a12df5168b01d835b1fe788c47c5895dc0a0b30ff7f8d1",
+      "line_map": [
+        [
+          1,
+          1
+        ],
+        [
+          30,
+          null
+        ],
+        [
+          48,
+          30
+        ],
+        [
+          1170,
+          null
+        ],
+        [
+          1173,
+          1152
+        ],
+        [
+          1439,
+          null
+        ],
+        [
+          1456,
+          1436
+        ]
+      ]
+    },
+    "ao486/pipeline/read.v": {
+      "source_sha256": "4d5471b4f138f10ff4e9cba60d80a9f8b6745f10a47ecbd50b3a42181f2e8e22"
+    },
+    "ao486/pipeline/read_commands.v": {
+      "source_sha256": "3e0fe9ac0d439027a133413edca11a6ace11e12be51086cb66567f3291c6eecd"
+    },
+    "ao486/pipeline/read_debug.v": {
+      "source_sha256": "667f22e6f7275fcd66b67523e8f800b021c6ab9237601273e68678e650a52cbe"
+    },
+    "ao486/pipeline/read_effective_address.v": {
+      "source_sha256": "f36b722a700d7c0eb4419040369f9111afe4ecf0ac13ce51f40100abdf30aba5"
+    },
+    "ao486/pipeline/read_mutex.v": {
+      "source_sha256": "146190b0ba477e318e0607e57a6445dcf604ce87f95fe90fb7fe9b6e1ce5769c"
+    },
+    "ao486/pipeline/read_segment.v": {
+      "source_sha256": "b494a7cc37dcefe415f6572d41a9628ff4ca8ebf8214a34ed48ebb9cd9049326"
+    },
+    "ao486/pipeline/write.v": {
+      "source_sha256": "cb46d629ff83503d99f9817d688886d5a21009f5b643ddb917e520be769a8b75",
+      "staged_sha256": "0220f0327a39afde3bd3a518468bcfbdc0acccf06c2636a465057b249a1bf379",
+      "line_map": [
+        [
+          1,
+          1
+        ],
+        [
+          30,
+          null
+        ],
+        [
+          33,
+          30
+        ],
+        [
+          1514,
+          null
+        ],
+        [
+          1518,
+          1511
+        ]
+      ]
+    },
+    "ao486/pipeline/write_commands.v": {
+      "source_sha256": "dd5079a3f7edf2cb26c57fdeaef916a09c3f7f9bd2186fe64af70abf17bfcaba"
+    },
+    "ao486/pipeline/write_debug.v": {
+      "source_sha256": "9b910afd21860f9252ad7587125e53ba23312583e93b9d1171d630291b19ef55"
+    },
+    "ao486/pipeline/write_register.v": {
+      "source_sha256": "8c0f6bf96a079c2e6ed2b1c6e6efe077ddc1ba9d0ca997ed8086dcb9c23bec9c"
+    },
+    "ao486/pipeline/write_stack.v": {
+      "source_sha256": "5ee789c1c781dcb94ffef8ffbac806bfbbeb214732bea896d2501afa36228d72"
+    },
+    "ao486/pipeline/write_string.v": {
+      "source_sha256": "c0453d712958c95e9569f0d5fb47874155a7d395dc7fcf5ee0abd27c7f898e89"
+    },
+    "ao486/startup_default.v": {
+      "source_sha256": "aae9a54a79c827ce9bd5bb8dec5fc1f19247d529d4ba21f2c97bdd3fe2f9638e"
+    },
+    "cache/l1_icache.v": {
+      "source_sha256": "a00713147c739f6ffac445f932ccda8694376b2a35289db085810fb0a5065a6c",
+      "staged_sha256": "ad811e3e0bccd12e81ffd59d12d0d271cd14f0236717face41f8a5eb67d6bcd3",
+      "line_map": [
+        [
+          1,
+          1
+        ],
+        [
+          283,
+          null
+        ],
+        [
+          287,
+          283
+        ],
+        [
+          322,
+          null
+        ],
+        [
+          326,
+          318
+        ],
+        [
+          358,
+          null
+        ],
+        [
+          362,
+          350
+        ]
+      ]
+    },
+    "common/simple_fifo_mlab.v": {
+      "source_sha256": "5177d9484fd24dd1dd9d60149a92b446d1f8a8c8ecd4fc25772aca1d67cf846f"
+    },
+    "common/simple_mult.v": {
+      "source_sha256": "2bedb8aa520d5bc4502ae40c006e3561afe62e7cedb69457fa476f84f123a6cc"
+    }
+  }
+}

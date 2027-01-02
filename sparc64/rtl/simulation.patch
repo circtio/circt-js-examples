@@ -1,0 +1,2248 @@
+--- a/T1-CPU/exu/sparc_exu_rndrob.v
++++ b/T1-CPU/exu/sparc_exu_rndrob.v
+@@ -48,7 +48,7 @@
+    
+    assign  next_pv =  advance ? grant_vec : park_vec;
+    
+-   dffr_s #4  park_reg(.din  (next_pv[3:0]),
++   dffr_s #(4) park_reg(.din  (next_pv[3:0]),
+ 		    .clk  (clk),
+ 		    .q    (pv[3:0]),
+ 		    .rst  (reset),
+--- a/T1-CPU/ffu/sparc_ffu_ctl.v
++++ b/T1-CPU/ffu/sparc_ffu_ctl.v
+@@ -747,17 +747,17 @@
+    assign unimpl_op_all_e = (unimpl_op_e | ifu_ffu_quad_op_e | 
+                              illegal_rs1_e | illegal_field_e);
+    
+-   dff_s #1 qopm_ff(.din (unimpl_op_all_e),
++   dff_s #(1) qopm_ff(.din (unimpl_op_all_e),
+ 		  .q   (unimpl_op_m),
+ 		  .clk (clk), .se(se), .si(), .so());
+    
+-   dff_s #1 qopw_ff(.din (unimpl_op_m),
++   dff_s #(1) qopw_ff(.din (unimpl_op_m),
+ 		  .q   (unimpl_op_w),
+ 		  .clk (clk), .se(se), .si(), .so());
+    assign unimpl_qual_w = unimpl_op_w & ~kill_unimpl_w;
+    assign unimpl_qual_w2 = unimpl_op_w2 & ~flush_w2;
+ 
+-   dff_s #1 qopw2_ff(.din (unimpl_qual_w),
++   dff_s #(1) qopw2_ff(.din (unimpl_qual_w),
+ 		   .q   (unimpl_op_w2),
+ 		   .clk (clk), .se(se), .si(), .so());
+    
+@@ -1184,7 +1184,7 @@
+    assign  fpop1_ready_w2_next = (fpu_op_w3_vld | 
+ 				                         (fpop1_ready_w2 & ~lsu_ffu_ack));
+ 
+-   dffr_s #1 fpop1_w2_dff(.din (fpop1_ready_w2_next), 
++   dffr_s #(1) fpop1_w2_dff(.din (fpop1_ready_w2_next), 
+ 		                   .q   (fpop1_ready_w2),
+ 		                   .rst (reset),
+ 		                   .clk (clk), .se(se), .si(), .so());
+@@ -1239,7 +1239,7 @@
+                            .clk(clk), .se(se), .si(), .so());
+ 
+ 
+-   dff_s #1 sfsrw_ff(.din (ctl_dp_output_sel_fsr),
++   dff_s #(1) sfsrw_ff(.din (ctl_dp_output_sel_fsr),
+ 		               .q   (stfsr_w),
+ 		               .clk (clk), .se(se), .si(), .so());
+    dff_s stfsr_wdff(.din(stfsr_qual_w), .clk(clk), .q(stfsr_w2), .se(se), .si(), .so());
+@@ -1283,7 +1283,7 @@
+    //   WAS:
+    //        assign bst_issue_c2_next = ((bst_issue_c1 & ~(any_op_w2 & flush_w2)) | (bst_issue_c2 & ~can_issue_bst_c2)) & ~reset;
+    //   IS:
+-   dff_s #1 st_dtlbperr_ff(.din (!lsu_ffu_st_dtlb_perr_g),
++   dff_s #(1) st_dtlbperr_ff(.din (!lsu_ffu_st_dtlb_perr_g),
+ 		               .q   (st_dtlb_perr_w2_l),
+ 		               .clk (clk), .se(se), .si(), .so());
+    assign bst_issue_c2_next = ((bst_issue_c1 & ~(any_op_w2 & flush_w2) & st_dtlb_perr_w2_l) 
+@@ -1402,7 +1402,7 @@
+                                 read_bst?  bst_rs[5:1]:
+                                            write_addr[5:1];
+    assign     st_rd_d[5:1] = {ifu_ffu_frd_d[0] & ~ifu_ffu_ldst_single_d, ifu_ffu_frd_d[4:1]};
+-   mux2ds #5 frf_rnum_mux(.dout(frf_rnum[5:1]),
++   mux2ds #(5) frf_rnum_mux(.dout(frf_rnum[5:1]),
+                             .in0(early_frf_rnum[5:1]),
+                             .in1(st_rd_d[5:1]),
+                             .sel0(~read_rd),
+@@ -1474,7 +1474,7 @@
+    assign ctl_dp_fsr_sel_old[3:0] =  (~ctl_dp_fsr_sel_fpu[3:0] & ~ctl_dp_fsr_sel_ld[3:0]);
+    
+    // align fcc depending on which fcc_num was used
+-   mux4ds #8 fcc_ret_mux(.dout (fpu_fcc[7:0]),
++   mux4ds #(8) fcc_ret_mux(.dout (fpu_fcc[7:0]),
+ 			 .in0  ({dp_ctl_fsr_fcc[7:2], cpx_fccval_d1[1:0]}),
+ 			 .in1  ({dp_ctl_fsr_fcc[7:4], cpx_fccval_d1[1:0], dp_ctl_fsr_fcc[1:0]}),
+ 			 .in2  ({dp_ctl_fsr_fcc[7:6], cpx_fccval_d1[1:0], dp_ctl_fsr_fcc[3:0]}),
+@@ -1489,7 +1489,7 @@
+    assign fcc_sel_ld = ~is_fpu_result & ldfsr_vld;
+    assign fcc_sel_ldx = ~is_fpu_result & ~ldfsr_vld & ldxfsr_vld;
+    assign fcc_sel_old = ~fcc_sel_fpu & ~fcc_sel_ld & ~fcc_sel_ldx;
+-   mux4ds #8 fcc_set_mux(.dout (ctl_dp_fcc_w2[7:0]),
++   mux4ds #(8) fcc_set_mux(.dout (ctl_dp_fcc_w2[7:0]),
+ 			                   .in0  (dp_ctl_fsr_fcc[7:0]),
+ 			                   .in1  (fpu_fcc[7:0]),
+ 			                   .in2  (dp_ctl_ld_fcc[7:0]),
+@@ -1529,7 +1529,7 @@
+    assign ctl_dp_ftt_w2 = take_ieee_trap      ? 3'b001 :
+ 	                  unimpl_qual_w2        ? 3'b011 :
+ 	                  clear_ftt           ? 3'b000 :
+-	                                        3'bxxx; 
++	                                        3'b000; 
+    
+ // SPARC V9 Underflow, Overflow, Inexact behavior: 
+ //
+--- a/T1-CPU/ffu/sparc_ffu_dp.v
++++ b/T1-CPU/ffu/sparc_ffu_dp.v
+@@ -358,7 +358,7 @@
+ 
+ `ifdef FPGA_SYN_1THREAD
+    
+-   mux3ds #28 fsr0_mux(.dout (t0_fsr_nxt[27:0]),
++   mux3ds #(28) fsr0_mux(.dout (t0_fsr_nxt[27:0]),
+ 		       .in0  (t0_fsr[27:0]),
+ 		       .in1  (t0_ldfsr_data[27:0]),
+ 		       .in2  (t0_fpufsr_data[27:0]),
+@@ -367,7 +367,7 @@
+ 		       .sel2 (ctl_dp_fsr_sel_fpu[0]));   
+    // FSR registers
+    // need only 28 flops for FSR since rest are always 0
+-   dffr_s #28 fsr0_reg(.din (t0_fsr_nxt[27:0]),
++   dffr_s #(28) fsr0_reg(.din (t0_fsr_nxt[27:0]),
+ 		                 .q   (t0_fsr[27:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+@@ -375,28 +375,28 @@
+    
+ `else
+    
+-   mux3ds #28 fsr0_mux(.dout (t0_fsr_nxt[27:0]),
++   mux3ds #(28) fsr0_mux(.dout (t0_fsr_nxt[27:0]),
+ 		       .in0  (t0_fsr[27:0]),
+ 		       .in1  (t0_ldfsr_data[27:0]),
+ 		       .in2  (t0_fpufsr_data[27:0]),
+ 		       .sel0 (ctl_dp_fsr_sel_old[0]),
+ 		       .sel1 (ctl_dp_fsr_sel_ld[0]),
+ 		       .sel2 (ctl_dp_fsr_sel_fpu[0]));
+-   mux3ds #28 fsr1_mux(.dout (t1_fsr_nxt[27:0]),
++   mux3ds #(28) fsr1_mux(.dout (t1_fsr_nxt[27:0]),
+ 		       .in0  (t1_fsr[27:0]),
+ 		       .in1  (t1_ldfsr_data[27:0]),
+ 		       .in2  (t1_fpufsr_data[27:0]),
+ 		       .sel0 (ctl_dp_fsr_sel_old[1]),
+ 		       .sel1 (ctl_dp_fsr_sel_ld[1]),
+ 		       .sel2 (ctl_dp_fsr_sel_fpu[1]));
+-   mux3ds #28 fsr2_mux(.dout (t2_fsr_nxt[27:0]),
++   mux3ds #(28) fsr2_mux(.dout (t2_fsr_nxt[27:0]),
+ 		       .in0  (t2_fsr[27:0]),
+ 		       .in1  (t2_ldfsr_data[27:0]),
+ 		       .in2  (t2_fpufsr_data[27:0]),
+ 		       .sel0 (ctl_dp_fsr_sel_old[2]),
+ 		       .sel1 (ctl_dp_fsr_sel_ld[2]),
+ 		       .sel2 (ctl_dp_fsr_sel_fpu[2]));
+-   mux3ds #28 fsr3_mux(.dout (t3_fsr_nxt[27:0]),
++   mux3ds #(28) fsr3_mux(.dout (t3_fsr_nxt[27:0]),
+ 		       .in0  (t3_fsr[27:0]),
+ 		       .in1  (t3_ldfsr_data[27:0]),
+ 		       .in2  (t3_fpufsr_data[27:0]),
+@@ -406,25 +406,25 @@
+    
+    // FSR registers
+    // need only 28 flops for FSR since rest are always 0
+-   dffr_s #28 fsr0_reg(.din (t0_fsr_nxt[27:0]),
++   dffr_s #(28) fsr0_reg(.din (t0_fsr_nxt[27:0]),
+ 		                 .q   (t0_fsr[27:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+-   dffr_s #28 fsr1_reg(.din (t1_fsr_nxt[27:0]),
++   dffr_s #(28) fsr1_reg(.din (t1_fsr_nxt[27:0]),
+ 		                 .q   (t1_fsr[27:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+-   dffr_s #28 fsr2_reg(.din (t2_fsr_nxt[27:0]),
++   dffr_s #(28) fsr2_reg(.din (t2_fsr_nxt[27:0]),
+ 		                 .q   (t2_fsr[27:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+-   dffr_s #28 fsr3_reg(.din (t3_fsr_nxt[27:0]),
++   dffr_s #(28) fsr3_reg(.din (t3_fsr_nxt[27:0]),
+ 		                 .q   (t3_fsr[27:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+ 
+    // Current FSR
+-   mux4ds #28 curr_fsr_mux(.dout (current_fsr[27:0]),
++   mux4ds #(28) curr_fsr_mux(.dout (current_fsr[27:0]),
+ 			   .in0  (t0_fsr[27:0]),
+ 			   .in1  (t1_fsr[27:0]),
+ 			   .in2  (t2_fsr[27:0]),
+@@ -476,7 +476,7 @@
+    // need only 37 flops for GSR since rest are always 0
+    // and the align and rnd fields are in the ctl block
+ `ifdef FPGA_SYN_1THREAD
+-   dffr_s #37 gsr0_reg(.din (t0_gsr_nxt[36:0]),
++   dffr_s #(37) gsr0_reg(.din (t0_gsr_nxt[36:0]),
+ 		                 .q   (t0_gsr[36:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+@@ -485,19 +485,19 @@
+    
+ `else
+    
+-   dffr_s #37 gsr0_reg(.din (t0_gsr_nxt[36:0]),
++   dffr_s #(37) gsr0_reg(.din (t0_gsr_nxt[36:0]),
+ 		                 .q   (t0_gsr[36:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+-   dffr_s #37 gsr1_reg(.din (t1_gsr_nxt[36:0]),
++   dffr_s #(37) gsr1_reg(.din (t1_gsr_nxt[36:0]),
+ 		                 .q   (t1_gsr[36:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+-   dffr_s #37 gsr2_reg(.din (t2_gsr_nxt[36:0]),
++   dffr_s #(37) gsr2_reg(.din (t2_gsr_nxt[36:0]),
+ 		                 .q   (t2_gsr[36:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+-   dffr_s #37 gsr3_reg(.din (t3_gsr_nxt[36:0]),
++   dffr_s #(37) gsr3_reg(.din (t3_gsr_nxt[36:0]),
+ 		                 .q   (t3_gsr[36:0]),
+                      .rst(reset),
+ 		                 .clk (clk), .se(se), .si(), .so());
+@@ -521,7 +521,7 @@
+    
+    
+    // GSR_E
+-   mux4ds #37 curr_gsr_mux(.dout (gsr_e[36:0]),
++   mux4ds #(37) curr_gsr_mux(.dout (gsr_e[36:0]),
+ 			   .in0  (t0_gsr[36:0]),
+ 			   .in1  (t1_gsr[36:0]),
+ 			   .in2  (t2_gsr[36:0]),
+--- a/T1-CPU/ifu/sparc_ifu_fcl.v
++++ b/T1-CPU/ifu/sparc_ifu_fcl.v
+@@ -1436,23 +1436,23 @@
+    assign fcl_icv_wrreq_bf = ic_wrreq_bf | ifq_fcl_ictv_wrreq_bf |
+                              ifq_fcl_invreq_bf;
+ 
+-   // synopsys translate_off
+-   always @ (posedge clk)
+-   begin
+-	    if (fcl_icd_rdreq_bf & fcl_icd_wrreq_bf)
+-	      begin
+-		 // 0in <fire -message "ERROR: sparc_ifu_fcl: rd and wr req to I$ at the same time"
+-`ifdef DEFINE_0IN
+-`else           
+-		`ifdef MODELSIM
+-			 $display( "CACHE_CONTENTION", "ERROR: sparc_ifu_fcl: rd and wr req to I$ at the same time");
+-		`else
+-	         $error("CACHE_CONTENTION", "ERROR: sparc_ifu_fcl: rd and wr req to I$ at the same time");
+-		`endif	 
+-`endif
+-	      end
+-   end
+-   // synopsys translate_on
++   
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
+    
+ 
+    //-------------------------
+@@ -1571,18 +1571,18 @@
+ 		              .q   (inst_vld_w_crit),
+ 		              .clk (clk), .se  (se), .si(), .so());   
+    
+-   // synopsys translate_off
+-//   wire         sas_m,
+-//		            inst_done_w_for_sas;
+-   
+-//   assign sas_m = inst_vld_m & ~kill_thread_m & 
+-//	                ~(exu_ifu_ecc_ce_m & inst_vld_m & ~trap_m);
+-
+-//   dff #(1) sasw_ff(.din (sas_m),
+-//		              .clk (clk),
+-//		              .q   (inst_done_w_for_sas),
+-//		              .se  (se), .si(), .so());   
+-   // synopsys translate_on
++   
++
++
++
++
++
++
++
++
++
++
++
+ 
+    // need to kill branch by E stage, so qual with rb_stg_X
+    assign fcl_dtu_inst_vld_e = inst_vld_e & ~rb_stg_e & ~kill_curr_e;
+--- a/T1-CPU/ifu/sparc_ifu_ifqdp.v
++++ b/T1-CPU/ifu/sparc_ifu_ifqdp.v
+@@ -672,18 +672,18 @@
+ 				                        .sel2_l (ifc_ifd_finst_sel_l[2]),
+ 				                        .sel3_l (ifc_ifd_finst_sel_l[3]));
+ 
+-   // synopsys translate_off
+-//`ifdef DEFINE_0IN
+-//`else
+-//   always @ (ifq_fdp_fill_inst or ifd_ifc_cpxreq_i2)
+-//     if (((^ifq_fdp_fill_inst[32:0]) == 1'bx) && (ifd_ifc_cpxreq_i2 == `CPX_IFILLPKT))
+-//       begin
+-//          $display("ifqdp.v: Imiss Return val = %h\n", ifqop_i2);
+-//          $error("IFQCPX", "Error: X's detected in Imiss Return Inst %h", 
+-//                 ifq_fdp_fill_inst[31:0]);
+-//       end
+-//`endif
+-   // synopsys translate_on
++   
++
++
++
++
++
++
++
++
++
++
++
+    
+    
+    // TBD: 1. inv way in fill pkt -- DONE
+--- a/T1-CPU/ifu/sparc_ifu_milfsm.v
++++ b/T1-CPU/ifu/sparc_ifu_milfsm.v
+@@ -249,22 +249,22 @@
+           
+ 	        default:
+ 	          begin
+-               // synopsys translate_off
+-		     // 0in <fire -message "MILSTATE, Error: SPARC/IFU/MILFSM: unknown state!"
+-`ifdef DEFINE_0IN
+-`else
+-               if ($time > (4* `CMP_CLK_PERIOD))
+-                 begin
+-				`ifdef MODELSIM
+-					  $display ("MILSTATE", 
+-                            "Error: SPARC/IFU/MILFSM: unknown state! %b\n",milstate);
+-				`else
+-	                  $error ("MILSTATE", 
+-                            "Error: SPARC/IFU/MILFSM: unknown state! %b\n",milstate);
+-				`endif
+-                 end
+-`endif
+-               // synopsys translate_on               
++               
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++               
+ 	             next_state = milstate;
+ 	             //ic_wrreq_i2 = 1'b0;		    
+                //	       orphan_chld = 1'b0;	
+--- a/T1-CPU/ifu/sparc_ifu_rndrob.v
++++ b/T1-CPU/ifu/sparc_ifu_rndrob.v
+@@ -58,7 +58,7 @@
+    assign 	next_pv[3:1] = pv[3:1] & {3{~reset}};
+    assign 	next_pv[0] = pv[0] | reset;
+    
+-   dff_s #4  park_reg(.din  (next_pv),
++   dff_s #(4) park_reg(.din  (next_pv),
+ 		    .clk  (clk),
+ 		    .q    (park_vec),
+ 		    .se   (se), .si(), .so());
+--- a/T1-CPU/ifu/sparc_ifu_swl.v
++++ b/T1-CPU/ifu/sparc_ifu_swl.v
+@@ -196,10 +196,7 @@
+ // Declarations
+ //----------------------------------------------------------
+    // local signals
+-//   wire [3:0]    count_nxt,
+-//	               count;
+-//   wire          proc0;
+-//   wire          start_on_rst;
++   wire [8:0]    count;
+ 
+    wire          ibe_d,
+                  ibe_e;
+@@ -526,22 +523,12 @@
+    //---------------------------------------------
+    // Start off thread on reset using this counter
+    //---------------------------------------------
+-//   dffr #(4) thrrdy_ctr(.din (count_nxt),
+-//		                    .clk (clk),
+-//		                    .q   (count),
+-//		                    .rst (dtu_reset),
+-//		                    .se (se), .si(), .so());
+-//
+-//   // count_nxt = count + 1, sticky at 8 = 1111
+-//   assign count_nxt[0] = ~count[0] | count[3];
+-//   assign count_nxt[1] = (count[1] ^ count[0]) | count[3];
+-//   assign count_nxt[2] = (count[2] ^ (count[1] & count[0])) | count[3]; 
+-//   assign count_nxt[3] = (count[3] ^ (count[2] & count[1] & count[0])) |
+-//	                       count[3]; 
+-//
+-//   assign proc0 = (const_cpuid == 4'b0000) ? 1'b1 : 1'b0;
+-//   assign start_on_rst = (~count[3] & count[2] & count[1] & count[0])
+-//                          & proc0;
++   dffr_s #(9) thrrdy_ctr(.din ((count[8:0] == 9'd511) ? 9'd511 :
++		                          (count[8:0] + 9'd1)),
++		                    .clk (clk),
++		                    .q   (count),
++		                    .rst (dtu_reset),
++		                    .se (se), .si(), .so());
+ 
+ //`ifdef IFU_SAT   
+ //   // temporary hack to start threads
+@@ -949,8 +936,9 @@
+ //   assign start_thread = {3'b0, start_on_rst} | auto_start | 
+ //                         resum_thread & (~wm_imiss | ifq_dtu_thrrdy);
+ //`else
+-   assign start_thread = resum_thread & (~wm_imiss | ifq_dtu_thrrdy) & 
+-                                          (~wm_stbwait | stb_retry);
++   assign start_thread = {3'b0, (count[8:0] == 9'd320)} |
++                         (resum_thread & (~wm_imiss | ifq_dtu_thrrdy) & 
++                                          (~wm_stbwait | stb_retry));
+    assign thaw_thread = resum_thread & (wm_imiss & ~ifq_dtu_thrrdy |
+                                         wm_stbwait & ~stb_retry);
+    
+--- a/T1-CPU/ifu/sparc_ifu_thrfsm.v
++++ b/T1-CPU/ifu/sparc_ifu_thrfsm.v
+@@ -172,17 +172,17 @@
+ //VCS coverage off
+ 	        default:
+ 	          begin
+-               // synopsys translate_off
+-		     // 0in <fire -message "thrfsm.v: Error! Invalid State"
+-`ifdef DEFINE_0IN
+-`else           
+-		`ifdef MODELSIM
+-	             $display("ILLEGAL_THR_STATE", "thrfsm.v: Error! Invalid State %b\n", thr_state);
+-		`else
+-	             $error("ILLEGAL_THR_STATE", "thrfsm.v: Error! Invalid State %b\n", thr_state);
+-		`endif		 
+-`endif		     
+-               // synopsys translate_on
++               
++
++
++
++
++
++
++
++
++
++
+ 	             if (rst_thread)
+ 		             next_state = `THRFSM_WAIT;
+ 	             else if (nuke_thread)
+--- a/T1-CPU/lsu/lsu_excpctl.v
++++ b/T1-CPU/lsu/lsu_excpctl.v
+@@ -910,7 +910,7 @@
+ assign  early_ttype_m[8:0] = 
+       stdf_maddr_not_align ? 9'h036 :
+         lddf_maddr_not_align ? 9'h035 : 
+-           mem_addr_not_align ?  9'h034 : 9'hxxx ; 
++           mem_addr_not_align ?  9'h034 : 9'h000 ; 
+    
+ dff_s #(10)   etrp_stgg (
+         .din    ({early_ttype_m[8:0],early_trap_vld_m}),
+--- a/T1-CPU/lsu/lsu_qctl1.v
++++ b/T1-CPU/lsu/lsu_qctl1.v
+@@ -814,7 +814,7 @@
+     ld0_sec_hit_w2 ? ld0_unfilled_wy[1:0] :
+       ld1_sec_hit_w2 ? ld1_unfilled_wy[1:0] :
+         ld2_sec_hit_w2 ? ld2_unfilled_wy[1:0] :
+-          ld3_sec_hit_w2 ? ld3_unfilled_wy[1:0] : 2'bxx ;
++          ld3_sec_hit_w2 ? ld3_unfilled_wy[1:0] : 2'b00 ;
+ 
+ //dff #(4)  stgm_dbypsel (
+ //        .din    (dfq_byp_sel[3:0]),
+--- a/T1-CPU/lsu/lsu_qctl2.v
++++ b/T1-CPU/lsu/lsu_qctl2.v
+@@ -597,7 +597,7 @@
+   cpx_pkt_thrd_sel[0] ? imiss0_set_index[10:5] : 
+     cpx_pkt_thrd_sel[1] ? imiss1_set_index[10:5] : 
+       cpx_pkt_thrd_sel[2] ? imiss2_set_index[10:5] : 
+-        cpx_pkt_thrd_sel[3] ? imiss3_set_index[10:5] : 6'bxx_xxxx ;  
++        cpx_pkt_thrd_sel[3] ? imiss3_set_index[10:5] : 6'b00_0000 ;  
+ 
+ 
+ 
+--- a/T1-CPU/mul/sparc_mul_dp.v
++++ b/T1-CPU/mul/sparc_mul_dp.v
+@@ -95,10 +95,10 @@
+   assign op2_s0 = ~spick;
+   assign op2_s1 = spick & byp_sel ; 
+   assign op2_s2 = spick & ~byp_sel ; 
+-  assign mul_op2_d = (op2_s0 & op2_s1)|(op2_s0 & op2_s2)|(op2_s1 & op2_s2) ? 64'hxx :
++  assign mul_op2_d = (op2_s0 & op2_s1)|(op2_s0 & op2_s2)|(op2_s1 & op2_s2) ? 64'h00 :
+                      (op2_s0 ? ecl_mul_rs2_data : 
+ 		     (op2_s1 ? bypreg : 
+-		     (op2_s2 ? spu_mul_op2_data : 64'hxx)
++		     (op2_s2 ? spu_mul_op2_data : 64'h00)
+ 		      ));
+  
+ ///////////////////////////////////////////////////////////////////////////////
+--- a/T1-CPU/spu/spu_mactl.v
++++ b/T1-CPU/spu/spu_mactl.v
+@@ -1591,7 +1591,7 @@
+ assign spu_mactl_uncerr_rst = spu_ifu_unc_err_w;
+ // ------------------------------------------------
+ 
+-wire spu_lsu_unc_error_w = spu_mactl_ldxa_data_vld_qual_w &  spu_mactl_nceen_w & ~spu_mactl_int_set &
++assign spu_lsu_unc_error_w = spu_mactl_ldxa_data_vld_qual_w &  spu_mactl_nceen_w & ~spu_mactl_int_set &
+ 				(spu_mactl_perr_set_int | spu_wen_ma_unc_err) ;
+ 
+ // ------------------------------------------------
+--- a/T1-CPU/tlu/sparc_tlu_intctl.v
++++ b/T1-CPU/tlu/sparc_tlu_intctl.v
+@@ -261,7 +261,7 @@
+ 			    ind_inc_type_i1[1] & ind_inc_type_i1[0] :
+ 	                    1'b0;
+ 
+-   dffr_s #1  rstint_ff(.din  (rst_int_i1),
++   dffr_s #(1) rstint_ff(.din  (rst_int_i1),
+ 		      .q    (tlu_ifu_rstint_i2),
+ 		      .clk  (clk),
+ //
+@@ -270,7 +270,7 @@
+ 		      .rst  (local_rst),
+ 		      .se   (se), .si(), .so());
+    
+-   dffr_s #1  nukint_ff(.din  (nuke_int_i1),
++   dffr_s #(1) nukint_ff(.din  (nuke_int_i1),
+ 		      .q    (tlu_ifu_nukeint_i2),
+ 		      .clk  (clk),
+ //
+@@ -279,7 +279,7 @@
+ 		      .rst  (local_rst),
+ 		      .se   (se), .si(), .so());
+    
+-   dffr_s #1  resint_ff(.din  (resum_int_i1),
++   dffr_s #(1) resint_ff(.din  (resum_int_i1),
+ 		      .q    (tlu_ifu_resumint_i2),
+ 		      .clk  (clk),
+ //
+@@ -326,19 +326,19 @@
+    /*
+    assign  int_activate_i2 = ~int_pending_i2_l | tlu_int_sftint_pend;
+    // send message to SWL to wake up thread if it is halted
+-   dff_s #4 act_signal_reg(.din (int_activate_i2[3:0]),
++   dff_s #(4) act_signal_reg(.din (int_activate_i2[3:0]),
+ 			 .q   (tlu_ifu_int_activate_i3[3:0]),
+ 			 .clk (clk),
+ 			 .se  (se), .si(), .so());
+    */
+    
+    // ask IFU to schedule interrupt
+-   dff_s #4 int_signal_reg(.din (int_pending_i2[3:0]),
++   dff_s #(4) int_signal_reg(.din (int_pending_i2[3:0]),
+ 			 .q   (tlu_ifu_hwint_i3[3:0]),
+ 			 .clk (clk),
+ 			 .se  (se), .si(), .so());
+ 
+-   dff_s #4 rst_signal_reg(.din (rstthr_i1[3:0]),
++   dff_s #(4) rst_signal_reg(.din (rstthr_i1[3:0]),
+ 			 .q   (tlu_ifu_rstthr_i2[3:0]),
+ 			 .clk (clk),
+ 			 .se  (se), .si(), .so());
+@@ -516,7 +516,7 @@
+               (asi_indr & asi_write & asi_thr[0]) |
+               (indr_vld[0] & ~indr_rst[0]); 
+ 
+-   dff_s #4 indr_vld_reg(.din (indr_vld_next[3:0]),
++   dff_s #(4) indr_vld_reg(.din (indr_vld_next[3:0]),
+ 		       .q   (indr_vld[3:0]),
+ 		       .clk (clk),
+ 		       .se  (se), .si(), .so());
+--- a/T1-CPU/tlu/sparc_tlu_intdp.v
++++ b/T1-CPU/tlu/sparc_tlu_intdp.v
+@@ -243,13 +243,13 @@
+    assign  ind_inc_thrid_i1[4:0] = lsu_ind_intpkt_thr[4:0];
+ 
+    // rstid enable mux
+-   dp_mux2es #6 rid_mux0(.dout  (next_t0_rstid_i1[5:0]),
++   dp_mux2es #(6) rid_mux0(.dout  (next_t0_rstid_i1[5:0]),
+ 			 .in0   (t0_rstid_i2[5:0]),
+ 			 .in1   (int_id_i1[5:0]),
+ 			 .sel   (inc_ind_rstthr_i1[0]));
+ 
+ `ifdef FPGA_SYN_1THREAD
+-     dff_s #6 rid0_reg(.din (next_t0_rstid_i1[5:0]),
++     dff_s #(6) rid0_reg(.din (next_t0_rstid_i1[5:0]),
+ 		   .q   (t0_rstid_i2[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+@@ -257,35 +257,35 @@
+    
+ `else
+  
+-   dp_mux2es #6 rid_mux1(.dout  (next_t1_rstid_i1[5:0]),
++   dp_mux2es #(6) rid_mux1(.dout  (next_t1_rstid_i1[5:0]),
+ 			 .in0   (t1_rstid_i2[5:0]),
+ 			 .in1   (int_id_i1[5:0]),
+ 			 .sel   (inc_ind_rstthr_i1[1]));
+    
+-   dp_mux2es #6 rid_mux2(.dout  (next_t2_rstid_i1[5:0]),
++   dp_mux2es #(6) rid_mux2(.dout  (next_t2_rstid_i1[5:0]),
+ 			 .in0   (t2_rstid_i2[5:0]),
+ 			 .in1   (int_id_i1[5:0]),
+ 			 .sel   (inc_ind_rstthr_i1[2]));
+    
+-   dp_mux2es #6 rid_mux3(.dout  (next_t3_rstid_i1[5:0]),
++   dp_mux2es #(6) rid_mux3(.dout  (next_t3_rstid_i1[5:0]),
+ 			 .in0   (t3_rstid_i2[5:0]),
+ 			 .in1   (int_id_i1[5:0]),
+ 			 .sel   (inc_ind_rstthr_i1[3]));
+ 
+    // rst id flops
+-   dff_s #6 rid0_reg(.din (next_t0_rstid_i1[5:0]),
++   dff_s #(6) rid0_reg(.din (next_t0_rstid_i1[5:0]),
+ 		   .q   (t0_rstid_i2[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #6 rid1_reg(.din (next_t1_rstid_i1[5:0]),
++   dff_s #(6) rid1_reg(.din (next_t1_rstid_i1[5:0]),
+ 		   .q   (t1_rstid_i2[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #6 rid2_reg(.din (next_t2_rstid_i1[5:0]),
++   dff_s #(6) rid2_reg(.din (next_t2_rstid_i1[5:0]),
+ 		   .q   (t2_rstid_i2[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #6 rid3_reg(.din (next_t3_rstid_i1[5:0]),
++   dff_s #(6) rid3_reg(.din (next_t3_rstid_i1[5:0]),
+ 		   .q   (t3_rstid_i2[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+@@ -293,7 +293,7 @@
+    // rstid to tlu in M stage
+    // changing the select from inverting to non-inverting for grape
+    /*
+-   dp_mux4ds #6 tlurid_mux(.dout (int_tlu_rstid_m[5:0]),
++   dp_mux4ds #(6) tlurid_mux(.dout (int_tlu_rstid_m[5:0]),
+ 			   .in0  (t0_rstid_i2[5:0]),
+ 			   .in1  (t1_rstid_i2[5:0]),
+ 			   .in2  (t2_rstid_i2[5:0]),
+@@ -303,7 +303,7 @@
+ 			   .sel2_l (inc_ind_thr_m_l[2]),
+ 			   .sel3_l (inc_ind_thr_m_l[3]));
+    */
+-   dp_mux4ds #6 tlurid_mux(.dout (int_tlu_rstid_m[5:0]),
++   dp_mux4ds #(6) tlurid_mux(.dout (int_tlu_rstid_m[5:0]),
+ 			   .in0  (t0_rstid_i2[5:0]),
+ 			   .in1  (t1_rstid_i2[5:0]),
+ 			   .in2  (t2_rstid_i2[5:0]),
+@@ -325,14 +325,14 @@
+    assign  new_t3_inrr_i1 = inrr_dec_i1 | t3_inrr_arw_i1;
+ 
+    // enable mux to load new interrupt to INRR
+-   dp_mux2es #64 inrr_en_mux0(.dout  (next_t0_inrr_i1[63:0]),
++   dp_mux2es #(64) inrr_en_mux0(.dout  (next_t0_inrr_i1[63:0]),
+ 			  .in0   (t0_inrr_arw_i1[63:0]),
+ 			  .in1   (new_t0_inrr_i1[63:0]),
+ 			  .sel   (inc_ind_ld_int_i1[0]));
+ `ifdef FPGA_SYN_1THREAD
+    // interrupt receive register (INRR)
+    // change to dff -- software will reset before IE turns on
+-   dffr_s #64 t0_inrr (.din (next_t0_inrr_i1[63:0]),
++   dffr_s #(64) t0_inrr(.din (next_t0_inrr_i1[63:0]),
+ 		     .q   (t0_inrr_i2[63:0]),
+ 		     .clk (clk),
+    //
+@@ -344,22 +344,22 @@
+ 
+ `else
+    
+-   dp_mux2es #64 inrr_en_mux1(.dout  (next_t1_inrr_i1[63:0]),
++   dp_mux2es #(64) inrr_en_mux1(.dout  (next_t1_inrr_i1[63:0]),
+ 			  .in0   (t1_inrr_arw_i1[63:0]),
+ 			  .in1   (new_t1_inrr_i1[63:0]),
+ 			  .sel   (inc_ind_ld_int_i1[1]));
+-   dp_mux2es #64 inrr_en_mux2(.dout  (next_t2_inrr_i1[63:0]),
++   dp_mux2es #(64) inrr_en_mux2(.dout  (next_t2_inrr_i1[63:0]),
+ 			  .in0   (t2_inrr_arw_i1[63:0]),
+ 			  .in1   (new_t2_inrr_i1[63:0]),
+ 			  .sel   (inc_ind_ld_int_i1[2]));
+-   dp_mux2es #64 inrr_en_mux3(.dout  (next_t3_inrr_i1[63:0]),
++   dp_mux2es #(64) inrr_en_mux3(.dout  (next_t3_inrr_i1[63:0]),
+ 			  .in0   (t3_inrr_arw_i1[63:0]),
+ 			  .in1   (new_t3_inrr_i1[63:0]),
+ 			  .sel   (inc_ind_ld_int_i1[3]));
+ 
+    // interrupt receive register (INRR)
+    // change to dff -- software will reset before IE turns on
+-   dffr_s #64 t0_inrr (.din (next_t0_inrr_i1[63:0]),
++   dffr_s #(64) t0_inrr(.din (next_t0_inrr_i1[63:0]),
+ 		     .q   (t0_inrr_i2[63:0]),
+ 		     .clk (clk),
+    //
+@@ -367,7 +367,7 @@
+    //		     .rst (reset),
+    		     .rst (local_rst),
+ 		     .se  (se), .si(), .so());
+-   dffr_s #64 t1_inrr (.din (next_t1_inrr_i1[63:0]),
++   dffr_s #(64) t1_inrr(.din (next_t1_inrr_i1[63:0]),
+ 		     .q   (t1_inrr_i2[63:0]),
+ 		     .clk (clk),
+    //
+@@ -375,7 +375,7 @@
+    //		     .rst (reset),
+    		     .rst (local_rst),
+ 		     .se  (se), .si(), .so());
+-   dffr_s #64 t2_inrr (.din (next_t2_inrr_i1[63:0]),
++   dffr_s #(64) t2_inrr(.din (next_t2_inrr_i1[63:0]),
+ 		     .q   (t2_inrr_i2[63:0]),
+ 		     .clk (clk),
+    //
+@@ -383,7 +383,7 @@
+    //		     .rst (reset),
+    		     .rst (local_rst),
+ 		     .se  (se), .si(), .so());
+-   dffr_s #64 t3_inrr (.din (next_t3_inrr_i1[63:0]),
++   dffr_s #(64) t3_inrr(.din (next_t3_inrr_i1[63:0]),
+ 		     .q   (t3_inrr_i2[63:0]),
+ 		     .clk (clk),
+    //
+@@ -396,7 +396,7 @@
+    // read out INRR to asi
+    // changing the select from inverting to non-inverting for grape
+    /*
+-   dp_mux4ds #64 inrr_rd_mux(.dout (inrr_rd_data_i2[63:0]),
++   dp_mux4ds #(64) inrr_rd_mux(.dout (inrr_rd_data_i2[63:0]),
+ 			 .in0  (t0_inrr_i2[63:0]),
+ 			 .in1  (t1_inrr_i2[63:0]),
+ 			 .in2  (t2_inrr_i2[63:0]),
+@@ -406,7 +406,7 @@
+ 			 .sel2_l (inc_ind_asi_thr_l[2]),
+ 			 .sel3_l (inc_ind_asi_thr_l[3]));
+     */
+-   dp_mux4ds #64 inrr_rd_mux(.dout (inrr_rd_data_i2[63:0]),
++   dp_mux4ds #(64) inrr_rd_mux(.dout (inrr_rd_data_i2[63:0]),
+ 			 .in0  (t0_inrr_i2[63:0]),
+ 			 .in1  (t1_inrr_i2[63:0]),
+ 			 .in2  (t2_inrr_i2[63:0]),
+@@ -428,7 +428,7 @@
+    assign t0_inrr_aw_i2 = t0_inrr_i2 & t0_asi_wr_data;
+    sparc_tlu_penc64 t0_invr_penc(.in  (t0_inrr_i2[63:0]),
+ 				 .out (t0_invr_i2[5:0]));
+-   dff_s #6 t0_invr (.din (t0_invr_i2[5:0]),
++   dff_s #(6) t0_invr(.din (t0_invr_i2[5:0]),
+ 		   .q   (t0_invr_i3[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+@@ -473,19 +473,19 @@
+ 
+    // Interrupt Vector Register (INVR)
+    // Cannot write to INVR
+-   dff_s #6 t0_invr (.din (t0_invr_i2[5:0]),
++   dff_s #(6) t0_invr(.din (t0_invr_i2[5:0]),
+ 		   .q   (t0_invr_i3[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #6 t1_invr (.din (t1_invr_i2[5:0]),
++   dff_s #(6) t1_invr(.din (t1_invr_i2[5:0]),
+ 		   .q   (t1_invr_i3[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #6 t2_invr (.din (t2_invr_i2[5:0]),
++   dff_s #(6) t2_invr(.din (t2_invr_i2[5:0]),
+ 		   .q   (t2_invr_i3[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #6 t3_invr (.din (t3_invr_i2[5:0]),
++   dff_s #(6) t3_invr(.din (t3_invr_i2[5:0]),
+ 		   .q   (t3_invr_i3[5:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+@@ -494,7 +494,7 @@
+    // read out to asi data 
+    // changing the select from inverting to non-inverting for grape
+    /*
+-   dp_mux4ds #6 invr_rd_mux(.dout (invr_rd_data_i3[5:0]),
++   dp_mux4ds #(6) invr_rd_mux(.dout (invr_rd_data_i3[5:0]),
+ 			    .in0  (t0_invr_i3[5:0]),
+ 			    .in1  (t1_invr_i3[5:0]),
+ 			    .in2  (t2_invr_i3[5:0]),
+@@ -504,7 +504,7 @@
+ 			    .sel2_l (inc_ind_asi_thr_l[2]),
+ 			    .sel3_l (inc_ind_asi_thr_l[3]));
+    */
+-   dp_mux4ds #6 invr_rd_mux(.dout (invr_rd_data_i3[5:0]),
++   dp_mux4ds #(6) invr_rd_mux(.dout (invr_rd_data_i3[5:0]),
+ 			    .in0  (t0_invr_i3[5:0]),
+ 			    .in1  (t1_invr_i3[5:0]),
+ 			    .in2  (t2_invr_i3[5:0]),
+@@ -564,12 +564,12 @@
+    // assign  indr_inc_rst_pkt = lsu_tlu_st_rs3_data_g[`INT_TYPE_HI] |
+    // 	                      lsu_tlu_st_rs3_data_g[`INT_TYPE_LO];
+    
+-   dp_mux2es  #11   t0_indr_mux(.dout (t0_indr_next[10:0]),
++   dp_mux2es #(11) t0_indr_mux(.dout (t0_indr_next[10:0]),
+ 				.in0  (t0_indr[10:0]),
+ 				.in1  (indr_wr_pkt[10:0]),
+ 				.sel  (inc_ind_asi_wr_indr[0]));
+ `ifdef FPGA_SYN_1THREAD
+-   dff_s #11 t0_indr_reg(.din (t0_indr_next[10:0]),
++   dff_s #(11) t0_indr_reg(.din (t0_indr_next[10:0]),
+ 		   .q   (t0_indr[10:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+@@ -577,39 +577,39 @@
+    
+ `else
+    
+-   dp_mux2es  #11   t1_indr_mux(.dout (t1_indr_next[10:0]),
++   dp_mux2es #(11) t1_indr_mux(.dout (t1_indr_next[10:0]),
+ 				.in0  (t1_indr[10:0]),
+ 				.in1  (indr_wr_pkt[10:0]),
+ 				.sel  (inc_ind_asi_wr_indr[1]));
+-   dp_mux2es  #11   t2_indr_mux(.dout (t2_indr_next[10:0]),
++   dp_mux2es #(11) t2_indr_mux(.dout (t2_indr_next[10:0]),
+ 				.in0  (t2_indr[10:0]),
+ 				.in1  (indr_wr_pkt[10:0]),
+ 				.sel  (inc_ind_asi_wr_indr[2]));
+-   dp_mux2es  #11   t3_indr_mux(.dout (t3_indr_next[10:0]),
++   dp_mux2es #(11) t3_indr_mux(.dout (t3_indr_next[10:0]),
+ 				.in0  (t3_indr[10:0]),
+ 				.in1  (indr_wr_pkt[10:0]),
+ 				.sel  (inc_ind_asi_wr_indr[3]));
+    
+-   dff_s #11 t0_indr_reg(.din (t0_indr_next[10:0]),
++   dff_s #(11) t0_indr_reg(.din (t0_indr_next[10:0]),
+ 		   .q   (t0_indr[10:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #11 t1_indr_reg(.din (t1_indr_next[10:0]),
++   dff_s #(11) t1_indr_reg(.din (t1_indr_next[10:0]),
+ 		   .q   (t1_indr[10:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #11 t2_indr_reg(.din (t2_indr_next[10:0]),
++   dff_s #(11) t2_indr_reg(.din (t2_indr_next[10:0]),
+ 		   .q   (t2_indr[10:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+-   dff_s #11 t3_indr_reg(.din (t3_indr_next[10:0]),
++   dff_s #(11) t3_indr_reg(.din (t3_indr_next[10:0]),
+ 		   .q   (t3_indr[10:0]),
+ 		   .clk (clk),
+ 		   .se  (se), .si(), .so());
+ 
+    // changing the select from inverting to non-inverting for grape
+    /*
+-   dp_mux4ds #13 int_dsp_mux(.dout (indr_pcxpkt[12:0]),
++   dp_mux4ds #(13) int_dsp_mux(.dout (indr_pcxpkt[12:0]),
+ 			     .in0  (t0_indr[12:0]),
+ 			     .in1  (t1_indr[12:0]),
+ 			     .in2  (t2_indr[12:0]),
+@@ -619,7 +619,7 @@
+ 			     .sel2_l (inc_ind_indr_grant_l[2]),
+ 			     .sel3_l (inc_ind_indr_grant_l[3]));
+     */
+-   dp_mux4ds #11 int_dsp_mux(.dout (indr_pcxpkt[10:0]),
++   dp_mux4ds #(11) int_dsp_mux(.dout (indr_pcxpkt[10:0]),
+ 			     .in0  (t0_indr[10:0]),
+ 			     .in1  (t1_indr[10:0]),
+ 			     .in2  (t2_indr[10:0]),
+--- a/T1-CPU/tlu/tlu_tcl.v
++++ b/T1-CPU/tlu/tlu_tcl.v
+@@ -992,13 +992,13 @@
+ 		thread0_rsel_e ? trp_lvl0[2:0] :
+ 			thread1_rsel_e ? trp_lvl1[2:0] :
+ 				thread2_rsel_e ? trp_lvl2[2:0] :
+-					thread3_rsel_e ? trp_lvl3[2:0] : 3'bxxx;
++					thread3_rsel_e ? trp_lvl3[2:0] : 3'b000;
+ 
+ assign	tlu_pil[3:0] =
+ 		thread0_rsel_e ? true_pil0[3:0] :
+ 			thread1_rsel_e ? true_pil1[3:0] :
+ 				thread2_rsel_e ? true_pil2[3:0] :
+-					thread3_rsel_e ? true_pil3[3:0] : 4'bxxx;
++					thread3_rsel_e ? true_pil3[3:0] : 4'b000;
+ 
+ assign tlu_tba_en_l[0] = ~(tba_rw_g & wsr_inst_g & thread0_wsel_g);
+ assign tlu_tba_en_l[1] = ~(tba_rw_g & wsr_inst_g & thread1_wsel_g);
+@@ -3411,7 +3411,7 @@
+ local_rst ? 3'b001 :	
+ 	rstint_g ? rstid_g[2:0] :
+ 		sir_inst_g ? 3'b100 :  
+-                3'bxxx;
++                3'b000;
+ 
+ // recoded for timing
+ //
+@@ -6567,44 +6567,44 @@
+ //	Instrumentation signals created for sas 
+ //=========================================================================================
+ // 
+-// synopsys translate_off
+-wire [`TSA_TTYPE_WIDTH-1:0] sas_final_ttype_g;
+-wire [`TSA_TTYPE_WIDTH-1:0] sas_adj_lsu_ttype_m2;
+-wire [6:0] sas_hwint_swint_ttype;
+-wire [`TSA_TTYPE_WIDTH-3:0] sas_rst_ttype_g;
+-
+-mux4ds #(`TSA_TTYPE_WIDTH) mx_sas_final_ttype_g (
+-    .sel0 (final_ttype_sel_g[0]),
+-    .sel1 (final_ttype_sel_g[1]),
+-    .sel2 (final_ttype_sel_g[2]),
+-    .sel3 (final_ttype_sel_g[3]),
+-    .in0  ({2'b0,sas_rst_ttype_g[`TSA_TTYPE_WIDTH-3:0]}),
+-    .in1  (early_sync_ttype_g[`TSA_TTYPE_WIDTH-1:0]),
+-    .in2  (sas_adj_lsu_ttype_m2[`TSA_TTYPE_WIDTH-1:0]),
+-    .in3  (pending_ttype[`TSA_TTYPE_WIDTH-1:0]),
+-    .dout (sas_final_ttype_g[`TSA_TTYPE_WIDTH-1:0])
+-); 
+ 
+-mux3ds #(`TSA_TTYPE_WIDTH) mx_sas_adj_lsu_ttype_m2 (
+-    .sel0 (lsu_defr_trap_g),
+-    .sel1 (va_oor_data_acc_excp_g & ~lsu_defr_trap_g),
+-    .sel2 (~(va_oor_data_acc_excp_g | lsu_defr_trap_g)),
+-    .in0  (9'h032),
+-    .in1  (9'h030),
+-    .in2  (lsu_tlu_ttype_m2),
+-    .dout (sas_adj_lsu_ttype_m2[`TSA_TTYPE_WIDTH-1:0])
+-); 
+ 
+-assign sas_hwint_swint_ttype[6:0] =
+-       (hwint_g)? `HWINT_INT:
+-       (cpu_mondo_trap_g)? `CPU_MONDO_TRAP:
+-       (dev_mondo_trap_g)? `DEV_MONDO_TRAP:
+-        {3'b100, tlu_sftint_id[3:0]};
+-
+-assign sas_rst_ttype_g[`TSA_TTYPE_WIDTH-3:0] =
+-       (rst_ttype_sel[0])? {4'b00,reset_id_g[2:0]}:
+-       (rst_ttype_sel[1])? wrap_tlz_ttype[6:0]: 
+-        sas_hwint_swint_ttype[6:0];
+ 
+-// synopsys translate_on
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
+ endmodule
+--- a/T1-FPU/fpu_div_frac_dp.v
++++ b/T1-FPU/fpu_div_frac_dp.v
+@@ -279,7 +279,7 @@
+ 	.lead0 (div_lead0[5:0])
+ );
+ 
+-dff_s #12 i_dstg_xtra_regs (
++dff_s #(12) i_dstg_xtra_regs(
+         .din    ({div_lead0[5:0], div_lead0[5:0]}),
+         .clk    (clk),
+ 
+--- a/T1-FPU/fpu_in_ctl.v
++++ b/T1-FPU/fpu_in_ctl.v
+@@ -511,7 +511,7 @@
+ 		| ({16{(!((!inq_div_empty) && d1stg_step && (!inq_diva)))}}
+ 			    & {8'b0, inq_rdptr_dec_in[7:0]});
+ 
+-dff_s #16 i_inq_rdaddr_del_dec (
++dff_s #(16) i_inq_rdaddr_del_dec(
+ 	.din	(inq_rdaddr_del_dec_in[15:0]),
+ 	.clk	(rclk),
+ 
+--- a/T1-common/common/cluster_header.v
++++ b/T1-common/common/cluster_header.v
+@@ -53,7 +53,7 @@
+ reg      dbginit_l; 
+ reg      cluster_grst_l;
+ 
+-assign #10 rclk = gclk;
++assign rclk = gclk;
+ 
+ always @(negedge rclk) begin
+   dbginit_l <= gdbginit_l;
+--- a/T1-common/common/swrvr_clib.v
++++ b/T1-common/common/swrvr_clib.v
+@@ -577,8 +577,8 @@
+ 	case ({sel1,sel0}) // synopsys infer_mux
+ 		2'b01 :	dout = in0 ;
+ 		2'b10 : dout = in1 ;
+-		2'b11 : dout = {SIZE{1'bx}} ;
+-		2'b00 : dout = {SIZE{1'bx}} ;
++		2'b11 : dout = {SIZE{1'b0}} ;
++		2'b00 : dout = {SIZE{1'b0}} ;
+ 			// 2'b00 : // E.g. 4state vs. 2state modelling.
+ 			// begin
+ 			//	`ifdef FOUR_STATE
+@@ -590,7 +590,7 @@
+ 			//		end
+ 			//	`endif
+ 			// end
+-		default : dout = {SIZE{1'bx}};
++		default : dout = {SIZE{1'b0}};
+ 	endcase
+ 
+ endmodule // mux2ds
+@@ -627,12 +627,12 @@
+ 		3'b001 : dout = in0 ;
+ 		3'b010 : dout = in1 ;
+ 		3'b100 : dout = in2 ;
+-		3'b000 : dout = {SIZE{1'bx}} ;
+-		3'b011 : dout = {SIZE{1'bx}} ;
+-		3'b101 : dout = {SIZE{1'bx}} ;
+-		3'b110 : dout = {SIZE{1'bx}} ;
+-		3'b111 : dout = {SIZE{1'bx}} ;
+-		default : dout = {SIZE{1'bx}};
++		3'b000 : dout = {SIZE{1'b0}} ;
++		3'b011 : dout = {SIZE{1'b0}} ;
++		3'b101 : dout = {SIZE{1'b0}} ;
++		3'b110 : dout = {SIZE{1'b0}} ;
++		3'b111 : dout = {SIZE{1'b0}} ;
++		default : dout = {SIZE{1'b0}};
+ 			// two state vs four state modelling will be added.
+ 	endcase
+ 
+@@ -673,19 +673,19 @@
+ 		4'b0010 : dout = in1 ;
+ 		4'b0100 : dout = in2 ;
+ 		4'b1000 : dout = in3 ;
+-		4'b0000 : dout = {SIZE{1'bx}} ;
+-		4'b0011 : dout = {SIZE{1'bx}} ;
+-		4'b0101 : dout = {SIZE{1'bx}} ;
+-		4'b0110 : dout = {SIZE{1'bx}} ;
+-		4'b0111 : dout = {SIZE{1'bx}} ;
+-		4'b1001 : dout = {SIZE{1'bx}} ;
+-		4'b1010 : dout = {SIZE{1'bx}} ;
+-		4'b1011 : dout = {SIZE{1'bx}} ;
+-		4'b1100 : dout = {SIZE{1'bx}} ;
+-		4'b1101 : dout = {SIZE{1'bx}} ;
+-		4'b1110 : dout = {SIZE{1'bx}} ;
+-		4'b1111 : dout = {SIZE{1'bx}} ;
+-		default : dout = {SIZE{1'bx}};
++		4'b0000 : dout = {SIZE{1'b0}} ;
++		4'b0011 : dout = {SIZE{1'b0}} ;
++		4'b0101 : dout = {SIZE{1'b0}} ;
++		4'b0110 : dout = {SIZE{1'b0}} ;
++		4'b0111 : dout = {SIZE{1'b0}} ;
++		4'b1001 : dout = {SIZE{1'b0}} ;
++		4'b1010 : dout = {SIZE{1'b0}} ;
++		4'b1011 : dout = {SIZE{1'b0}} ;
++		4'b1100 : dout = {SIZE{1'b0}} ;
++		4'b1101 : dout = {SIZE{1'b0}} ;
++		4'b1110 : dout = {SIZE{1'b0}} ;
++		4'b1111 : dout = {SIZE{1'b0}} ;
++		default : dout = {SIZE{1'b0}};
+ 			// two state vs four state modelling will be added.
+ 	endcase
+ 
+--- a/T1-common/common/swrvr_dlib.v
++++ b/T1-common/common/swrvr_dlib.v
+@@ -45,7 +45,7 @@
+                dout = in0;
+             end
+             else
+-              dout = {SIZE{1'bx}};
++              dout = {SIZE{1'b0}};
+          end
+ 	   endcase // case(sel)
+  end
+@@ -90,8 +90,8 @@
+ 		4'b1101 : dout = in1 ;
+ 		4'b1011 : dout = in2 ;
+ 		4'b0111 : dout = in3 ;
+-		4'b1111 : dout = {SIZE{1'bx}} ;
+-		default : dout = {SIZE{1'bx}} ;
++		4'b1111 : dout = {SIZE{1'b0}} ;
++		default : dout = {SIZE{1'b0}} ;
+ 	endcase
+ 
+ endmodule // dp_mux4ds
+@@ -138,8 +138,8 @@
+ 		5'b11011 : dout = in2 ;
+ 		5'b10111 : dout = in3 ;
+ 		5'b01111 : dout = in4 ;
+-		5'b11111 : dout = {SIZE{1'bx}} ;
+-		default : dout = {SIZE{1'bx}} ;
++		5'b11111 : dout = {SIZE{1'b0}} ;
++		default : dout = {SIZE{1'b0}} ;
+ 	endcase
+ 
+ endmodule // dp_mux5ds
+@@ -198,8 +198,8 @@
+ 		8'b11011111 : dout = in5 ;
+ 		8'b10111111 : dout = in6 ;
+ 		8'b01111111 : dout = in7 ;
+-		8'b11111111 : dout = {SIZE{1'bx}} ;
+-		default : dout = {SIZE{1'bx}} ;
++		8'b11111111 : dout = {SIZE{1'b0}} ;
++		default : dout = {SIZE{1'b0}} ;
+ 	endcase
+ 
+ endmodule // dp_mux8ds
+@@ -240,7 +240,7 @@
+ 		3'b110 : dout = in0 ;
+ 		3'b101 : dout = in1 ;
+ 		3'b011 : dout = in2 ;
+-	        default : dout = {SIZE{1'bx}} ;
++	        default : dout = {SIZE{1'b0}} ;
+ 	endcase
+ 
+ endmodule // dp_mux3ds
+--- a/T1-common/srams/bw_r_frf.v
++++ b/T1-common/srams/bw_r_frf.v
+@@ -103,7 +103,7 @@
+    // Read logic
+ `ifdef FPGA_SYN_FRF
+    assign read_data[77:0] = (~ren_d1)?             78'b0: 
+-                            (wen_d1[1]|wen_d1[0])? {78{1'bx}}:
++                            (wen_d1[1]|wen_d1[0])? {78{1'b0}}:
+                                {regfile_high[regfile_index_high[7:1]],regfile_low[regfile_index_low[7:1]]};
+ `else
+    assign read_data[77:0] = (~ren_d1)?             78'b0: 
+--- a/T1-common/srams/bw_r_idct.v
++++ b/T1-common/srams/bw_r_idct.v
+@@ -358,58 +358,58 @@
+    // and has no representation in the actual circuit.
+    //******************************************************
+ 
+-   // synopsys translate_off
+    
+-   //-----------------------
+-   // Contention Monitor
+-   //-----------------------
+- `ifdef INNO_MUXEX
+- `else
+-   always @ (negedge clk)
+-   begin
+-      if (rdreq_y & wrreq_y & reset_l)
+-        begin
+-           // 0in <fire -message "FATAL ERROR: rd and wr contention in idct"
+-           //$error("IDtag Contention", "ERROR rd and wr contention in idct");
+-        end
+-   end // always @ (negedge clk)
+ 
+- `endif
+-   
+ 
+-   //--------------------------------
+-//   // For dump_cache.v
+-//   //--------------------------------
+-//   //fake to make dump_cache.v happy
+-//   reg [29:0] w0 [127:0];
+-//   reg [29:0] w1 [127:0];
+-//   reg [29:0] w2 [127:0];
+-//   reg [29:0] w3 [127:0];
+-//      
+-//   always @ (negedge clk)
+-//     begin
+-//	      if (wrreq_y & ~se)
+-//	        begin
+-//             if (rdreq_y) begin // rd/wr contention
+-//               case (dec_wrway_y)
+-//                 4'b0001 : w0[index_y[6:0]] ={30{1'bx}};
+-//                 4'b0010 : w1[index_y[6:0]] ={30{1'bx}};
+-//                 4'b0100 : w2[index_y[6:0]] ={30{1'bx}};
+-//                 4'b1000 : w3[index_y[6:0]] ={30{1'bx}};
+-//               endcase // case(wrway_y)
+-//             end
+-//             else begin 
+-//               case (dec_wrway_y)
+-//                 4'b0001 : w0[index_y[6:0]] = wrtag_w0_y[29:0];
+-//                 4'b0010 : w1[index_y[6:0]] = wrtag_w1_y[29:0];
+-//                 4'b0100 : w2[index_y[6:0]] = wrtag_w2_y[29:0];
+-//                 4'b1000 : w3[index_y[6:0]] = wrtag_w3_y[29:0];
+-//               endcase // case(wrway_y)
+-//             end
+-//	        end 
+-//     end
+ 
+-   // synopsys translate_on    
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++    
+  
+    
+ endmodule // bw_r_idct
+--- a/T1-common/srams/bw_r_irf.v
++++ b/T1-common/srams/bw_r_irf.v
+@@ -193,21 +193,21 @@
+                     .si(), .so());
+    dff_s dff_ren3_s2d(.din(ren3_s), .clk(clk), .q(ifu_exu_ren3_d), .se(se),
+                     .si(), .so());
+-   dff_s #5 dff_rs1_s2d(.din(rs1_s[4:0]), .clk(clk), .q(ifu_exu_rs1_d[4:0]), .se(se),
++   dff_s #(5) dff_rs1_s2d(.din(rs1_s[4:0]), .clk(clk), .q(ifu_exu_rs1_d[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rs2_s2d(.din(rs2_s[4:0]), .clk(clk), .q(ifu_exu_rs2_d[4:0]), .se(se),
++   dff_s #(5) dff_rs2_s2d(.din(rs2_s[4:0]), .clk(clk), .q(ifu_exu_rs2_d[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rs3_s2d(.din(rs3_s[4:0]), .clk(clk), .q(ifu_exu_rs3_d[4:0]), .se(se),
++   dff_s #(5) dff_rs3_s2d(.din(rs3_s[4:0]), .clk(clk), .q(ifu_exu_rs3_d[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #2 dff_thr_s2d(.din(tid_s[1:0]), .clk(clk), .q(ifu_exu_thr_d[1:0]), .se(se),
++   dff_s #(2) dff_thr_s2d(.din(tid_s[1:0]), .clk(clk), .q(ifu_exu_thr_d[1:0]), .se(se),
+                       .si(),.so());
+-   dff_s #2 dff_thr_g2w2(.din(tid_g[1:0]), .clk(clk), .q(ecl_irf_tid_w2[1:0]), .se(se),
++   dff_s #(2) dff_thr_g2w2(.din(tid_g[1:0]), .clk(clk), .q(ecl_irf_tid_w2[1:0]), .se(se),
+                       .si(),.so());
+-   dff_s #2 dff_thr_m2w(.din(tid_m[1:0]), .clk(clk), .q(ecl_irf_tid_w[1:0]), .se(se),
++   dff_s #(2) dff_thr_m2w(.din(tid_m[1:0]), .clk(clk), .q(ecl_irf_tid_w[1:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rd_m2w(.din(rd_m[4:0]), .clk(clk), .q(ecl_irf_rd_w[4:0]), .se(se),
++   dff_s #(5) dff_rd_m2w(.din(rd_m[4:0]), .clk(clk), .q(ecl_irf_rd_w[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rd_g2w2(.din(rd_g[4:0]), .clk(clk), .q(ecl_irf_rd_w2[4:0]), .se(se),
++   dff_s #(5) dff_rd_g2w2(.din(rd_g[4:0]), .clk(clk), .q(ecl_irf_rd_w2[4:0]), .se(se),
+                       .si(),.so());
+    
+    // Concatenate the thread and rs1/rd bits together
+@@ -1278,7 +1278,7 @@
+ 	  rst_tri_en_neg <= rst_tri_en;
+ 	  if ((ecl_irf_wen_w & ecl_irf_wen_w2) & (thr_rd_w[6:0] == 
+ 		  thr_rd_w2[6:0])) begin
+-	    active_win_thr_rd_w_neg <= {72 {1'bx}};
++	    active_win_thr_rd_w_neg <= {72 {1'b0}};
+ 	    thr_rd_w_neg <= thr_rd_w;
+ 	    active_win_thr_rd_w_neg_wr_en <= 1'b1;
+ 	    active_win_thr_rd_w2_neg_wr_en <= 1'b0;
+@@ -2288,21 +2288,21 @@
+                     .si(), .so());
+    dff_s dff_ren3_s2d(.din(ren3_s), .clk(clk), .q(ifu_exu_ren3_d), .se(se),
+                     .si(), .so());
+-   dff_s #5 dff_rs1_s2d(.din(rs1_s[4:0]), .clk(clk), .q(ifu_exu_rs1_d[4:0]), .se(se),
++   dff_s #(5) dff_rs1_s2d(.din(rs1_s[4:0]), .clk(clk), .q(ifu_exu_rs1_d[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rs2_s2d(.din(rs2_s[4:0]), .clk(clk), .q(ifu_exu_rs2_d[4:0]), .se(se),
++   dff_s #(5) dff_rs2_s2d(.din(rs2_s[4:0]), .clk(clk), .q(ifu_exu_rs2_d[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rs3_s2d(.din(rs3_s[4:0]), .clk(clk), .q(ifu_exu_rs3_d[4:0]), .se(se),
++   dff_s #(5) dff_rs3_s2d(.din(rs3_s[4:0]), .clk(clk), .q(ifu_exu_rs3_d[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #2 dff_thr_s2d(.din(tid_s[1:0]), .clk(clk), .q(ifu_exu_thr_d[1:0]), .se(se),
++   dff_s #(2) dff_thr_s2d(.din(tid_s[1:0]), .clk(clk), .q(ifu_exu_thr_d[1:0]), .se(se),
+                       .si(),.so());
+-   dff_s #2 dff_thr_g2w2(.din(tid_g[1:0]), .clk(clk), .q(ecl_irf_tid_w2[1:0]), .se(se),
++   dff_s #(2) dff_thr_g2w2(.din(tid_g[1:0]), .clk(clk), .q(ecl_irf_tid_w2[1:0]), .se(se),
+                       .si(),.so());
+-   dff_s #2 dff_thr_m2w(.din(tid_m[1:0]), .clk(clk), .q(ecl_irf_tid_w[1:0]), .se(se),
++   dff_s #(2) dff_thr_m2w(.din(tid_m[1:0]), .clk(clk), .q(ecl_irf_tid_w[1:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rd_m2w(.din(rd_m[4:0]), .clk(clk), .q(ecl_irf_rd_w[4:0]), .se(se),
++   dff_s #(5) dff_rd_m2w(.din(rd_m[4:0]), .clk(clk), .q(ecl_irf_rd_w[4:0]), .se(se),
+                       .si(),.so());
+-   dff_s #5 dff_rd_g2w2(.din(rd_g[4:0]), .clk(clk), .q(ecl_irf_rd_w2[4:0]), .se(se),
++   dff_s #(5) dff_rd_g2w2(.din(rd_g[4:0]), .clk(clk), .q(ecl_irf_rd_w2[4:0]), .se(se),
+                       .si(),.so());
+    
+    // Concatenate the thread and rs1/rd bits together
+--- a/T1-common/srams/bw_r_rf16x160.v
++++ b/T1-common/srams/bw_r_rf16x160.v
+@@ -544,17 +544,17 @@
+             begin
+             // Checking for Xs on the rd pointer input when read is enabled
+ 
+-// synopsys translate_off
+ 
+-`ifdef INNO_MUXEX
+-`else
+-              if (rdptr_d1 == 4'bx)
+-                begin
+-                  $error("rf_error"," read pointer error %h ", rdptr_d1[3:0]);
+-                end
+-`endif
+ 
+-// synopsys translate_on
++
++
++
++
++
++
++
++
++
+ 
+               tmp_dout = inq_ary[rdptr_d1] ;
+               j = 0;
+@@ -614,40 +614,40 @@
+         // Checking for Xs on bit write enables that are derived from
+         // the word_enables and wr enable input.
+ 
+-// synopsys translate_off
+ 
+-`ifdef INNO_MUXEX
+-`else
+-          if (wr_en_d1 == 1'bx)
+-            begin
+-              $error("rf_error"," write enable error %h ", wr_en_d1);
+-            end
+-          if (word_wen_d1 == 4'bx)
+-            begin
+-              $error("rf_error"," word enable error %h ", word_wen_d1[3:0]);
+-            end
+-          if (byte_wen_d1 == 20'bx)
+-            begin
+-              $error("rf_error"," byte enable error %h ", byte_wen_d1[19:0]);
+-            end
+-`endif
+ 
+-// synopsys translate_on
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
+ 
+           if (wr_en_d1 & ~rst_tri_en)
+             begin
+ 
+-// synopsys translate_off
+ 
+-`ifdef INNO_MUXEX
+-`else
+-              if (wrptr_d1 == 4'bx)
+-                begin
+-                  $error("rf_error"," write pointer error %h ", wrptr_d1[3:0]);
+-                end
+-`endif
+ 
+-// synopsys translate_on
++
++
++
++
++
++
++
++
++
+ 
+               temp = inq_ary[wrptr_d1];
+               j = 0;
+--- a/T1-common/srams/bw_r_rf16x32.v
++++ b/T1-common/srams/bw_r_rf16x32.v
+@@ -230,7 +230,7 @@
+ 
+         else      // i/dcache disabled or rd disabled
+           begin
+-             vbit[3:0] = 4'bx;
++             vbit[3:0] = 4'b0;
+           end // else: !if(rdreq_d1)
+      end // always @ (...
+ 
+@@ -390,60 +390,60 @@
+      end // always @ (...
+ 
+ 
+-// synopsys translate_off
+-//----------------------------------------------------------------
+-// Monitors, shadow logic and other stuff not directly related to
+-// memory functionality
+-//----------------------------------------------------------------
+-`ifdef INNO_MUXEX
+-`else
+-   // Address monitor
+-   always @ (/*AUTOSENSE*/rd_index_d1 or rdreq_d1 or wr_index_d1
+-             or wrreq_d1)
+-     begin
+-        if (rdreq_d1 && (rd_index_d1 == 7'bX))
+-          begin
+-             // 0in <fire -message "FATAL ERROR: bw_r_rf16x32 read address X"
+-`ifdef DEFINE_0IN
+-`else
+-          //$error("RFRDADDR", "Error: bw_r_rf16x32 read address is %b\n", rd_index_d1);
+-`endif
+-          end
+-        else if (wrreq_d1 && (wr_index_d1 == 5'bX))
+-          begin
+-             // 0in <fire -message "FATAL ERROR: bw_r_rf16x32 write address X"
+-`ifdef DEFINE_0IN 
+-`else              
+-          //$error("RFWRADDR", "Error: bw_r_rf16x32 write address is %b\n", wr_index_d1);
+-`endif
+-          end
+-     end // always @ (...
+ 
+ 
+-`endif // !`ifdef INNO_MUXEX
+-   
+-   
+-//reg [127:0] w0;
+-//reg [127:0] w1;
+-//reg [127:0] w2;
+-//reg [127:0] w3;
+-//integer  i;
+-//   
+-//    always @(idcv_ary) begin
+-//       for (i=0;i<128; i=i+1) begin
+-//          w0[i] = idcv_ary[4*i];
+-//          w1[i] = idcv_ary[4*i+1];
+-//          w2[i] = idcv_ary[4*i+2];
+-//          w3[i] = idcv_ary[4*i+3];
+-//       end
+-//   end
+-//
+-//   reg [511:0] icv_ary;
+-//
+-//   always @ (idcv_ary)
+-//     icv_ary = idcv_ary;
+ 
+-// synopsys translate_on 
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ 
+ 
+ endmodule // bw_r_rf16x32
+ 
+--- a/T1-common/srams/bw_r_rf32x152b.v
++++ b/T1-common/srams/bw_r_rf32x152b.v
+@@ -70,12 +70,12 @@
+ 
+ 	always @(posedge clk) begin
+ 	  if (wr_vld) begin
+-	    dfq_mem[wr_adr] = din;
++	    dfq_mem[wr_adr] <= din;
+ 	  end
+ 	end
+ 	always @(posedge clk) begin
+ 	  if (rd_en) begin
+-	    dout[151:0] <= dfq_mem[rd_adr[4:0]];
++	    dout[151:0] <= (wr_vld && wr_adr == rd_adr) ? din : dfq_mem[rd_adr[4:0]];
+ 	  end
+ 	end
+ endmodule
+--- a/T1-common/srams/bw_r_scm.v
++++ b/T1-common/srams/bw_r_scm.v
+@@ -314,19 +314,19 @@
+ 	(cam_tid[1:0] == 2'b00) ? byte_overlap[7:0] :
+ 		(cam_tid[1:0] == 2'b01) ? byte_overlap[15:8] :
+ 			(cam_tid[1:0] == 2'b10) ? byte_overlap[23:16] :
+-				(cam_tid[1:0] == 2'b11) ? byte_overlap[31:24] : 8'bxxxx_xxxx ;
++				(cam_tid[1:0] == 2'b11) ? byte_overlap[31:24] : 8'b0000_0000 ;
+ 
+ assign	byte_match_mx[7:0] =
+ 	(cam_tid[1:0] == 2'b00) ? byte_match[7:0] :
+ 		(cam_tid[1:0] == 2'b01) ? byte_match[15:8] :
+ 			(cam_tid[1:0] == 2'b10) ? byte_match[23:16] :
+-				(cam_tid[1:0] == 2'b11) ? byte_match[31:24] : 8'bxxxx_xxxx ;
++				(cam_tid[1:0] == 2'b11) ? byte_match[31:24] : 8'b0000_0000 ;
+ 
+ assign	ptag_hit_mx[7:0] =
+ 	(cam_tid[1:0] == 2'b00) ? ptag_hit[7:0] :
+ 		(cam_tid[1:0] == 2'b01) ? ptag_hit[15:8] :
+ 			(cam_tid[1:0] == 2'b10) ? ptag_hit[23:16] :
+-				(cam_tid[1:0] == 2'b11) ? ptag_hit[31:24] : 8'bxxxx_xxxx ;
++				(cam_tid[1:0] == 2'b11) ? ptag_hit[31:24] : 8'b0000_0000 ;
+ 
+ assign	stb_ld_full_raw[7:0] =  
+ 	ptag_hit_mx[7:0] & byte_match_mx[7:0] & ~byte_overlap_mx[7:0] & ~sqsh_msk[7:0] ;
+--- a/T1-common/srams/bw_r_tlb_fpga.v
++++ b/T1-common/srams/bw_r_tlb_fpga.v
+@@ -372,10 +372,10 @@
+ 	end
+ 
+ // INNO - gate cam,demap,wr with rst_tri_en.
+-reg rst_tri_en_lat;
+-
+- always        @ (clk)
+- rst_tri_en_lat = rst_tri_en;
++reg rst_tri_en_hi, rst_tri_en_lo;
++always @(posedge clk) rst_tri_en_hi <= rst_tri_en;
++always @(negedge clk) rst_tri_en_lo <= rst_tri_en;
++wire rst_tri_en_lat = clk ? rst_tri_en_hi : rst_tri_en_lo;
+ 
+ assign	cam_vld = cam_vld_tmp & ~rst_tri_en_lat ;
+ assign	demap_other = demap_other_tmp & ~rst_tri_en ;
+@@ -826,8 +826,8 @@
+ end
+ 
+ 
+-always	@ (cam_data or cam_pid or cam_vld or demap_all
+-           or demap_other or tlb_entry_vld)
++always @*
++
+ 	begin
+ 	
+ 		for (n=0;n<`TLB_ENTRIES;n=n+1)
+@@ -921,7 +921,7 @@
+         always @(posedge clk) begin
+ 	  //required for simulation; otherwise regression fails...
+ 	  if((cam_vld & (~rw_disable)) & (!cam_hit_any)) begin
+-	    rd_tte_data_temp <= 43'bx;
++	    rd_tte_data_temp <= 43'b0;
+ 	  end else
+           if (rd_en) begin
+             rd_tte_data_temp[42:0] <= tte_data_ram[rd_addr];
+--- a/Top/W1.v
++++ b/Top/W1.v
+@@ -20,85 +20,73 @@
+ //////////////////////////////////////////////////////////////////////////////////
+ 
+ module W1(
+-
+-   input         sysclk,
+-   input         sysrst,
+-
+-   // ddr3 memory interface
+-   inout  [63:0] ddr3_dq,
+-   inout  [ 7:0] ddr3_dqs,
+-   inout  [ 7:0] ddr3_dqs_n,
+-   inout         ddr3_ck,
+-   inout         ddr3_ck_n,
+-   output        ddr3_reset,
+-   output [12:0] ddr3_a,
+-   output [ 2:0] ddr3_ba,
+-   output        ddr3_ras_n,
+-   output        ddr3_cas_n,
+-   output        ddr3_we_n,
+-   output        ddr3_cs_n,
+-   output        ddr3_odt,
+-   output        ddr3_ce,
+-   output [ 7:0] ddr3_dm,
+-
+-   output        phy_init_done, // LED
+-   input         rup,
+-   input         rdn,
+-	
+-   // Console interface
+-   input  srx,
+-   output stx,
+-   input  [1:0] flash_rev,
+-   
+-   /* MII interface replaced by SGMII
+-   
+-   input        mtx_clk_pad_i, 
+-   output [3:0] mtxd_pad_o, 
+-   output       mtxen_pad_o, 
+-   output       mtxerr_pad_o, 
+-   input        mrx_clk_pad_i, 
+-   input  [3:0] mrxd_pad_i, 
+-   input        mrxdv_pad_i, 
+-   input        mrxerr_pad_i, 
+-   input        mcoll_pad_i, 
+-   input        mcrs_pad_i, */
+-   output       mdc, 
+-   inout        md, 
+-   
+-   output eth_rst,
+-   output eth_tx,
+-   input  eth_rx,
+-   
+-   output led_10,
+-   output led_100,
+-   output led_1000,
+-   output led_link,
+-   output led_disp_err,
+-   output led_char_err,
+-   output led_an,
+-	
+-   output     [24:0] flash_addr,
+-   input      [15:0] flash_data,
+-   output            flash_oen,
+-   output            flash_wen,
+-   output            flash_cen,
+-   output            flash_clk,
+-   output            flash_adv,
+-   output            flash_rst
++  input wb_clk_i,
++  input wb_rst_i,
++  input eth_irq,
++  input [63:0] m1_dat_i,
++  output [63:0] m1_dat_o,
++  input [63:0] m1_adr_i,
++  input [7:0] m1_sel_i,
++  input m1_we_i,
++  input m1_cyc_i,
++  input m1_stb_i,
++  output m1_ack_o,
++  output m1_err_o,
++  output m1_rty_o,
++  input m1_cab_i,
++  input [63:0] s0_dat_i,
++  output [63:0] s0_dat_o,
++  output [63:0] s0_adr_o,
++  output [7:0] s0_sel_o,
++  output s0_we_o,
++  output s0_cyc_o,
++  output s0_stb_o,
++  input s0_ack_i,
++  input [63:0] s1_dat_i,
++  output [63:0] s1_dat_o,
++  output [63:0] s1_adr_o,
++  output [7:0] s1_sel_o,
++  output s1_we_o,
++  output s1_cyc_o,
++  output s1_stb_o,
++  input s1_ack_i,
++  input s1_err_i,
++  input s1_rty_i,
++  output s1_cab_o,
++  input [63:0] s2_dat_i,
++  output [63:0] s2_dat_o,
++  output [63:0] s2_adr_o,
++  output [7:0] s2_sel_o,
++  output s2_we_o,
++  output s2_cyc_o,
++  output s2_stb_o,
++  input s2_ack_i,
++  input s2_err_i,
++  input s2_rty_i,
++  output s2_cab_o,
++  input [63:0] s3_dat_i,
++  output [63:0] s3_dat_o,
++  output [63:0] s3_adr_o,
++  output [7:0] s3_sel_o,
++  output s3_we_o,
++  output s3_cyc_o,
++  output s3_stb_o,
++  input s3_ack_i,
++  input s3_err_i,
++  input s3_rty_i,
++  output s3_cab_o,
++  input [63:0] s4_dat_i,
++  output [63:0] s4_dat_o,
++  output [63:0] s4_adr_o,
++  output [7:0] s4_sel_o,
++  output s4_we_o,
++  output s4_cyc_o,
++  output s4_stb_o,
++  input s4_ack_i,
++  input s4_err_i,
++  input s4_rty_i,
++  output s4_cab_o
+ );
+-
+-wire wb_rst_i;
+-wire [35:0] CONTROL0;
+-wire [35:0] CONTROL1;
+-wire [35:0] CONTROL2;
+-wire [1:0] VIO_SIG;
+-
+-reg [31:0] cycle_count;
+-
+-assign flash_clk=1;
+-assign flash_adv=0;
+-assign flash_rst=!wb_rst_i;
+-
+ wire [63:0] m0_dat_i;
+ wire [63:0] m0_dat_o;
+ wire [63:0] m0_adr_i;
+@@ -107,61 +95,6 @@
+ wire        m0_cyc_i; 
+ wire        m0_stb_i;
+ wire        m0_ack_o;
+-
+-wire [63:0] m1_dat_i;
+-wire [63:0] m1_dat_o;
+-wire [63:0] m1_adr_i;
+-wire [ 7:0] m1_sel_i;
+-wire        m1_we_i;
+-wire        m1_cyc_i; 
+-wire        m1_stb_i;
+-wire        m1_ack_o;
+-
+-wire [63:0] s0_dat_i; 
+-wire [63:0] s0_dat_o;
+-wire [63:0] s0_adr_o;
+-wire [ 7:0] s0_sel_o;
+-wire        s0_we_o;
+-wire        s0_cyc_o; 
+-wire        s0_stb_o;
+-wire        s0_ack_i;
+-
+-wire [63:0] s1_dat_i; 
+-wire [63:0] s1_dat_o;
+-wire [63:0] s1_adr_o;
+-wire [ 7:0] s1_sel_o;
+-wire        s1_we_o;
+-wire        s1_cyc_o; 
+-wire        s1_stb_o;
+-wire        s1_ack_i;
+-
+-wire [63:0] s2_dat_i; 
+-wire [63:0] s2_dat_o;
+-wire [63:0] s2_adr_o;
+-wire [ 7:0] s2_sel_o;
+-wire        s2_we_o;
+-wire        s2_cyc_o; 
+-wire        s2_stb_o;
+-wire        s2_ack_i;
+-
+-wire [63:0] s3_dat_i; 
+-wire [63:0] s3_dat_o;
+-wire [63:0] s3_adr_o;
+-wire [ 7:0] s3_sel_o;
+-wire        s3_we_o;
+-wire        s3_cyc_o; 
+-wire        s3_stb_o;
+-wire        s3_ack_i;
+-
+-wire [63:0] s4_dat_i; 
+-wire [63:0] s4_dat_o;
+-wire [63:0] s4_adr_o;
+-wire [ 7:0] s4_sel_o;
+-wire        s4_we_o;
+-wire        s4_cyc_o; 
+-wire        s4_stb_o;
+-wire        s4_ack_i;
+-
+ wb_conbus_top wishbone (
+     .clk_i(wb_clk_i), 
+     .rst_i(wb_rst_i), 
+@@ -379,253 +312,4 @@
+     .wbm_data_o(m0_dat_i), 
+     .wbm_sel_o(m0_sel_i)
+     );
+-
+-wire [7:0] fifo_used;
+-
+-dram_wb dram_wb_inst (
+-    .clk200(sysclk), 
+-    .rup(rup),
+-    .rdn(rdn),
+-    .wb_clk_i(wb_clk_i), 
+-    .wb_rst_i(wb_rst_i), 
+-    .wb_dat_i(s0_dat_o), 
+-    .wb_dat_o(s0_dat_i), 
+-    .wb_adr_i(s0_adr_o), 
+-    .wb_sel_i(s0_sel_o), 
+-    .wb_we_i(s0_we_o), 
+-    .wb_cyc_i(s0_cyc_o), 
+-    .wb_stb_i(s0_stb_o), 
+-    .wb_ack_o(s0_ack_i), 
+-    .wb_err_o(s0_err_i), 
+-    .wb_rty_o(s0_rty_i), 
+-    .wb_cab_i(s0_cab_o), 
+-    .ddr3_dq(ddr3_dq), 
+-    .ddr3_dqs(ddr3_dqs), 
+-    .ddr3_dqs_n(ddr3_dqs_n), 
+-    .ddr3_ck(ddr3_ck), 
+-    .ddr3_ck_n(ddr3_ck_n), 
+-    .ddr3_reset(ddr3_reset),
+-    .ddr3_a(ddr3_a), 
+-    .ddr3_ba(ddr3_ba), 
+-    .ddr3_ras_n(ddr3_ras_n), 
+-    .ddr3_cas_n(ddr3_cas_n), 
+-    .ddr3_we_n(ddr3_we_n), 
+-    .ddr3_cs_n(ddr3_cs_n), 
+-    .ddr3_odt(ddr3_odt), 
+-    .ddr3_ce(ddr3_ce), 
+-    .ddr3_dm(ddr3_dm), 
+-    .phy_init_done(phy_init_done), 
+-    .dcm_locked(dcm_locked), 
+-    .fifo_used(fifo_used),
+-    .sysrst(sysrst)
+-);
+-
+-WBFLASH flash (
+-    .wb_clk_i(wb_clk_i), 
+-    .wb_rst_i(wb_rst_i), 
+-    
+-    .wb_dat_i(s1_dat_o), 
+-    .wb_dat_o(s1_dat_i), 
+-    .wb_adr_i(s1_adr_o), 
+-    .wb_sel_i(s1_sel_o), 
+-    .wb_we_i(s1_we_o), 
+-    .wb_cyc_i(s1_cyc_o), 
+-    .wb_stb_i(s1_stb_o), 
+-    .wb_ack_o(s1_ack_i), 
+-    .wb_err_o(s1_err_i), 
+-    .wb_rty_o(s1_rty_i), 
+-    .wb_cab_i(s1_cab_o), 
+-
+-    .wb1_dat_i(s4_dat_o), 
+-    .wb1_dat_o(s4_dat_i), 
+-    .wb1_adr_i(s4_adr_o), 
+-    .wb1_sel_i(s4_sel_o), 
+-    .wb1_we_i(s4_we_o), 
+-    .wb1_cyc_i(s4_cyc_o), 
+-    .wb1_stb_i(s4_stb_o), 
+-    .wb1_ack_o(s4_ack_i), 
+-    .wb1_err_o(s4_err_i), 
+-    .wb1_rty_o(s4_rty_i), 
+-    .wb1_cab_i(s4_cab_o), 
+-
+-    .flash_addr(flash_addr), 
+-    .flash_data(flash_data), 
+-    .flash_oen(flash_oen), 
+-    .flash_wen(flash_wen), 
+-    .flash_cen(flash_cen),
+-    .flash_rev(flash_rev)
+-);
+-
+-uart_top uart16550 (
+-    .wb_clk_i(wb_clk_i), 
+-    .wb_rst_i(wb_rst_i), 
+-    .wb_adr_i({s3_adr_o[4:3],s3_sel_o[3:0]==4'h0 ? 1'b0:1'b1,2'b00}), 
+-    .wb_dat_i(s3_sel_o[3:0]==4'h0 ? {s3_dat_o[39:32],s3_dat_o[47:40],s3_dat_o[55:48],s3_dat_o[63:56]}:{s3_dat_o[7:0],s3_dat_o[15:8],s3_dat_o[23:16],s3_dat_o[31:24]}), 
+-    .wb_dat_o({s3_dat_i[7:0],s3_dat_i[15:8],s3_dat_i[23:16],s3_dat_i[31:24]}), 
+-    .wb_we_i(s3_we_o), 
+-    .wb_stb_i(s3_stb_o), 
+-    .wb_cyc_i(s3_cyc_o), 
+-    .wb_ack_o(s3_ack_i), 
+-    .wb_sel_i(s3_sel_o[3:0]==4'h0 ? {s3_sel_o[4],s3_sel_o[5],s3_sel_o[6],s3_sel_o[7]}:{s3_sel_o[0],s3_sel_o[1],s3_sel_o[2],s3_sel_o[3]}), // Big endian 
+-    .int_o(int_o), 
+-    .stx_pad_o(stx), 
+-    .srx_pad_i(srx), 
+-    .rts_pad_o(), 
+-    .cts_pad_i(1), 
+-    .dtr_pad_o(), 
+-    .dsr_pad_i(1), 
+-    .ri_pad_i(0), 
+-    .dcd_pad_i(1),
+-	 .baud_o(baud_o)
+-);
+-
+-eth_sgmii eth_ctrl (
+-    .wb_clk_i(wb_clk_i), 
+-    .wb_rst_i(wb_rst_i), 
+-    .sysclk(sysclk),
+-    
+-    .wb_dat_i(s2_dat_o), 
+-    .wb_dat_o(s2_dat_i), 
+-    .wb_adr_i(s2_adr_o), 
+-    .wb_sel_i(s2_sel_o), 
+-    .wb_we_i(s2_we_o), 
+-    .wb_cyc_i(s2_cyc_o), 
+-    .wb_stb_i(s2_stb_o), 
+-    .wb_ack_o(s2_ack_i), 
+-    .wb_err_o(s2_err_i), 
+-
+-    .m_wb_adr_o(m1_adr_i), 
+-    .m_wb_sel_o(m1_sel_i), 
+-    .m_wb_we_o(m1_we_i), 
+-    .m_wb_dat_o(m1_dat_i), 
+-    .m_wb_dat_i(m1_dat_o), 
+-    .m_wb_cyc_o(m1_cyc_i), 
+-    .m_wb_stb_o(m1_stb_i), 
+-    .m_wb_ack_i(m1_ack_o), 
+-    .m_wb_err_i(m1_err_o), 
+-    
+-    .sgmii_tx(eth_tx),
+-    .sgmii_rx(eth_rx),
+-    .led_10(led_10),
+-    .led_100(led_100),
+-    .led_1000(led_1000),
+-    .led_an(led_an),
+-    .led_disp_err(led_disp_err),
+-    .led_char_err(led_char_err),
+-    .led_link(led_link),
+-    
+-    .md(md),
+-    .mdc(mdc),
+-    
+-    .int_eth(eth_int)
+-);
+-
+-assign eth_rst=!wb_rst_i; // PHY reset
+-	 
+-wire sysrst_p;
+-assign sysrst_p=!sysrst;
+-
+-// Standard PLL
+-pll pll_inst(
+-	.areset(sysrst_p),
+-	.inclk0(sysclk),
+-	.c0(wb_clk_i), //Up to 75 MHz on Stratix IV
+-	.locked(dcm_locked)
+-);
+-	
+-assign wb_rst_i=(!dcm_locked || !phy_init_done);
+-	 
+-reg [223:0] ILA_DATA;
+-
+-/*
+-[63:0]    address
+-[127:64]  data to core
+-[191:128] data from core
+-[199:192] sel
+-[200]     cyc
+-[201]     stb
+-[202]     we
+-[203]     ack
+-*/
+-
+-// SignalTap II
+-ST ila(
+-	.acq_clk(wb_clk_i),
+-	.acq_data_in(ILA_DATA),
+-	.acq_trigger_in(ILA_DATA),
+-	.storage_enable(ILA_DATA[203]) // wb_ack
+-);
+-
+-// InSystem Sources
+-VIO vio_inst(
+-	.probe(0),
+-	.source_clk(wb_clk_i),
+-	.source(VIO_SIG)
+-);
+-
+-always @(posedge wb_clk_i or posedge wb_rst_i)
+-   if(wb_rst_i)
+-	   cycle_count<=0;
+-	else
+-	   cycle_count<=cycle_count+1;
+-
+-always @( * )
+-   begin
+-      case(VIO_SIG)
+-         2'b00:
+-            begin
+-               ILA_DATA[63:0]<=m0_adr_i;
+-               ILA_DATA[127:64]<=m0_dat_o;
+-               ILA_DATA[191:128]<=m0_dat_i;
+-               ILA_DATA[199:192]<=m0_sel_i;
+-               ILA_DATA[200]<=m0_cyc_i;
+-               ILA_DATA[201]<=m0_stb_i;
+-               ILA_DATA[202]<=m0_we_i;
+-               ILA_DATA[203]<=m0_ack_o;
+-            end
+-         2'b01:
+-            begin
+-               ILA_DATA[63:0]<=m1_adr_i;
+-               ILA_DATA[127:64]<=m1_dat_o;
+-               ILA_DATA[191:128]<=m1_dat_i;
+-               ILA_DATA[199:192]<=m1_sel_i;
+-               ILA_DATA[200]<=m1_cyc_i;
+-               ILA_DATA[201]<=m1_stb_i;
+-               ILA_DATA[202]<=m1_we_i;
+-               ILA_DATA[203]<=m1_ack_o;
+-            end
+-         2'b10:
+-            begin
+-               ILA_DATA[63:0]<=s2_adr_o;
+-               ILA_DATA[127:64]<=s2_dat_o;
+-               ILA_DATA[191:128]<=s2_dat_i;
+-               ILA_DATA[199:192]<=s2_sel_o;
+-               ILA_DATA[200]<=s2_cyc_o;
+-               ILA_DATA[201]<=s2_stb_o;
+-               ILA_DATA[202]<=s2_we_o;
+-               ILA_DATA[203]<=s2_ack_i;
+-            end
+-         2'b11:
+-            begin
+-               ILA_DATA[63:0]<=s4_adr_o;
+-               ILA_DATA[127:64]<=s4_dat_o;
+-               ILA_DATA[191:128]<=s4_dat_i;
+-               ILA_DATA[199:192]<=s4_sel_o;
+-               ILA_DATA[200]<=s4_cyc_o;
+-               ILA_DATA[201]<=s4_stb_o;
+-               ILA_DATA[202]<=s4_we_o;
+-               ILA_DATA[203]<=s4_ack_i;
+-            end
+-      endcase
+-      ILA_DATA[204]<=stx;
+-      ILA_DATA[205]<=srx;
+-      ILA_DATA[206]<=baud_o;
+-      //ILA_DATA[220:207]<=cycle_count[31:18];
+-      ILA_DATA[220:213]<=fifo_used;
+-      ILA_DATA[212:207]<=cycle_count[31:26];
+-      ILA_DATA[221]<=dcm_locked;
+-      ILA_DATA[222]<=wb_rst_i;
+-      ILA_DATA[223]<=phy_init_done;
+-   end
+-
+ endmodule
+--- a/WB/wb_conbus_arb.v
++++ b/WB/wb_conbus_arb.v
+@@ -86,8 +86,8 @@
+ assign	gnt = state;
+ 
+ always@(posedge clk or posedge rst)
+-	if(rst)		state <= #1 grant0;
+-	else		state <= #1 next_state;
++	if(rst)		state <= grant0;
++	else		state <= next_state;
+ 
+ ///////////////////////////////////////////////////////////////////////
+ //
+--- a/os2wb/l1dir.v
++++ b/os2wb/l1dir.v
+@@ -211,7 +211,7 @@
+ assign othercpuhit[1]=((!cpu_d) && ifill_d && cpu1_dhit1[2]) ||
+                       (  cpu_d  && ifill_d && cpu0_dhit1[2]);
+ 
+-wire [149:0] ILA_DATA;
++wire [149:0] ILA_DATA; assign ILA_DATA[149:130] = 20'b0;
+ 
+ st2 st2_inst(
+ 	.acq_clk(clk),
+--- a/os2wb/os2wb_dual.v
++++ b/os2wb/os2wb_dual.v
+@@ -108,9 +108,9 @@
+ `define CPX_INT_VEC_DIS  5'b11110
+ `define PCX_REQ_CAS_COMPARE 5'b11111
+ 
+-`define MEM_SIZE         64'h00000000_10000000
++`define MEM_SIZE         64'h00000000_00000020
+ 
+-`define TEST_DRAM        1
++`define TEST_DRAM        0
+ `define DEBUGGING        1
+ 
+ reg        cache_init;
+@@ -159,6 +159,7 @@
+       pcx1_data_123_d<=pcx1_data[123];
+    end
+         
++reg fifo_rd, fifo_rd1, cpu, cpu2;
+ pcx_fifo pcx_fifo_inst( 
+        // FIFO should be first word fall-through
+        // It has no full flag as the core will send only limited number of requests,
+@@ -212,12 +213,12 @@
+                eth_int_send<=0;
+       end
+ 
+-reg fifo_rd;
+-reg fifo_rd1;
++
++
+ wire [123:0] pcx_packet;
+ assign pcx_packet=cpu ? pcx1_data_fifo[123:0]:pcx_data_fifo[123:0];
+-reg cpu;
+-reg cpu2;
++
++
+ 
+ always @(posedge clk or negedge rstn)
+    if(rstn==0)
+@@ -1112,7 +1113,7 @@
+    .othercpuhit(othercpuhit),   // Any cache hit in the other CPU, wayval0/wayval1
+    .wayval0(wayval0),       // Way valid
+    .wayval1(wayval1),       // Second way valid for ifill
+-   .ready(ready),         // Directory init done   
++   .ready(ready)         // Directory init done   
+ );
+ 
+ endmodule
+--- a/os2wb/s1_top.v
++++ b/os2wb/s1_top.v
+@@ -53,17 +53,17 @@
+   wire [123:0] spc1_pcx_data_pa;  // processor to pcx packet
+ 
+   // shadow scan
+-  wire     spc_sscan_so;         // From ifu of sparc_ifu.v
+-  wire     spc_scanout0;         // From test_stub of test_stub_bist.v
+-  wire     spc_scanout1;         // From test_stub of test_stub_bist.v
++
++
++
+ 
+   // bist
+-  wire     tst_ctu_mbist_done;  // From test_stub of test_stub_two_bist.v
+-  wire     tst_ctu_mbist_fail;  // From test_stub of test_stub_two_bist.v
++
++
+ 
+   // fuse
+-  wire     spc_efc_ifuse_data;     // From ifu of sparc_ifu.v
+-  wire     spc_efc_dfuse_data;     // From ifu of sparc_ifu.v
++
++
+ 
+   // Wires connected to SPARC Core inputs
+ 
+@@ -136,13 +136,13 @@
+     .spc_pcx_req_pq(spc_pcx_req_pq),
+     .spc_pcx_atom_pq(spc_pcx_atom_pq),
+     .spc_pcx_data_pa(spc_pcx_data_pa),
+-    .spc_sscan_so(spc_sscan_so),
+-    .spc_scanout0(spc_scanout0),
+-    .spc_scanout1(spc_scanout1),
+-    .tst_ctu_mbist_done(tst_ctu_mbist_done),
+-    .tst_ctu_mbist_fail(tst_ctu_mbist_fail),
+-    .spc_efc_ifuse_data(spc_efc_ifuse_data),
+-    .spc_efc_dfuse_data(spc_efc_dfuse_data),
++    .spc_sscan_so(),
++    .spc_scanout0(),
++    .spc_scanout1(),
++    .tst_ctu_mbist_done(),
++    .tst_ctu_mbist_fail(),
++    .spc_efc_ifuse_data(),
++    .spc_efc_dfuse_data(),
+ 
+     // Wires connected to SPARC Core inputs
+     .pcx_spc_grant_px(pcx_spc_grant_px),
+@@ -186,13 +186,13 @@
+     .spc_pcx_req_pq(spc1_pcx_req_pq),
+     .spc_pcx_atom_pq(spc1_pcx_atom_pq),
+     .spc_pcx_data_pa(spc1_pcx_data_pa),
+-    .spc_sscan_so(spc_sscan_so),
+-    .spc_scanout0(spc_scanout0),
+-    .spc_scanout1(spc_scanout1),
+-    .tst_ctu_mbist_done(tst_ctu_mbist_done),
+-    .tst_ctu_mbist_fail(tst_ctu_mbist_fail),
+-    .spc_efc_ifuse_data(spc_efc_ifuse_data),
+-    .spc_efc_dfuse_data(spc_efc_dfuse_data),
++    .spc_sscan_so(),
++    .spc_scanout0(),
++    .spc_scanout1(),
++    .tst_ctu_mbist_done(),
++    .tst_ctu_mbist_fail(),
++    .spc_efc_ifuse_data(),
++    .spc_efc_dfuse_data(),
+ 
+     // Wires connected to SPARC Core inputs
+     .pcx_spc_grant_px(pcx1_spc_grant_px),

@@ -1,0 +1,1169 @@
+{
+  "top": "ao486",
+  "revision": "7429fac61c51356d88a1caed49d079f7ce439479",
+  "frontend": "verilog",
+  "dialect": "moore",
+  "slang": "10.0.0",
+  "semantics": "two-state",
+  "modules": {
+    "write_string": {
+      "source": "ao486/pipeline/write_string.v",
+      "line": 29,
+      "definition": "write_string",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "write_stack": {
+      "source": "ao486/pipeline/write_stack.v",
+      "line": 29,
+      "definition": "write_stack",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "write_register": {
+      "source": "ao486/pipeline/write_register.v",
+      "line": 29,
+      "definition": "write_register",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "acflag",
+        "aflag",
+        "cflag",
+        "cr0_am",
+        "cr0_cd",
+        "cr0_em",
+        "cr0_mp",
+        "cr0_ne",
+        "cr0_nw",
+        "cr0_pe",
+        "cr0_pg",
+        "cr0_ts",
+        "cr0_wp",
+        "cr2",
+        "cr3",
+        "cs",
+        "cs_cache",
+        "cs_cache_valid",
+        "cs_rpl",
+        "dflag",
+        "dr0",
+        "dr1",
+        "dr2",
+        "dr3",
+        "dr6_b12",
+        "dr6_bd",
+        "dr6_breakpoints",
+        "dr6_bs",
+        "dr6_bt",
+        "dr7",
+        "ds",
+        "ds_cache",
+        "ds_cache_valid",
+        "ds_rpl",
+        "eax",
+        "ebp",
+        "ebx",
+        "ecx",
+        "edi",
+        "edx",
+        "es",
+        "es_cache",
+        "es_cache_valid",
+        "es_rpl",
+        "esi",
+        "esp",
+        "fs",
+        "fs_cache",
+        "fs_cache_valid",
+        "fs_rpl",
+        "gdtr_base",
+        "gdtr_limit",
+        "gs",
+        "gs_cache",
+        "gs_cache_valid",
+        "gs_rpl",
+        "idflag",
+        "idtr_base",
+        "idtr_limit",
+        "iflag",
+        "iopl",
+        "ldtr",
+        "ldtr_cache",
+        "ldtr_cache_valid",
+        "ldtr_rpl",
+        "ntflag",
+        "oflag",
+        "pflag",
+        "rflag",
+        "sflag",
+        "ss",
+        "ss_cache",
+        "ss_cache_valid",
+        "ss_rpl",
+        "tflag",
+        "tr",
+        "tr_cache",
+        "tr_cache_valid",
+        "tr_rpl",
+        "vmflag",
+        "zflag"
+      ],
+      "signed_ports": []
+    },
+    "write_debug": {
+      "source": "ao486/pipeline/write_debug.v",
+      "line": 29,
+      "definition": "write_debug",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "wr_debug_b0_write_trigger",
+        "wr_debug_b1_write_trigger",
+        "wr_debug_b2_write_trigger",
+        "wr_debug_b3_write_trigger",
+        "wr_debug_code_reg",
+        "wr_debug_linear_last_reg",
+        "wr_debug_read_reg",
+        "wr_debug_step",
+        "wr_debug_step_reg",
+        "wr_debug_task_reg",
+        "wr_debug_write_reg",
+        "write_address_last"
+      ],
+      "signed_ports": []
+    },
+    "write_commands": {
+      "source": "ao486/pipeline/write_commands.v",
+      "line": 31,
+      "definition": "write_commands",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "wr_task_rpl",
+        "wr_task_switch_linear_reg"
+      ],
+      "signed_ports": []
+    },
+    "write": {
+      "source": "ao486/pipeline/write.v",
+      "line": 29,
+      "definition": "write",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "result",
+        "result2",
+        "result_push",
+        "result_signals",
+        "wr_address_32bit",
+        "wr_arith_adc_carry",
+        "wr_arith_add_carry",
+        "wr_arith_index",
+        "wr_arith_sbb_carry",
+        "wr_arith_sub_carry",
+        "wr_cmd",
+        "wr_cmdex",
+        "wr_consumed",
+        "wr_debug_init",
+        "wr_decoder",
+        "wr_dst",
+        "wr_dst_is_eax",
+        "wr_dst_is_edx_eax",
+        "wr_dst_is_implicit_reg",
+        "wr_dst_is_memory",
+        "wr_dst_is_reg",
+        "wr_dst_is_rm",
+        "wr_eip",
+        "wr_esp_prev",
+        "wr_first_cycle",
+        "wr_interrupt_possible",
+        "wr_is_8bit",
+        "wr_is_esp_speculative",
+        "wr_linear",
+        "wr_mult_overflow",
+        "wr_mutex",
+        "wr_operand_32bit",
+        "wr_prefix_group_1_lock",
+        "wr_prefix_group_1_rep",
+        "wr_src",
+        "wr_stack_offset",
+        "wr_string_in_progress_last"
+      ],
+      "signed_ports": []
+    },
+    "condition": {
+      "source": "ao486/pipeline/condition.v",
+      "line": 27,
+      "definition": "condition",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "execute_commands": {
+      "source": "ao486/pipeline/execute_commands.v",
+      "line": 31,
+      "definition": "execute_commands",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "e_invd_code_done",
+        "e_invd_data_done",
+        "e_wbinvd_code_done",
+        "e_wbinvd_data_done",
+        "exe_buffer",
+        "exe_buffer_shifted"
+      ],
+      "signed_ports": []
+    },
+    "execute_divide": {
+      "source": "ao486/pipeline/execute_divide.v",
+      "line": 29,
+      "definition": "execute_divide",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "div_counter",
+        "div_dividend",
+        "div_divisor",
+        "div_one_time",
+        "div_overflow_waiting",
+        "div_quotient"
+      ],
+      "signed_ports": []
+    },
+    "simple_mult": {
+      "source": "common/simple_mult.v",
+      "line": 27,
+      "definition": "simple_mult",
+      "configuration": "reusable",
+      "parameters": {
+        "widtha": 33,
+        "widthb": 33,
+        "widthp": 66
+      },
+      "declared_defaults": {
+        "widtha": 1,
+        "widthb": 1,
+        "widthp": 2
+      },
+      "startup_unknown": [
+        "a_reg",
+        "b_reg",
+        "out_1"
+      ],
+      "signed_ports": [
+        "a",
+        "b"
+      ]
+    },
+    "execute_multiply": {
+      "source": "ao486/pipeline/execute_multiply.v",
+      "line": 29,
+      "definition": "execute_multiply",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "mult_counter"
+      ],
+      "signed_ports": []
+    },
+    "execute_shift": {
+      "source": "ao486/pipeline/execute_shift.v",
+      "line": 29,
+      "definition": "execute_shift",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "execute_offset": {
+      "source": "ao486/pipeline/execute_offset.v",
+      "line": 29,
+      "definition": "execute_offset",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "execute": {
+      "source": "ao486/pipeline/execute.v",
+      "line": 29,
+      "definition": "execute",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "dst",
+        "exe_address_32bit",
+        "exe_address_effective",
+        "exe_cmd",
+        "exe_cmdex",
+        "exe_consumed",
+        "exe_debug_read",
+        "exe_decoder",
+        "exe_dst_is_eax",
+        "exe_dst_is_edx_eax",
+        "exe_dst_is_implicit_reg",
+        "exe_dst_is_memory",
+        "exe_dst_is_reg",
+        "exe_dst_is_rm",
+        "exe_eip",
+        "exe_eip_next_sum",
+        "exe_extra",
+        "exe_is_8bit",
+        "exe_linear",
+        "exe_modregrm_imm",
+        "exe_mutex",
+        "exe_operand_32bit",
+        "exe_prefix_2byte",
+        "exe_prefix_group_1_lock",
+        "exe_prefix_group_1_rep",
+        "src"
+      ],
+      "signed_ports": []
+    },
+    "read_mutex": {
+      "source": "ao486/pipeline/read_mutex.v",
+      "line": 29,
+      "definition": "read_mutex",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "read_commands": {
+      "source": "ao486/pipeline/read_commands.v",
+      "line": 31,
+      "definition": "read_commands",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_task_switch_linear_reg"
+      ],
+      "signed_ports": []
+    },
+    "read_debug": {
+      "source": "ao486/pipeline/read_debug.v",
+      "line": 29,
+      "definition": "read_debug",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_debug_b0_reg",
+        "rd_debug_b1_reg",
+        "rd_debug_b2_reg",
+        "rd_debug_b3_reg",
+        "rd_debug_length",
+        "rd_debug_linear",
+        "rd_debug_trigger"
+      ],
+      "signed_ports": []
+    },
+    "read_effective_address": {
+      "source": "ao486/pipeline/read_effective_address.v",
+      "line": 29,
+      "definition": "read_effective_address",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "ea_buffer",
+        "ebp_for_enter",
+        "pop_offset_speedup",
+        "rd_address_effective",
+        "rd_address_effective_ready",
+        "stack_saved"
+      ],
+      "signed_ports": []
+    },
+    "read_segment": {
+      "source": "ao486/pipeline/read_segment.v",
+      "line": 29,
+      "definition": "read_segment",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "read": {
+      "source": "ao486/pipeline/read.v",
+      "line": 29,
+      "definition": "read",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "rd_address_32bit",
+        "rd_address_effective_ready_delayed",
+        "rd_cmd",
+        "rd_cmdex",
+        "rd_consumed",
+        "rd_decoder",
+        "rd_eip",
+        "rd_is_8bit",
+        "rd_memory_last",
+        "rd_modregrm_len",
+        "rd_one_io_read",
+        "rd_one_mem_read",
+        "rd_operand_32bit",
+        "rd_prefix_2byte",
+        "rd_prefix_group_1_lock",
+        "rd_prefix_group_1_rep",
+        "rd_prefix_group_2_seg",
+        "rd_seg_gp_fault",
+        "rd_seg_ss_fault"
+      ],
+      "signed_ports": []
+    },
+    "microcode_commands": {
+      "source": "ao486/pipeline/microcode_commands.v",
+      "line": 31,
+      "definition": "microcode_commands",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "mc_saved_cmdex",
+        "mc_saved_command"
+      ],
+      "signed_ports": []
+    },
+    "microcode": {
+      "source": "ao486/pipeline/microcode.v",
+      "line": 29,
+      "definition": "microcode",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "mc_address_32bit",
+        "mc_cmd",
+        "mc_cmdex",
+        "mc_cmdex_last",
+        "mc_consumed",
+        "mc_decoder",
+        "mc_eip",
+        "mc_is_8bit",
+        "mc_modregrm_len",
+        "mc_operand_32bit",
+        "mc_prefix_2byte",
+        "mc_prefix_group_1_lock",
+        "mc_prefix_group_1_rep",
+        "mc_prefix_group_2_seg",
+        "mc_step"
+      ],
+      "signed_ports": []
+    },
+    "decode_commands": {
+      "source": "ao486/pipeline/decode_commands.v",
+      "line": 29,
+      "definition": "decode_commands",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "decode_regs": {
+      "source": "ao486/pipeline/decode_regs.v",
+      "line": 27,
+      "definition": "decode_regs",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "decoder",
+        "decoder_count"
+      ],
+      "signed_ports": []
+    },
+    "decode_prefix": {
+      "source": "ao486/pipeline/decode_prefix.v",
+      "line": 27,
+      "definition": "decode_prefix",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "dec_prefix_2byte",
+        "dec_prefix_group_1_rep",
+        "prefix_count",
+        "prefix_group_1_lock",
+        "prefix_group_2",
+        "prefix_group_3",
+        "prefix_group_4"
+      ],
+      "signed_ports": []
+    },
+    "decode_ready": {
+      "source": "ao486/pipeline/decode_ready.v",
+      "line": 27,
+      "definition": "decode_ready",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "decode": {
+      "source": "ao486/pipeline/decode.v",
+      "line": 29,
+      "definition": "decode",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "dec_gp_fault",
+        "dec_pf_fault",
+        "dec_ud_fault",
+        "eip",
+        "gp_fault_last",
+        "pf_fault_last"
+      ],
+      "signed_ports": []
+    },
+    "fetch": {
+      "source": "ao486/pipeline/fetch.v",
+      "line": 29,
+      "definition": "fetch",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "fetch_count"
+      ],
+      "signed_ports": []
+    },
+    "pipeline": {
+      "source": "ao486/pipeline/pipeline.v",
+      "line": 29,
+      "definition": "pipeline",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "pipeline_dec_idle_counter"
+      ],
+      "signed_ports": []
+    },
+    "tlb_regs": {
+      "source": "ao486/memory/tlb_regs.v",
+      "line": 29,
+      "definition": "tlb_regs",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "plru",
+        "tlb0",
+        "tlb1",
+        "tlb10",
+        "tlb11",
+        "tlb12",
+        "tlb13",
+        "tlb14",
+        "tlb15",
+        "tlb16",
+        "tlb17",
+        "tlb18",
+        "tlb19",
+        "tlb2",
+        "tlb20",
+        "tlb21",
+        "tlb22",
+        "tlb23",
+        "tlb24",
+        "tlb25",
+        "tlb26",
+        "tlb27",
+        "tlb28",
+        "tlb29",
+        "tlb3",
+        "tlb30",
+        "tlb31",
+        "tlb4",
+        "tlb5",
+        "tlb6",
+        "tlb7",
+        "tlb8",
+        "tlb9"
+      ],
+      "signed_ports": []
+    },
+    "tlb_memtype": {
+      "source": "ao486/memory/tlb_memtype.v",
+      "line": 29,
+      "definition": "tlb_memtype",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "tlb": {
+      "source": "ao486/memory/tlb.v",
+      "line": 31,
+      "definition": "tlb",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "check_pf",
+        "code_pf",
+        "current_type",
+        "linear",
+        "pde",
+        "pr_reset_waiting",
+        "pte",
+        "read_ac",
+        "read_pf",
+        "rw",
+        "state",
+        "su",
+        "tlb_check_pf_cr2",
+        "tlb_check_pf_error_code",
+        "tlb_code_pf_cr2",
+        "tlb_code_pf_error_code",
+        "tlb_read_pf_cr2",
+        "tlb_read_pf_error_code",
+        "tlb_write_pf_cr2",
+        "tlb_write_pf_error_code",
+        "tlbcheck_done",
+        "tlbflushall_do_waiting",
+        "wp",
+        "write_ac",
+        "write_double_linear",
+        "write_double_state",
+        "write_pf"
+      ],
+      "signed_ports": []
+    },
+    "prefetch_control": {
+      "source": "ao486/memory/prefetch_control.v",
+      "line": 31,
+      "definition": "prefetch_control",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "cache_disable",
+        "linear",
+        "physical",
+        "state"
+      ],
+      "signed_ports": []
+    },
+    "altdpram_3": {
+      "source": "models/altdpram.v",
+      "line": 3,
+      "definition": "altdpram",
+      "configuration": "fixed",
+      "parameters": {
+        "indata_aclr": 5195334,
+        "indata_reg": "20633724249916235",
+        "intended_device_family": "1244678807065672884310",
+        "lpm_type": "7020113893895856493",
+        "outdata_aclr": 5195334,
+        "outdata_reg": "26400910560757936785498195268",
+        "ram_block_type": 1296843074,
+        "rdaddress_aclr": 5195334,
+        "rdaddress_reg": "26400910560757936785498195268",
+        "rdcontrol_aclr": 5195334,
+        "rdcontrol_reg": "26400910560757936785498195268",
+        "read_during_write_mode_mixed_ports": "1260093194757556228677",
+        "width": 36,
+        "widthad": 4,
+        "width_byteena": 1,
+        "wraddress_aclr": 5195334,
+        "wraddress_reg": "20633724249916235",
+        "wrcontrol_aclr": 5195334,
+        "wrcontrol_reg": "20633724249916235"
+      },
+      "fixed_reason": {
+        "code": "subroutine",
+        "source": "models/altdpram.v",
+        "line": 67,
+        "column": 26
+      },
+      "startup_unknown": [
+        "cleared",
+        "write_address_reg",
+        "write_byteena_reg",
+        "write_data_reg",
+        "write_enable_reg"
+      ],
+      "signed_ports": []
+    },
+    "simple_fifo_mlab": {
+      "source": "common/simple_fifo_mlab.v",
+      "line": 27,
+      "definition": "simple_fifo_mlab",
+      "configuration": "fixed",
+      "parameters": {
+        "width": 36,
+        "widthu": 4
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "common/simple_fifo_mlab.v",
+        "line": 82,
+        "column": 10
+      },
+      "startup_unknown": [
+        "full",
+        "usedw"
+      ],
+      "signed_ports": []
+    },
+    "prefetch_fifo": {
+      "source": "ao486/memory/prefetch_fifo.v",
+      "line": 29,
+      "definition": "prefetch_fifo",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "prefetch": {
+      "source": "ao486/memory/prefetch.v",
+      "line": 29,
+      "definition": "prefetch",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "delivered_eip",
+        "limit",
+        "limit_signaled",
+        "linear",
+        "prefetched_accept_do_1",
+        "prefetched_accept_length_1"
+      ],
+      "signed_ports": []
+    },
+    "memory_write": {
+      "source": "ao486/memory/memory_write.v",
+      "line": 31,
+      "definition": "memory_write",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "ac_fault",
+        "address_2_reg",
+        "buffer",
+        "length_2_reg",
+        "page_fault",
+        "reset_waiting",
+        "state"
+      ],
+      "signed_ports": []
+    },
+    "memory_read": {
+      "source": "ao486/memory/memory_read.v",
+      "line": 31,
+      "definition": "memory_read",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "address_2_reg",
+        "buffer",
+        "length_1_save",
+        "length_2_reg",
+        "read_ac_fault",
+        "read_data_next",
+        "read_done_next",
+        "read_page_fault",
+        "reset_waiting",
+        "state"
+      ],
+      "signed_ports": []
+    },
+    "altsyncram": {
+      "source": "models/altsyncram.v",
+      "line": 3,
+      "definition": "altsyncram",
+      "configuration": "fixed",
+      "parameters": {
+        "address_aclr_a": 1313820229,
+        "address_aclr_b": 1313820229,
+        "address_reg_b": 73995026385712,
+        "byte_size": 8,
+        "clock_enable_input_a": 72951365981011,
+        "clock_enable_input_b": 72951365981011,
+        "clock_enable_output_a": 72951365981011,
+        "clock_enable_output_b": 72951365981011,
+        "intended_device_family": "1244678807065672884310",
+        "lpm_hint": "101290369579759008381443183445670910744200388365903",
+        "lpm_type": "460070188382361960472941",
+        "numwords_a": 1024,
+        "numwords_b": 1024,
+        "operation_mode": "1260521872351212556884",
+        "outdata_aclr_a": 1313820229,
+        "outdata_aclr_b": 1313820229,
+        "outdata_reg_a": "26400910560757936785498195268",
+        "outdata_reg_b": "26400910560757936785498195268",
+        "power_up_uninitialized": 301743231813,
+        "read_during_write_mode_mixed_ports": "1260093194757556228677",
+        "read_during_write_mode_port_a": "446847642729385728428475532621700265632829096260",
+        "read_during_write_mode_port_b": "446847642729385728428475532621700265632829096260",
+        "widthad_a": 10,
+        "widthad_b": 10,
+        "width_a": 32,
+        "width_b": 32,
+        "width_byteena_a": 4,
+        "width_byteena_b": 1,
+        "wrcontrol_wraddress_reg_b": 73995026385713
+      },
+      "fixed_reason": {
+        "code": "subroutine",
+        "source": "models/altsyncram.v",
+        "line": 72,
+        "column": 30
+      },
+      "startup_unknown": [
+        "address_b_reg_clock0",
+        "address_b_reg_clock1",
+        "cleared"
+      ],
+      "signed_ports": []
+    },
+    "altdpram_2": {
+      "source": "models/altdpram.v",
+      "line": 3,
+      "definition": "altdpram",
+      "configuration": "fixed",
+      "parameters": {
+        "indata_aclr": 5195334,
+        "indata_reg": "20633724249916235",
+        "intended_device_family": "1244678807065672884310",
+        "lpm_type": "7020113893895856493",
+        "outdata_aclr": 5195334,
+        "outdata_reg": "26400910560757936785498195268",
+        "ram_block_type": 1296843074,
+        "rdaddress_aclr": 5195334,
+        "rdaddress_reg": "26400910560757936785498195268",
+        "rdcontrol_aclr": 5195334,
+        "rdcontrol_reg": "26400910560757936785498195268",
+        "read_during_write_mode_mixed_ports": "98373366689203851069892947275646236700271282573893",
+        "width": 2,
+        "widthad": 7,
+        "width_byteena": 1,
+        "wraddress_aclr": 5195334,
+        "wraddress_reg": "20633724249916235",
+        "wrcontrol_aclr": 5195334,
+        "wrcontrol_reg": "20633724249916235"
+      },
+      "fixed_reason": {
+        "code": "subroutine",
+        "source": "models/altdpram.v",
+        "line": 67,
+        "column": 26
+      },
+      "startup_unknown": [
+        "cleared",
+        "write_address_reg",
+        "write_byteena_reg",
+        "write_data_reg",
+        "write_enable_reg"
+      ],
+      "signed_ports": []
+    },
+    "altdpram_1": {
+      "source": "models/altdpram.v",
+      "line": 3,
+      "definition": "altdpram",
+      "configuration": "fixed",
+      "parameters": {
+        "indata_aclr": 5195334,
+        "indata_reg": "20633724249916235",
+        "intended_device_family": "1244678807065672884310",
+        "lpm_type": "7020113893895856493",
+        "outdata_aclr": 5195334,
+        "outdata_reg": "26400910560757936785498195268",
+        "ram_block_type": 1296843074,
+        "rdaddress_aclr": 5195334,
+        "rdaddress_reg": "26400910560757936785498195268",
+        "rdcontrol_aclr": 5195334,
+        "rdcontrol_reg": "26400910560757936785498195268",
+        "read_during_write_mode_mixed_ports": "98373366689203851069892947275646236700271282573893",
+        "width": 20,
+        "widthad": 7,
+        "width_byteena": 1,
+        "wraddress_aclr": 5195334,
+        "wraddress_reg": "20633724249916235",
+        "wrcontrol_aclr": 5195334,
+        "wrcontrol_reg": "20633724249916235"
+      },
+      "fixed_reason": {
+        "code": "subroutine",
+        "source": "models/altdpram.v",
+        "line": 67,
+        "column": 26
+      },
+      "startup_unknown": [
+        "cleared",
+        "write_address_reg",
+        "write_byteena_reg",
+        "write_data_reg",
+        "write_enable_reg"
+      ],
+      "signed_ports": []
+    },
+    "altdpram": {
+      "source": "models/altdpram.v",
+      "line": 3,
+      "definition": "altdpram",
+      "configuration": "fixed",
+      "parameters": {
+        "indata_aclr": 5195334,
+        "indata_reg": "20633724249916235",
+        "intended_device_family": "1244678807065672884310",
+        "lpm_type": "7020113893895856493",
+        "outdata_aclr": 5195334,
+        "outdata_reg": "26400910560757936785498195268",
+        "ram_block_type": 1296843074,
+        "rdaddress_aclr": 5195334,
+        "rdaddress_reg": "26400910560757936785498195268",
+        "rdcontrol_aclr": 5195334,
+        "rdcontrol_reg": "26400910560757936785498195268",
+        "read_during_write_mode_mixed_ports": "98373366689203851069892947275646236700271282573893",
+        "width": 4,
+        "widthad": 7,
+        "width_byteena": 1,
+        "wraddress_aclr": 5195334,
+        "wraddress_reg": "20633724249916235",
+        "wrcontrol_aclr": 5195334,
+        "wrcontrol_reg": "20633724249916235"
+      },
+      "fixed_reason": {
+        "code": "subroutine",
+        "source": "models/altdpram.v",
+        "line": 67,
+        "column": 26
+      },
+      "startup_unknown": [
+        "cleared",
+        "write_address_reg",
+        "write_byteena_reg",
+        "write_data_reg",
+        "write_enable_reg"
+      ],
+      "signed_ports": []
+    },
+    "altdpram_4": {
+      "source": "models/altdpram.v",
+      "line": 3,
+      "definition": "altdpram",
+      "configuration": "fixed",
+      "parameters": {
+        "indata_aclr": 5195334,
+        "indata_reg": "20633724249916235",
+        "intended_device_family": "1244678807065672884310",
+        "lpm_type": "7020113893895856493",
+        "outdata_aclr": 5195334,
+        "outdata_reg": "26400910560757936785498195268",
+        "ram_block_type": 1296843074,
+        "rdaddress_aclr": 5195334,
+        "rdaddress_reg": "26400910560757936785498195268",
+        "rdcontrol_aclr": 5195334,
+        "rdcontrol_reg": "26400910560757936785498195268",
+        "read_during_write_mode_mixed_ports": "1260093194757556228677",
+        "width": 62,
+        "widthad": 4,
+        "width_byteena": 1,
+        "wraddress_aclr": 5195334,
+        "wraddress_reg": "20633724249916235",
+        "wrcontrol_aclr": 5195334,
+        "wrcontrol_reg": "20633724249916235"
+      },
+      "fixed_reason": {
+        "code": "subroutine",
+        "source": "models/altdpram.v",
+        "line": 67,
+        "column": 26
+      },
+      "startup_unknown": [
+        "cleared",
+        "write_address_reg",
+        "write_byteena_reg",
+        "write_data_reg",
+        "write_enable_reg"
+      ],
+      "signed_ports": []
+    },
+    "simple_fifo_mlab_0": {
+      "source": "common/simple_fifo_mlab.v",
+      "line": 27,
+      "definition": "simple_fifo_mlab",
+      "configuration": "fixed",
+      "parameters": {
+        "width": 62,
+        "widthu": 4
+      },
+      "fixed_reason": {
+        "code": "child_instance",
+        "source": "common/simple_fifo_mlab.v",
+        "line": 82,
+        "column": 10
+      },
+      "startup_unknown": [
+        "full",
+        "usedw"
+      ],
+      "signed_ports": []
+    },
+    "l1_icache": {
+      "source": "cache/l1_icache.v",
+      "line": 2,
+      "definition": "l1_icache",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "CPU_DONE",
+        "CPU_REQ_hold",
+        "CPU_VALID",
+        "LRU_addr",
+        "LRU_in_0",
+        "LRU_in_1",
+        "LRU_in_2",
+        "LRU_in_3",
+        "LRU_we",
+        "MEM_ADDR",
+        "MEM_REQ",
+        "burstleft",
+        "cache_mux",
+        "fillcount",
+        "force_fetch",
+        "force_next",
+        "mainfsm_match",
+        "memory_addr_a",
+        "memory_be",
+        "memory_datain",
+        "memory_we",
+        "read_addr",
+        "state",
+        "tags_dirty_in",
+        "update_tag_addr",
+        "update_tag_we"
+      ],
+      "signed_ports": []
+    },
+    "icache": {
+      "source": "ao486/memory/icache.v",
+      "line": 29,
+      "definition": "icache",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "length",
+        "max_check",
+        "min_check",
+        "partial_length",
+        "prefetch_checkaddr",
+        "prefetch_checknext",
+        "reset_waiting",
+        "state"
+      ],
+      "signed_ports": []
+    },
+    "avalon_mem": {
+      "source": "ao486/memory/avalon_mem.v",
+      "line": 31,
+      "definition": "avalon_mem",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "bus_0",
+        "bus_1",
+        "byteenable_next",
+        "counter",
+        "readaddrmux",
+        "save_readburst",
+        "state",
+        "writeaddr_next",
+        "writedata_next"
+      ],
+      "signed_ports": []
+    },
+    "link_dcachewrite": {
+      "source": "ao486/memory/link_dcachewrite.v",
+      "line": 32,
+      "definition": "link_dcachewrite",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "address",
+        "cache_disable",
+        "current_do",
+        "data",
+        "done_delayed",
+        "length",
+        "write_through"
+      ],
+      "signed_ports": []
+    },
+    "link_dcacheread": {
+      "source": "ao486/memory/link_dcacheread.v",
+      "line": 31,
+      "definition": "link_dcacheread",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "address",
+        "cache_disable",
+        "current_do",
+        "length"
+      ],
+      "signed_ports": []
+    },
+    "memory": {
+      "source": "ao486/memory/memory.v",
+      "line": 29,
+      "definition": "memory",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    },
+    "global_regs": {
+      "source": "ao486/global_regs.v",
+      "line": 29,
+      "definition": "global_regs",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "glob_descriptor",
+        "glob_descriptor_2",
+        "glob_param_1",
+        "glob_param_2",
+        "glob_param_3",
+        "glob_param_4",
+        "glob_param_5"
+      ],
+      "signed_ports": []
+    },
+    "exception": {
+      "source": "ao486/exception.v",
+      "line": 31,
+      "definition": "exception",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [
+        "count",
+        "exc_eip",
+        "exc_error_code",
+        "exc_load",
+        "exc_push_error",
+        "exc_soft_int",
+        "exc_soft_int_ib",
+        "exc_vector_full",
+        "external",
+        "interrupt_done",
+        "interrupt_load",
+        "interrupt_string_in_progress",
+        "last_type",
+        "shutdown",
+        "trap_eip"
+      ],
+      "signed_ports": []
+    },
+    "ao486": {
+      "source": "ao486/ao486.v",
+      "line": 29,
+      "definition": "ao486",
+      "configuration": "fixed",
+      "parameters": {},
+      "startup_unknown": [],
+      "signed_ports": []
+    }
+  }
+}
