@@ -61,4 +61,27 @@ returns a word or an array of two words. This test assembler accepts
 integer registers and ABI names. It does not implement floating-point,
 compressed or vector encodings.
 
-Run `node --test riscv/software/*.test.mjs` from the repository root.
+## Run the five-stage pipeline
+
+The JS hardware models cover the two legacy Ruby software wrappers. Use
+`Harness({ pipeline: true })` for a complete `PipelinedCPU` with separate
+instruction and data RAM. For `PipelinedDatapath` with an external memory
+bus, elaborate `PipelineCPU` and drive its `inst_*` and `data_*` pins directly.
+[The pipeline tests](pipeline.test.mjs) show both approaches and check
+the legacy cycle traces, including forwarding, load stalls and branch flushes.
+
+```js
+import { Harness } from './riscv/index.mjs';
+
+const cpu = new Harness({ pipeline: true });
+try {
+  cpu.loadProgram('li x1, 42\nsw x1, 128(zero)\nstop: j stop\nnop\nnop').run(10);
+  console.log(cpu.data.readWord(128)); // 42
+} finally {
+  cpu.close();
+}
+```
+
+The assembler and host devices work on their own. Pipeline simulation uses
+`@circt/circt` and its native graph interpreter. With the SDK installed, run
+`node --test riscv/software/*.test.mjs` from the repository root.
