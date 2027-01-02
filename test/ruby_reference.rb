@@ -31,15 +31,69 @@ classes = ObjectSpace.each_object(Class).select do |klass|
   klass.name&.start_with?(*prefixes) && klass < CIRCT::Component
 end.sort_by(&:name)
 
+# Sample both phases of each clock. Hold the other inputs stable across
+# the rising edge. Observe cold startup before the reset pulse, then
+# drive all zeros, all ones, and deterministic mixed values. Decimal
+# strings carry wide pins without a JavaScript Number conversion.
+def waveform(definition)
+  inputs = {}
+  outputs = {}
+  definition.ports.each do |name, port|
+    port.type.each_leaf do |path, type, _|
+      pin = [name, *path]
+      key = pin.join('.')
+      if CIRCT::Typed.input_leaf?(port, path)
+        inputs[key] = [pin, type]
+      else
+        outputs[key] = pin
+      end
+    end
+  end
+  clocks = inputs.keys.grep(/\A(?:clk|clock)(?:_[ab]|_sys|_\d+m)?\z/)
+  rng = Random.new(486)
+  definition.simulate(backend: :ruby) do |dut|
+    raise 'Expected the independent Ruby simulator' unless dut.backend == :ruby
+    6.times.flat_map do |cycle|
+      drive = inputs.to_h do |key, (_, type)|
+        value = case key
+                when 'rst', 'reset' then cycle == 1 ? 1 : 0
+                when 'reset_n' then cycle == 1 ? 0 : 1
+                else
+                  limit = 1 << type.width
+                  bits = case cycle
+                         when 0..2 then 0
+                         when 3 then limit - 1
+                         else rng.rand(limit)
+                         end
+                  type.signed? && bits >= limit / 2 ? bits - limit : bits
+                end
+        [key, value]
+      end
+      [0, 1].map do |level|
+        clocks.each { |key| drive[key] = level }
+        inputs.each { |key, (pin, _)| dut.poke(pin, drive.fetch(key)) }
+        dut.commit
+        observed = outputs.transform_values do |pin|
+          dut.peek(pin).to_s
+        rescue CIRCT::Typed::UnknownValue
+          nil
+        end
+        {inputs: drive.transform_values(&:to_s), outputs: observed}
+      end
+    end
+  end
+end
+
 def capture(klass, dir, suffix: '', **parameters)
   meta = {}
-  graph = klass.elaborate(**parameters).native_graph do |name, definition|
+  design = klass.elaborate(**parameters)
+  graph = design.native_graph do |name, definition|
     meta[name] = {name: definition.name, klass: definition.klass.name, params: definition.params}
   end
   key = graph.fetch(:top) + suffix
   file = File.join(dir, "#{key}.json")
   raise "Duplicate hardware definition #{key}" if File.exist?(file)
-  File.write(file, JSON.generate({graph: graph, data: meta, parameters: parameters}))
+  File.write(file, JSON.generate({graph: graph, data: meta, parameters: parameters, vectors: waveform(design)}))
 end
 
 hardware, software = classes.partition { |klass| !klass.simulation_only? }

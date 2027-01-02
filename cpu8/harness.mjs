@@ -1,4 +1,4 @@
-import { elaborate, openGraph } from '@circt/circt';
+import { openBoard } from '../lib/board.mjs';
 import { CPU } from './hdl/cpu.mjs';
 
 const FETCH = 1n;
@@ -20,7 +20,7 @@ export class Harness {
   constructor({ memoryContents = [], library } = {}) {
     this.memory = new Uint8Array(65536);
     this.loadProgram(memoryContents);
-    this.cpu = openGraph(elaborate(CPU), { library });
+    this.cpu = openBoard(CPU, { library });
     this.reset();
   }
 

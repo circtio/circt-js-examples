@@ -67,8 +67,10 @@ guide](import/README.md) explains how to regenerate them from pinned sources.
 * For an independent comparison, place the pinned `circt-rb` and
   `circt-rb-examples` checkouts next to this directory. The oracle
   enumerates Ruby generators and compares their types, ports, state,
-  connections and expression dependencies with JavaScript. The four
-  router configurations replay identical traffic on both graphs.
+  connections and expression dependencies with JavaScript. It checks
+  every output against the pure Ruby interpreter during startup, reset
+  and mixed input patterns on both clock phases. Four router configurations
+  replay identical traffic on both graphs.
 
 ```sh
 oracle="$(mktemp -d)"
@@ -76,6 +78,12 @@ ruby --disable-gems test/ruby_reference.rb "$oracle"
 node test/reference.mjs "$oracle"
 CIRCT_RUBY_ROUTER_DIR="$oracle/router" node --test test/router.test.mjs
 ```
+
+The [board harnesses](lib/board.mjs) initialize class registers to the
+Ruby simulation defaults. For example, the Apple II vertical counter
+starts at `0xfa` even though it has no reset pin. These values apply to
+the interactive session only. To study unknown startup values, use
+`openGraph(elaborate(definition))` directly.
 
 ## Clocked counter frontend
 

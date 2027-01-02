@@ -1,4 +1,4 @@
-import { elaborate, openGraph } from '@circt/circt';
+import { openBoard } from '../lib/board.mjs';
 import { CPU } from './hdl/cpu.mjs';
 import { Memory } from './hdl/memory.mjs';
 import { assemble } from './assembler.mjs';
@@ -10,8 +10,8 @@ const samples = ['reg_a', 'reg_x', 'reg_y', 'reg_sp', 'reg_pc', 'reg_p', 'opcode
  * the host commits RAM stores on a rising edge and ignores stores to ROM. */
 export class Harness {
   constructor({ library } = {}) {
-    this.cpu = openGraph(elaborate(CPU), { library });
-    this.memory = openGraph(elaborate(Memory), { library, memories: { ram: 0, rom: 0 } });
+    this.cpu = openBoard(CPU, { library });
+    this.memory = openBoard(Memory, { library });
     this.reset();
   }
 

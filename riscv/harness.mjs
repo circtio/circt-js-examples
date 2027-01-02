@@ -1,4 +1,4 @@
-import { elaborate, openGraph } from '@circt/circt';
+import { openBoard } from '../lib/board.mjs';
 import { CPU } from './hdl/cpu.mjs';
 import { PipelineCPU } from './hdl/pipelined-cpu.mjs';
 import { Memory, assemble } from './software/index.mjs';
@@ -12,16 +12,7 @@ export class Harness {
   constructor({ pipeline = false, library, instructions = new Memory(), data = new Memory() } = {}) {
     this.instructions = instructions;
     this.data = data;
-    const graph = elaborate(pipeline ? PipelineCPU : CPU);
-    this.cpu = openGraph(graph, {
-      library,
-      memories: {
-        'regfile.regs': 0,
-        'fp_regfile.regs': 0,
-        'vregfile.regs': 0,
-        'csrfile.csrs': 0,
-      },
-    });
+    this.cpu = openBoard(pipeline ? PipelineCPU : CPU, { library });
     this.reset();
   }
 

@@ -76,18 +76,18 @@ jobs:
         with:
           persist-credentials: false
           repository: circtio/circt-rb
-          ref: a9e02921636f859e311bb98be1b93b43230f9724
+          ref: 26d1fd1562f83fad2d49b6d7bcb81785da4addd9
           path: circt-rb
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           repository: circtio/circt-rb-examples
-          ref: 7e2aa78adf48e13bc9372c3dd9fb9933ea1a70af
+          ref: 14cfd683acb9743b314b58cf72e4eb1ae22d4745
           path: circt-rb-examples
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
-      - name: Compare the independent frontends and replay packet-router traffic
+      - name: Compare hardware graphs, check board waveforms and replay packet-router traffic
         run: |
           ruby --disable-gems test/ruby_reference.rb "$RUNNER_TEMP/oracle"
           node test/reference.mjs "$RUNNER_TEMP/oracle"
