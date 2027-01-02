@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
           repository: circtio/circt-js
-          ref: e2d000d7c59694b32bbafa419881e93773754bd1
+          ref: fd87a45dca053d7b7147db0db639d7195f458698
           path: circt-js
       - uses: actions/checkout@v4
         with:
@@ -76,7 +76,7 @@ jobs:
         with:
           persist-credentials: false
           repository: circtio/circt-rb
-          ref: 7296cafe87980fbc4f1d8f4011b9c78000dd6043
+          ref: a9e02921636f859e311bb98be1b93b43230f9724
           path: circt-rb
       - uses: actions/checkout@v4
         with:
