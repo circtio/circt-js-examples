@@ -2,7 +2,7 @@
   "name": "@circt/js-examples",
   "private": true,
   "license": "MIT",
-  "description": "A clocked counter frontend and Arcilator testbench for the CIRCT JavaScript SDK",
+  "description": "Editable CIRCT JavaScript hardware, board simulations and RTL import projects",
   "homepage": "https://github.com/circtio/circt-js-examples#readme",
   "repository": { "type": "git", "url": "git+https://github.com/circtio/circt-js-examples.git" },
   "bugs": { "url": "https://github.com/circtio/circt-js-examples/issues" },
@@ -15,7 +15,9 @@
     "@circt/sim": "file:../circt-js/sim"
   },
   "scripts": {
-    "test": "node --test counter.test.mjs",
+    "test": "npm run test:graph && npm run test:compiler",
+    "test:graph": "node --test --test-concurrency=1 test/*.test.mjs riscv/software/*.test.mjs ao486/*.test.mjs sparc64/*.test.mjs",
+    "test:compiler": "node --test --test-concurrency=1 counter.test.mjs test/compile.mjs import/*.test.mjs",
     "test:conformance": "node --test conformance.mjs",
     "start": "node run.mjs"
   },

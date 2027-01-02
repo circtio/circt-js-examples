@@ -8,13 +8,15 @@ interpreter. No Ruby interpreter, gems or previously raised source is required.
 
 ## Set up the native bridge
 
-Use Node.js 20.6 or newer with Node-API headers, a C++ compiler, Rust and
+Use Node.js 20.6 or newer with Node-API headers, a C compiler, Rust and
 sibling checkouts of `circt-js`, `circt-runtime` and `circt-host`. Install
 the [firtool-1.162.0 distribution](https://github.com/llvm/circt/releases/tag/firtool-1.162.0)
 on `PATH`. Build the host with ABI 2 and point `CIRCT_HOST_BIN` at the
 directory containing `libcirctio` and `circt-worker`.
 
 ```sh
+export CIRCT_ROOT="$(dirname "$(dirname "$(command -v circt-opt)")")"
+(cd ../circt-host && cargo build --locked --release --workspace)
 export CIRCT_HOST_BIN="$(cd ../circt-host/target/release && pwd)"
 (cd ../circt-js && npm run build:graph)
 npm ci --offline --ignore-scripts

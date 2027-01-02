@@ -1,20 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { elaborate, exportGraph, openGraph } from '@circt/circt';
-import { openColdGraph } from '../import/testbench.mjs';
+import { elaborate, openGraph } from '@circt/circt';
+import { openColdGraph } from '../lib/board.mjs';
 import { ao486, simpleMult } from './index.mjs';
 
-test('all 54 ao486 modules elaborate and lower through CIRCT', () => {
+test('all 54 ao486 modules elaborate without an external compiler', () => {
   const graph = elaborate(ao486);
   assert.equal(graph.modules.length, 54);
-  const { top, text } = exportGraph(graph, 'hw_mlir');
-  assert.equal(top, 'ao486');
-  assert.ok(text.includes('hw.module @ao486('));
-  assert.ok(/\bhw\.module @simple_mult\b/.test(text));
+  assert.equal(graph.top, 'ao486');
+  assert.ok(graph.modules.some((m) => m.name === 'simple_mult'));
 });
 
-test('the full CPU fetches from 0xffff0 and executes MOV AL,42h then OUT E9h,AL', t => {
+test('the full CPU fetches from 0xffff0 and executes MOV AL,42h then OUT E9h,AL', (t) => {
   const sim = openColdGraph(elaborate(ao486));
   t.after(() => sim.close());
   sim.poke('a20_enable', 1).poke('cache_disable', 1);
@@ -49,8 +47,12 @@ test('the full CPU fetches from 0xffff0 and executes MOV AL,42h then OUT E9h,AL'
   assert.fail('No port write after reset-vector fetch');
 });
 
-test('signed multiplier reports the unknown startup and two-clock pipeline at different widths', t => {
-  for (const [widtha, widthb] of [[4, 4], [7, 13], [33, 33]]) {
+test('signed multiplier reports the unknown startup and two-clock pipeline at different widths', (t) => {
+  for (const [widtha, widthb] of [
+    [4, 4],
+    [7, 13],
+    [33, 33],
+  ]) {
     const widthp = widtha + widthb;
     const sim = openGraph(elaborate(simpleMult, { widtha, widthb, widthp }));
     t.after(() => sim.close());

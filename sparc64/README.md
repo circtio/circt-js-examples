@@ -12,15 +12,16 @@ original RTL lines, fixed configurations and startup unknowns. The
 memory models, explicit two-state bindings, timing assumptions and patch
 digests. Memory and device responses are external inputs.
 
-From `circt-js-examples`, [set up the native bridge](../import/README.md)
+From `circt-js-examples`, [build the interpreter](../README.md#start-with-a-processor)
 and run the tests.
 
 ```sh
 node --test sparc64/design.test.mjs
 ```
 
-The tests check that the hierarchy contains both cores, lower the whole
-design through CIRCT and simulate 216 clocks of W1. The testbench starts
+The tests check that the hierarchy contains both cores and simulate
+216 clocks of W1. A separate `npm run test:compiler` check lowers the
+whole system through CIRCT. The testbench starts
 uninitialized storage at zero, holds reset for four clocks, acknowledges
 DRAM and ROM strobes one clock later and supplies SPARC NOPs. It checks
 the initial four DRAM writes and the first four ROM fetches, including

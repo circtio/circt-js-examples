@@ -6,7 +6,7 @@ pins expose an Avalon memory bus and host I/O. The example uses two-state
 simulation with RAM model defaults and CPU trace outputs documented in the
 [import profile](rtl/project.json).
 
-From `circt-js-examples`, [set up the native bridge](../import/README.md)
+From `circt-js-examples`, [build the interpreter](../README.md#start-with-a-processor)
 and run the CPU tests.
 
 ```sh

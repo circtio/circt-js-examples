@@ -2,7 +2,7 @@ name: JavaScript examples
 
 on:
   push:
-    branches: [main, codex/chisel-parity]
+    branches: [main, codex/chisel-parity, codex/portable-graph]
   pull_request:
   workflow_dispatch:
 
@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: circt-js-examples
@@ -25,18 +25,70 @@ jobs:
         with:
           persist-credentials: false
           repository: circtio/circt-js
-          ref: c0785cc089f43d15e8008d32f07fb46dfc42b0bd
+          ref: e2d000d7c59694b32bbafa419881e93773754bd1
           path: circt-js
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           repository: circtio/circt-conformance
-          ref: 4abf374b92f243e06de83e997cded2232ac693d8
+          ref: c24a741d8c9cfca3e9f1b57094900b4ca7a07918
           path: circt-conformance
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: ./circt-js/.github/actions/setup-circt
+      - uses: ./circt-js/.github/actions/setup-graph
+        with:
+          sdk: circt-js
+          compiler: 'true'
       - run: npm ci --ignore-scripts --offline
-      - run: npm test
+      - name: Run every board with only Node and the installed interpreter
+        run: |
+          env -i PATH=/no-tools HOME="$RUNNER_TEMP" "$(command -v node)" \
+            --test --test-concurrency=1 test/*.test.mjs riscv/software/*.test.mjs ao486/*.test.mjs sparc64/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up the Slang source reader
+        run: |
+          python -m venv "$RUNNER_TEMP/slang"
+          "$RUNNER_TEMP/slang/bin/python" -m pip install --only-binary=:all: pyslang==10.0.0
+          echo "CIRCT_SLANG_PYTHON=$RUNNER_TEMP/slang/bin/python" >> "$GITHUB_ENV"
+      - run: npm run test:compiler
       - run: npm run test:conformance
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: MiSTer-devel/ao486_MiSTer
+          ref: 7429fac61c51356d88a1caed49d079f7ce439479
+          path: upstream/ao486
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: freecores/sparc64soc
+          ref: 9ed5e6cd18839fc5f2c234d99d6696d4813aee1e
+          path: upstream/sparc64
+      - name: Reproduce checked-in JavaScript from pinned RTL
+        run: |
+          node import/index.mjs ao486 --source ../upstream/ao486 --check
+          node import/index.mjs sparc64 --source ../upstream/sparc64 --check
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: circtio/circt-rb
+          ref: 7296cafe87980fbc4f1d8f4011b9c78000dd6043
+          path: circt-rb
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: circtio/circt-rb-examples
+          ref: 7e2aa78adf48e13bc9372c3dd9fb9933ea1a70af
+          path: circt-rb-examples
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Compare the independent frontends and replay packet-router traffic
+        run: |
+          ruby --disable-gems test/ruby_reference.rb "$RUNNER_TEMP/oracle"
+          node test/reference.mjs "$RUNNER_TEMP/oracle"
+          CIRCT_RUBY_ROUTER_DIR="$RUNNER_TEMP/oracle/router" node --test test/router.test.mjs
